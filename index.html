@@ -1539,6 +1539,13 @@ const SIR_BOB = [
   ["Music integration", "The main challenge: how notes are generated, how frequencies match, and how it all works together.", "vik", "tumulac"]
 ];
 
+const TO_ADD = [
+  ["Alto Saxophone", "Reedy, buzzy tone: strong harmonics, a breathy start and a slight vibrato."],
+  ["Acoustic Guitar", "Plucked string: a sharp attack, and the high harmonics fade faster than the low ones."],
+  ["Flute", "Pure, airy tone: mostly the basic note, plus a little breath noise."],
+  ["Difference of C♯ Piano to Saxophone", "Play the same C♯4 (277.18 Hz) on both. Same pitch, different sound: show both waves and their harmonics side by side."]
+];
+
 const PR3 = {
   manalili: {
     role: "PR3 · Notes, frequencies, octaves, sharps and flats (music.py)",
@@ -1615,21 +1622,22 @@ def key_scale(key):
   diego: {
     role: "PR3 · Instruments that each sound different (sound.py) + README",
     files: ["sound.py", "README.md", "requirements.txt", "docs/pr3/C_instruments.pdf"],
-    depends: "Uses Manalili's note_frequency and midi_to_freq. Sir Bob's point 4 is yours, and half of point 1: the sound must really be at the note's frequency.",
+    depends: "To be added (Sir Bob's request): Alto Saxophone, Acoustic Guitar, Flute, and the Difference of C♯ Piano to Saxophone. Uses Manalili's note_frequency and midi_to_freq. Sir Bob's point 4 is yours, and half of point 1: the sound must really be at the note's frequency.",
     present: "The instruments, and proof the sound matches the note · about 1.5 minutes",
     sig: `# sound.py  (Diego) · ADD these. Keep Piano, Organ and Bell.
 
 def saxophone(freq):
-    """Reedy: strong harmonics 2-4, short breathy attack, slight vibrato."""
+    """Alto Saxophone. Reedy: strong harmonics 2-4, short breathy attack, slight vibrato."""
 
 def guitar(freq):
-    """Plucked string: sharp attack, high harmonics fade faster than low ones."""
+    """Acoustic Guitar. Plucked string: sharp attack, high harmonics fade faster than low ones."""
 
 def flute(freq):
     """Pure and airy: mostly the fundamental, a weak 2nd harmonic, a little breath noise."""
 
 INSTRUMENTS = {"Piano": piano, "Organ": organ, "Bell": bell,
-               "Saxophone": saxophone, "Guitar": guitar, "Flute": flute}
+               "Alto Saxophone": saxophone, "Acoustic Guitar": guitar,
+               "Flute": flute}
 
 def measure_frequency(wave):
     """Strongest frequency in a wave, in Hz, using numpy.fft.
@@ -1637,17 +1645,17 @@ def measure_frequency(wave):
 
 # Ideas and tested code for all three are in our Program Guide, Part 12.`,
     steps: [
-      "Pull the repo. Add <code>saxophone()</code>, <code>guitar()</code> and <code>flute()</code> to <code>sound.py</code> and put them in <code>INSTRUMENTS</code>. The GUI's Instrument button picks them up by itself. Tested code is in our Program Guide, Part 12 (Drive).",
+      "Pull the repo. Add the instruments Sir Bob asked for (<b>Alto Saxophone</b>, <b>Acoustic Guitar</b>, <b>Flute</b>) as <code>saxophone()</code>, <code>guitar()</code> and <code>flute()</code> in <code>sound.py</code>, and put them in <code>INSTRUMENTS</code>. The GUI's Instrument button picks them up by itself. Tested code is in our Program Guide, Part 12 (Drive).",
       "Make each one clearly different: change the harmonics, the attack (how the note starts) and the decay (how it fades). The organ stays steady, the piano fades, the bell rings on.",
       "<b>Frequency check (Sir Bob 1):</b> write <code>measure_frequency(wave)</code> with <code>numpy.fft</code>. For every instrument, build A4, C4 and C♯5 and check the measured Hz is within 1% of <code>note_frequency()</code>.",
-      "Record the C♯4 comparison Sir Bob asked for: the same pitch (277.18 Hz) on the piano and the saxophone. Put both waves and their harmonics side by side in your PDF.",
+      "<b>Difference of C♯ Piano to Saxophone</b> (Sir Bob's request): record the C♯4 comparison: the same pitch (277.18 Hz) on the piano and the saxophone. Put both waves and their harmonics side by side in your PDF.",
       "Update <code>README.md</code>: the 6 instruments, the keys, how to run (<code>python gui.py</code>), how to test, and the Python and library versions. Check <code>requirements.txt</code> still lists pygame and numpy.",
       "Write Part C as a PDF: how each instrument is built, the frequency-check table (note, expected Hz, measured Hz, OK) and the C♯ piano vs saxophone comparison. Upload here."
     ],
     include: [
-      "6 instruments, each with its own sound",
+      "Alto Saxophone, Acoustic Guitar and Flute added (Sir Bob's request), 6 instruments in total",
       "Measured frequency vs expected for every instrument",
-      "C♯ on piano vs saxophone: same pitch, different sound",
+      "Difference of C♯ Piano to Saxophone: same pitch, different sound",
       "README run, test and version info"
     ],
     done: [
@@ -2231,6 +2239,11 @@ function viewHome(page) {
     el("tbody", {}, ...SIR_BOB.map(([what, mean, ...who]) => el("tr", {}, el("td", {}, el("b", {}, what)), el("td", {}, mean),
       el("td", {}, ...who.map(id => el("a", { href: "#" + id, style: "display:block;white-space:nowrap" }, MEMBERS.find(x => x.id === id).short))))))));
   main.append(card("Sir Bob's feedback after PR2", fb));
+  const addList = el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
+    el("thead", {}, el("tr", {}, el("th", {}, "To be added"), el("th", {}, "What it should be"), el("th", {}, "Who"))),
+    el("tbody", {}, ...TO_ADD.map(([what, how]) => el("tr", {}, el("td", {}, el("b", {}, what)), el("td", {}, how),
+      el("td", {}, el("a", { href: "#diego", style: "white-space:nowrap" }, "Diego")))))));
+  main.append(card("Instruments to be added (Sir Bob's request)", el("div", {}, el("p", { style: "margin:0 0 10px;color:var(--muted);font-size:14px" }, "Sir Bob asked for these during PR2. They go into sound.py and show up in the app's Instrument button."), addList)));
 
   const grid = el("div", { class: "people" });
   for (const m0 of MEMBERS) {
