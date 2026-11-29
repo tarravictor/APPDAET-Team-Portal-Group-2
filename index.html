@@ -716,13 +716,13 @@ h2 { font-size: 17px; }
 ├── README.md
 ├── .gitignore          (GitHub's Python template)
 ├── requirements.txt    (pygame, numpy)
-├── main.py  app.py  state.py
+├── gui.py  main.py  state.py
 ├── life.py  patterns.py
-├── music.py  sound.py
-├── tests/
+├── music.py  sound.py  keyboard.py
+├── test_life.py  test_sound.py  test_gui.py  test_music.py
 └── docs/
-    ├── pr1/            (report sections, flowchart, wireframe)
-    └── screenshots/</pre>
+    ├── pr1/  pr2/      (past reports)
+    └── pr3/            (parts B–E, report, screenshots)</pre>
       </div>
       <div class="box">
         <div class="label">Git workflow (everyone, every time)</div>
@@ -736,9 +736,10 @@ git push</pre>
       </div>
       <div class="box">
         <div class="label">Who uses whose code</div>
-        <div class="flow"><span class="node">life.py</span><span class="arrow">→</span><span class="node">state.py</span><span class="arrow">→</span><span class="node">app.py</span></div>
-        <div class="flow"><span class="node">music.py</span><span class="arrow">→</span><span class="node">sound.py</span><span class="arrow">→</span><span class="node">app.py</span></div>
-        <p class="msg" style="margin:0">Armas's <code>life.py</code> is needed first. Tumulac's <code>state.py</code> imports it, and Vik's <code>app.py</code> imports everything.</p>
+        <div class="flow"><span class="node">life.py</span><span class="arrow">→</span><span class="node">state.py</span><span class="arrow">→</span><span class="node">gui.py</span></div>
+        <div class="flow"><span class="node">music.py</span><span class="arrow">→</span><span class="node">sound.py</span><span class="arrow">→</span><span class="node">gui.py</span></div>
+        <div class="flow"><span class="node">music.py</span><span class="arrow">→</span><span class="node">keyboard.py</span><span class="arrow">→</span><span class="node">gui.py</span></div>
+        <p class="msg" style="margin:0">For PR3, Manalili's <code>music.py</code> is needed first: Diego's <code>sound.py</code>, Armas's <code>keyboard.py</code> and Tumulac's tests all use it, and Vik's <code>gui.py</code> imports everything.</p>
       </div>
     </div>
 </template>
@@ -1521,6 +1522,291 @@ const PR2 = {
   }
 };
 
+/* Progress Report 3: integration, visualization and system testing.
+   Focus (Sir Bob, after PR2): the MUSIC. Correct frequencies A–G, octave numbers, sharps and flats
+   chosen by the key, and more instruments that each sound different. The Game of Life part is done. */
+const SIR_BOB = [
+  ["Musical notes and frequencies", "Every note from A to G must play its real frequency (A4 = 440 Hz).", "manalili", "diego"],
+  ["Octaves", "Show the octave number with every note: C5 means C in the fifth octave.", "manalili", "vik"],
+  ["Sharps and flats", "Add ♯ and ♭ notes, and decide by the key when a note is written sharp or flat.", "manalili", "armas"],
+  ["Other instruments", "More than one sound. Each instrument must sound clearly different.", "diego"],
+  ["Game of Life animation", "Sir is already satisfied with the animation and its information. Keep it as it is.", "armas"],
+  ["Music integration", "The main challenge: how notes are generated, how frequencies match, and how it all works together.", "vik", "tumulac"]
+];
+
+const PR3 = {
+  manalili: {
+    role: "PR3 · Notes, frequencies, octaves, sharps and flats (music.py)",
+    files: ["music.py", "docs/pr3/B_music_theory.pdf"],
+    depends: "This is the centre of PR3: Sir Bob's points 1, 2, 3 and 6 are mostly your file. Push early. Diego, Armas, Tumulac and Vik all call your new functions.",
+    present: "Notes, frequencies, octaves, sharps and flats · about 2 minutes",
+    sig: `# music.py  (Manalili) · ADD these. Keep every PR2 function working.
+
+LETTERS = ["C", "D", "E", "F", "G", "A", "B"]
+SHARP_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+FLAT_NAMES  = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"]
+
+# key name -> (tonic pitch class 0..11, "major" or "minor", "sharp" or "flat")
+KEYS = {
+    "C major": (0, "major", "sharp"),  "G major": (7, "major", "sharp"),
+    "D major": (2, "major", "sharp"),  "A major": (9, "major", "sharp"),
+    "E major": (4, "major", "sharp"),  "F major": (5, "major", "flat"),
+    "Bb major": (10, "major", "flat"), "Eb major": (3, "major", "flat"),
+    "A minor": (9, "minor", "sharp"),  "E minor": (4, "minor", "sharp"),
+    "D minor": (2, "minor", "flat"),   "G minor": (7, "minor", "flat"),
+}
+
+def note_to_midi(name):
+    """'A4' -> 69, 'C#5' -> 73, 'Db5' -> 73, 'Bb3' -> 58 (also accept ♯ and ♭).
+    Raise ValueError for 'H4', 'C', 'C10', '' ..."""
+
+def note_frequency(name):
+    """'A4' -> 440.0, 'C4' -> 261.63, 'A5' -> 880.0 (Hz, 2 decimals).
+    Uses midi_to_freq: f = 440 x 2^((m - 69) / 12)."""
+
+def accidental_for(key):
+    """'D major' -> 'sharp', 'F major' -> 'flat'. ValueError for an unknown key."""
+
+def note_name(midi, key="C major"):
+    """61 -> 'C#4' in a sharp key, 'Db4' in a flat key. 60 -> 'C4' in every key.
+    The octave number changes at C: B3 (59) is followed by C4 (60)."""
+
+def octave_label(midi, key="C major"):
+    """72 -> 'C in octave 5'. 70 in F major -> 'Bb in octave 4'."""
+
+def key_scale(key):
+    """The 7 notes of the key as pitch classes.
+    'C major' -> [0, 2, 4, 5, 7, 9, 11]; 'A minor' -> [9, 11, 0, 2, 4, 5, 7]."""
+
+# map_generation_to_notes(..., scale) must also accept a key name such as
+# "G major", so the melody uses that key's notes (sharps or flats included).`,
+    steps: [
+      "Pull the repo. Add the code shown in the <b>Code file</b> tab to <code>music.py</code>. Keep every PR2 function working, because the GUI and the tests already use them.",
+      "<b>Frequencies (Sir Bob 1):</b> write <code>note_to_midi()</code> and <code>note_frequency()</code>. Check every natural note A to G in octave 4 against a standard table: C4 261.63, D4 293.66, E4 329.63, F4 349.23, G4 392.00, A4 440.00, B4 493.88 Hz.",
+      "<b>Octaves (Sir Bob 2):</b> <code>note_name(72)</code> is <code>C5</code> and <code>octave_label(72)</code> is <code>C in octave 5</code>. The octave number goes up at C, not at A: B3 is right below C4.",
+      "<b>Sharps and flats (Sir Bob 3):</b> the same key on the piano has two names (C♯ = D♭). Use the key signature to decide: sharp keys (G, D, A, E major; E minor) write ♯, flat keys (F, B♭, E♭ major; D, G minor) write ♭. C major and A minor have none of their own and use ♯.",
+      "Let <code>map_generation_to_notes()</code> take a key name (for example <code>\"G major\"</code>) as the scale, so the melody uses the notes of that key, F♯ included.",
+      "Write Part B as a PDF (2–3 pages): the frequency formula, a table of A to G in octaves 3, 4 and 5 with their Hz, how octave numbers work, and your sharp-or-flat rule with 3 examples.",
+      "Commit in small steps (for example <code>Add note_to_midi and note_frequency</code>) and push. Upload here."
+    ],
+    include: [
+      "A to G with the right Hz (A4 = 440, C4 = 261.63)",
+      "Octave number on every note (C5 = C in octave 5)",
+      "♯ or ♭ chosen by the key, with examples",
+      "At least 8 keys in KEYS (major and minor)",
+      "Bad note names raise ValueError with a clear message"
+    ],
+    done: [
+      "note_frequency(\"A4\") == 440.0 and note_frequency(\"C4\") == 261.63",
+      "note_name(61, \"D major\") == \"C#4\" and note_name(61, \"F major\") == \"Db4\"",
+      "Every PR2 test still passes",
+      "Part B PDF uploaded, your own commits on GitHub"
+    ],
+    slots: [
+      { id: "pr3-music", title: "music.py: notes, frequencies, octaves, sharps and flats", hint: "GitHub commit link, or the .py file", due: "sections" },
+      { id: "pr3-theory", title: "Music theory and frequency explanation", hint: "Part B · PDF", due: "sections" }
+    ]
+  },
+  diego: {
+    role: "PR3 · Instruments that each sound different (sound.py) + README",
+    files: ["sound.py", "README.md", "requirements.txt", "docs/pr3/C_instruments.pdf"],
+    depends: "Uses Manalili's note_frequency and midi_to_freq. Sir Bob's point 4 is yours, and half of point 1: the sound must really be at the note's frequency.",
+    present: "The instruments, and proof the sound matches the note · about 1.5 minutes",
+    sig: `# sound.py  (Diego) · ADD these. Keep Piano, Organ and Bell.
+
+def saxophone(freq):
+    """Reedy: strong harmonics 2-4, short breathy attack, slight vibrato."""
+
+def guitar(freq):
+    """Plucked string: sharp attack, high harmonics fade faster than low ones."""
+
+def flute(freq):
+    """Pure and airy: mostly the fundamental, a weak 2nd harmonic, a little breath noise."""
+
+INSTRUMENTS = {"Piano": piano, "Organ": organ, "Bell": bell,
+               "Saxophone": saxophone, "Guitar": guitar, "Flute": flute}
+
+def measure_frequency(wave):
+    """Strongest frequency in a wave, in Hz, using numpy.fft.
+    measure_frequency(piano(440)) should be about 440."""
+
+# Ideas and tested code for all three are in our Program Guide, Part 12.`,
+    steps: [
+      "Pull the repo. Add <code>saxophone()</code>, <code>guitar()</code> and <code>flute()</code> to <code>sound.py</code> and put them in <code>INSTRUMENTS</code>. The GUI's Instrument button picks them up by itself. Tested code is in our Program Guide, Part 12 (Drive).",
+      "Make each one clearly different: change the harmonics, the attack (how the note starts) and the decay (how it fades). The organ stays steady, the piano fades, the bell rings on.",
+      "<b>Frequency check (Sir Bob 1):</b> write <code>measure_frequency(wave)</code> with <code>numpy.fft</code>. For every instrument, build A4, C4 and C♯5 and check the measured Hz is within 1% of <code>note_frequency()</code>.",
+      "Record the C♯4 comparison Sir Bob asked for: the same pitch (277.18 Hz) on the piano and the saxophone. Put both waves and their harmonics side by side in your PDF.",
+      "Update <code>README.md</code>: the 6 instruments, the keys, how to run (<code>python gui.py</code>), how to test, and the Python and library versions. Check <code>requirements.txt</code> still lists pygame and numpy.",
+      "Write Part C as a PDF: how each instrument is built, the frequency-check table (note, expected Hz, measured Hz, OK) and the C♯ piano vs saxophone comparison. Upload here."
+    ],
+    include: [
+      "6 instruments, each with its own sound",
+      "Measured frequency vs expected for every instrument",
+      "C♯ on piano vs saxophone: same pitch, different sound",
+      "README run, test and version info"
+    ],
+    done: [
+      "The Instrument button cycles through all 6",
+      "Every measured frequency is within 1% of the note",
+      "README works for someone who has never seen the project",
+      "Part C PDF uploaded, your own commits on GitHub"
+    ],
+    slots: [
+      { id: "pr3-sound", title: "sound.py with the new instruments", hint: "GitHub commit link, or the .py file", due: "sections" },
+      { id: "pr3-freqcheck", title: "Instrument and frequency check", hint: "Part C · PDF", due: "sections" },
+      { id: "pr3-readme", title: "Updated README and dependencies", hint: "Link to README.md on GitHub", due: "final" }
+    ]
+  },
+  armas: {
+    role: "PR3 · Piano keyboard that shows the notes being played (keyboard.py)",
+    files: ["keyboard.py", "docs/pr3/screenshots/"],
+    depends: "Your Game of Life is done: Sir Bob is satisfied with it. Now you make the music visible. Uses Manalili's note_name; Vik puts your keyboard under the grid in gui.py.",
+    present: "The keyboard: what you see matches what you hear · about 1.5 minutes",
+    sig: `# keyboard.py  (Armas) · NEW file. Draws a piano keyboard with pygame.
+import pygame
+import music
+
+LOW_MIDI = 36    # C2
+HIGH_MIDI = 84   # C6
+
+def is_black(midi):
+    """True for C#, D#, F#, G#, A# (pitch classes 1, 3, 6, 8, 10)."""
+
+def key_rects(x, y, width, height, low=LOW_MIDI, high=HIGH_MIDI):
+    """{midi: (pygame.Rect, black)} for every key from low to high.
+    White keys share the width; black keys are narrower and drawn on top."""
+
+def draw_keyboard(screen, rects, lit, font, key="C major"):
+    """lit = {midi: "melody" or "bass"} for the notes just played.
+    Melody keys glow orange, bass keys glow blue. Label every C with its octave
+    (C2, C3, C4 ...) and each lit key with music.note_name(midi, key),
+    so sharps and flats follow the chosen key."""`,
+    steps: [
+      "Pull the repo. Create <code>keyboard.py</code> from the <b>Code file</b> tab. No Game of Life code here: it only draws.",
+      "<code>key_rects()</code>: lay out the white keys side by side, then the black keys on top, narrower, between the right white keys.",
+      "<code>draw_keyboard()</code>: light up the keys that were just played (orange for melody, blue for bass). Write the note name on each lit key with <code>music.note_name(midi, key)</code>, so it shows C♯5 in a sharp key and D♭5 in a flat key.",
+      "Label every C with its octave (C2, C3, C4, C5) so anyone can see which octave a note is in (Sir Bob 2).",
+      "Test it in a small pygame window first, then give it to Vik to put under the grid.",
+      "When the app is integrated, take the visualization screenshots: a glider, a blinker, a random board, the same notes in a sharp key and in a flat key, and each instrument. Label each one and upload them as one PDF or ZIP."
+    ],
+    include: [
+      "Keyboard from C2 to C6 with black and white keys",
+      "Lit keys match the notes in the status bar",
+      "Every C labelled with its octave",
+      "Screenshots that prove the picture matches the sound"
+    ],
+    done: [
+      "keyboard.py runs on its own and inside gui.py",
+      "A C♯ shows as C♯ in G major and as D♭ in F major",
+      "Labelled screenshots uploaded",
+      "Your own commits on GitHub"
+    ],
+    slots: [
+      { id: "pr3-keyboard", title: "keyboard.py: the on-screen piano", hint: "GitHub commit link, or the .py file", due: "sections" },
+      { id: "pr3-shots", title: "Application screenshots and visualization evidence", hint: "Labelled images (PDF or ZIP)", due: "final" }
+    ]
+  },
+  tumulac: {
+    role: "PR3 · System testing, acceptance tests and the debugging log",
+    files: ["test_music.py", "test_sound.py", "docs/pr3/D_system_tests.pdf", "docs/pr3/E_debug_log.pdf"],
+    depends: "Write the tests from the expected values now, before the code is finished. Run them as soon as Manalili and Diego push.",
+    present: "Run the tests live; correctness and reliability · about 2 minutes",
+    sig: `# test_music.py  (Tumulac) · NEW file
+import unittest
+import music
+
+class TestFrequencies(unittest.TestCase):      # Sir Bob 1
+    def test_a_to_g_octave_4(self):
+        expected = {"C4": 261.63, "D4": 293.66, "E4": 329.63, "F4": 349.23,
+                    "G4": 392.00, "A4": 440.00, "B4": 493.88}
+        for name, hz in expected.items():
+            self.assertAlmostEqual(music.note_frequency(name), hz, places=2)
+
+class TestOctaves(unittest.TestCase):          # Sir Bob 2
+    # A3 = 220, A5 = 880, octave_label(72) == "C in octave 5", B3 -> C4
+
+class TestSharpsAndFlats(unittest.TestCase):   # Sir Bob 3
+    # note_name(61, "D major") == "C#4", note_name(61, "F major") == "Db4",
+    # note_to_midi("C#5") == note_to_midi("Db5") == 73
+
+class TestBoundaryAndInvalid(unittest.TestCase):
+    # boundary: A0 = 27.5 Hz, C8 = 4186.01 Hz
+    # invalid:  "H4", "C", "C10", unknown key -> ValueError
+
+# test_sound.py: add one test per instrument:
+#   measure_frequency(instrument(440)) is within 1% of 440`,
+    steps: [
+      "Pull the repo. Write <code>test_music.py</code> from the <b>Code file</b> tab: frequencies A to G, octaves, sharps and flats, boundary notes and invalid names.",
+      "Add one frequency test per instrument to <code>test_sound.py</code> using Diego's <code>measure_frequency()</code>.",
+      "Run the acceptance tests from our Project Specification Sheet on the full app (<code>python gui.py</code>): normal, boundary and invalid-input scenarios. Write down each one as Pass or Fail.",
+      "Check the pictures against the numbers: the lit keys, the status bar notes and the Hz shown must all agree with what <code>music.py</code> computed.",
+      "Keep a debugging log from today: date, what broke, how you found it, the fix, and who fixed it. Bugs that are still open go in too.",
+      "Write Part D (system test report: a table of case, input, expected, actual, pass/fail, plus a screenshot of <code>python -m unittest -v</code>) and Part E (the debugging log). Upload both here."
+    ],
+    include: [
+      "Tests for Sir Bob's points 1, 2 and 3",
+      "Normal, boundary and invalid-input cases",
+      "Acceptance tests from the Project Specification Sheet",
+      "Debugging log: problem, cause, fix, who, date",
+      "Unresolved issues explained"
+    ],
+    done: [
+      "python -m unittest runs every test (failures are explained)",
+      "Every acceptance test marked Pass or Fail",
+      "Parts D and E uploaded",
+      "Your own commits on GitHub"
+    ],
+    slots: [
+      { id: "pr3-tests", title: "test_music.py and instrument tests", hint: "GitHub commit link, or the .py files", due: "sections" },
+      { id: "pr3-testreport", title: "System test report and acceptance-test results", hint: "Part D · PDF", due: "final" },
+      { id: "pr3-debug", title: "Debugging and issue-resolution log", hint: "Part E · PDF", due: "final" }
+    ]
+  },
+  vik: {
+    role: "PR3 · Integration in gui.py, the combined report and the presentation",
+    files: ["gui.py", "main.py", "docs/pr3/PR3_Report.pdf"],
+    depends: "You put everyone's work into one app. Start as soon as music.py has note_name(midi, key); add the keyboard and instruments as they arrive.",
+    present: "Live run and how the GUI connects to the algorithm (start), GitHub progress and next steps (end) · about 3 minutes",
+    sig: `# gui.py  (Vik) · what changes for PR3
+#  - KEY button: cycles music.KEYS; the melody follows the chosen key
+#  - Status bar: notes with octave and the key's sharps or flats,
+#    e.g. "Last notes: F#5 D5 + bass B2  ·  F#5 = 739.99 Hz"
+#  - keyboard.draw_keyboard() under the grid (Armas)
+#  - Instrument button: all 6 instruments from sound.INSTRUMENTS (Diego)
+#  - Same Game of Life panel and controls as PR2 (Sir Bob is happy with them)
+
+import keyboard          # Armas
+SCALE = "C major"        # now a key name from music.KEYS`,
+    steps: [
+      "Pull the repo. Add a <b>Key</b> button to <code>gui.py</code> that cycles through <code>music.KEYS</code> and passes the key to <code>map_generation_to_notes()</code>.",
+      "Show every note with its octave and the key's sharps or flats in the status bar, plus the frequency of the last melody note in Hz.",
+      "Put Armas's keyboard under the grid and light it up with the notes of each step. Check the window still fits on a laptop screen.",
+      "Run the whole workflow from a fresh clone using the README: input (pattern, key, instrument), computation, output (grid, keyboard, sound). Try different input scenarios.",
+      "Review the commit history: every member must have PR3 commits. List what is still incomplete.",
+      "Combine Parts B to E into one PDF with the application documentation, the remaining tasks and final improvement plan, and the updated AI assistance disclosure.",
+      "Build the PR3 deck: live run, interface ↔ algorithm, the music features, test cases, correctness, GitHub progress, improvements before the defense."
+    ],
+    include: [
+      "Key picker, octave numbers, ♯/♭ and Hz visible in the app",
+      "Keyboard and 6 instruments working inside gui.py",
+      "Complete workflow from input to output",
+      "Remaining tasks and final improvement plan",
+      "Updated AI assistance disclosure"
+    ],
+    done: [
+      "python gui.py runs from a fresh clone",
+      "Every member has PR3 commits",
+      "Repo link, report and deck uploaded"
+    ],
+    slots: [
+      { id: "pr3-app", title: "Integrated Python application", hint: "GitHub link to gui.py", due: "sections" },
+      { id: "pr3-repo", title: "Current GitHub repository URL", hint: "Paste the link", due: "final" },
+      { id: "pr3-report", title: "Combined PR3 report (documentation, improvement plan, AI disclosure)", hint: "One PDF", due: "final" },
+      { id: "pr3-slides", title: "PR3 presentation", hint: "PDF, or a link to the PPTX", due: "final" }
+    ]
+  }
+};
+
 /* What each member researches for PR1 (answers go in their section, with 3+ cited sources) */
 const W = "https://en.wikipedia.org/wiki/";
 const RESEARCH = {
@@ -1610,7 +1896,8 @@ const RESEARCH = {
   ]
 };
 
-const PRESENT_ORDER = ["manalili", "armas", "tumulac", "diego", "vik"];
+const PRESENT_ORDER_BY = { pr1: ["manalili", "armas", "tumulac", "diego", "vik"], pr2: ["manalili", "armas", "tumulac", "diego", "vik"], pr3: ["vik", "manalili", "diego", "armas", "tumulac"] };
+let PRESENT_ORDER = PRESENT_ORDER_BY.pr3;
 
 /* ------------------------------------------------------------------ helpers */
 const $ = s => document.querySelector(s);
@@ -1737,12 +2024,12 @@ let deadline = null, pr1Date = null;
 let names = {};
 let isOwnerViewer = false, canManage = false;
 let bannerText = "Connecting to the submission folder…", bannerShow = true;
-let stage = "pr2";   /* portal is focused on Progress Report 2 */
+let stage = "pr3";   /* portal is focused on Progress Report 3 (PR1 and PR2 are archives) */
 let route = { view: "home", id: null };
 const activeTab = {};
 let current = "armas";
 
-const STAGE_NAME = { pr1: "Progress Report 1", pr2: "Progress Report 2", final: "Final build" };
+const STAGE_NAME = { pr1: "Progress Report 1", pr2: "Progress Report 2", pr3: "Progress Report 3", final: "Final build" };
 const ICON = {
   home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
   modules: '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
@@ -1759,7 +2046,7 @@ const ICON = {
 const icon = (n, cls = "") => el("span", { class: "ic " + cls, "aria-hidden": "true", html: `<svg class="i" viewBox="0 0 24 24">${ICON[n]}</svg>` });
 
 /* ================================================================== helpers */
-const STAGE_DATA = { pr1: PR1, pr2: PR2 };
+const STAGE_DATA = { pr1: PR1, pr2: PR2, pr3: PR3 };
 const viewOf = (m, st = stage) => STAGE_DATA[st] ? Object.assign({}, m, STAGE_DATA[st][m.id], { id: m.id, name: m.name, short: m.short, lead: m.lead }) : m;
 const slotItems = (m, s) => subs.filter(x => x.data.member === m && x.data.slot === s);
 const cleanRole = r => r.replace(/^PR\d · /, "");
@@ -1769,21 +2056,27 @@ function phaseDue(phaseId) {
   const d = new Date(deadline + "T12:00:00"); d.setDate(d.getDate() - p.offset);
   return "Due " + fmtDate(d);
 }
-const SUBMIT_BY = "2026-11-24";   /* Vik: every PR2 item is due Tuesday, Nov 24 (strict) */
+/* PR3 presentation date: not announced yet. When Sir Bob gives it, set it here as "YYYY-MM-DD".
+   Code and part PDFs are then due 3 days before; the report, screenshots and slides the day before. */
+const PR3_DATE = null;
+const shiftDate = (iso, days) => { if (!iso) return null; const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + days); return d.toLocaleDateString("en-CA"); };
+const SUBMIT_BY = shiftDate(PR3_DATE, -1);
+const ARCHIVE_DUE = { pr1: "Nov 11", pr2: "Nov 24" };
 function dueDateOf(slot) {
-  if (slot.due && SUBMIT_BY) return new Date(SUBMIT_BY + "T12:00:00");
   if (slot.due) {
     if (!pr1Date) return null;
-    const d = new Date(pr1Date + "T12:00:00"); if (slot.due === "sections") d.setDate(d.getDate() - 2); return d;
+    const d = new Date(pr1Date + "T12:00:00"); d.setDate(d.getDate() - (slot.due === "sections" ? 3 : 1)); return d;
   }
   if (!deadline) return null;
   const p = PHASES.find(x => x.id === slot.phase);
   const d = new Date(deadline + "T12:00:00"); d.setDate(d.getDate() - p.offset); return d;
 }
 function dueText(slot) {
+  const arch = /^(pr[12])-/.exec(slot.id || "");
+  if (arch) return "Due " + ARCHIVE_DUE[arch[1]];
   if (!slot.due) return phaseDue(slot.phase);
   const d = dueDateOf(slot);
-  if (!d) return slot.due === "sections" ? "2 days before PR2" : "PR2 day";
+  if (!d) return slot.due === "sections" ? "3 days before PR3" : "Day before PR3";
   return "Due " + fmtDate(d);
 }
 const dueRank = s => s.due ? (s.due === "sections" ? 0 : 1) : 10 + s.phase;
@@ -1811,12 +2104,13 @@ function daysTo(dateStr, offset = 0) {
 const dayWord = n => n === 0 ? "today" : n === 1 ? "tomorrow" : n === -1 ? "yesterday" : n > 0 ? `in ${n} days` : `${-n} days ago`;
 function prCountdown(short) {
   const n = daysTo(pr1Date), k = daysTo(SUBMIT_BY);
+  if (n === null) return short ? "PR3 date TBA" : "The PR3 date is not announced yet. Start now: the music work takes the longest.";
   if (short) {
-    if (k !== null && k >= 0) return k === 0 ? "Due today · PR2 tomorrow" : `Due Tue, Nov 24 · ${dayWord(k)}`;
-    return n === null ? "PR2 date TBA" : n > 0 ? `PR2 presentation ${dayWord(n)}` : n === 0 ? "PR2 presentation today" : "PR2 done";
+    if (k !== null && k >= 0) return k === 0 ? "Everything due today" : `Everything due ${dayWord(k)}`;
+    return n > 0 ? `PR3 presentation ${dayWord(n)}` : n === 0 ? "PR3 presentation today" : "PR3 done";
   }
-  const due = k === null ? "" : k >= 0 ? `Everything is due Tuesday, Nov 24 (${dayWord(k)}). ` : "Submissions closed on Tuesday, Nov 24. ";
-  const pres = n === null ? "" : n >= 0 ? `The PR2 presentation is Wednesday, Nov 25 (${dayWord(n)}).` : "PR2 was presented on Nov 25.";
+  const due = k >= 0 ? `Everything is due ${fmtDate(new Date(SUBMIT_BY + "T12:00:00"))} (${dayWord(k)}). ` : "Submissions are closed. ";
+  const pres = n >= 0 ? `The PR3 presentation is ${fmtDate(new Date(pr1Date + "T12:00:00"))} (${dayWord(n)}).` : "PR3 has been presented.";
   return (due + pres).trim();
 }
 const avatarEl = (m, cls = "") => el("div", { class: "avatar " + cls, style: `background:${COLORS[m.id]}`, "aria-hidden": "true" }, initials(m.name));
@@ -1825,7 +2119,7 @@ const totalSlots = () => MEMBERS.map(m => viewOf(m)).reduce((n, m) => n + m.slot
 function progressBadge() {
   const total = totalSlots(), missing = missingCount(), done = total - missing;
   const state = done === 0 ? "none" : missing === 0 ? "all" : "some";
-  const title = state === "all" ? `All ${total} PR2 items submitted` : `${missing} of ${total} PR2 items still missing`;
+  const title = state === "all" ? `All ${total} PR3 items submitted` : `${missing} of ${total} PR3 items still missing`;
   return el("span", { class: "badge " + state, title, "aria-label": title }, state === "all" ? "✓" : String(missing));
 }
 const missingCount = () => MEMBERS.map(m => viewOf(m)).reduce((n, m) => n + m.slots.filter(s => !slotItems(m.id, s.id).length).length, 0);
@@ -1840,10 +2134,10 @@ function renderSidebar() {
     return a;
   };
   sb.append(el("div", { class: "course" }, el("div", { class: "name" }, "APPDAET Project 06"), el("div", { class: "code" }, "Game of Life · Group 2")));
-  sb.append(link("#", "home", "Home", "home"), link("#modules", "modules", "Progress Report 2", "modules"),
+  sb.append(link("#", "home", "Home", "home"), link("#modules", "modules", "Progress Report 3", "modules"),
     link("#assignments", "assign", "Assignments", "assignments", progressBadge()), link("#folder", "folder", "Submissions", "folder"),
     link("#people", "people", "People", "people"));
-  sb.append(el("div", { class: "navgroup" }, "Course"), link("#rules", "book", "Resources", "rules"), link("#timeline", "cal", "PR2 schedule", "timeline"));
+  sb.append(el("div", { class: "navgroup" }, "Course"), link("#rules", "book", "Resources", "rules"), link("#timeline", "cal", "PR3 schedule", "timeline"));
   sb.append(el("div", { class: "navgroup" }, "Group members"));
   for (const m of MEMBERS) {
     const [d, t] = progress(viewOf(m));
@@ -1852,7 +2146,8 @@ function renderSidebar() {
       el("span", { class: "cnt" + (d === t ? " ok" : "") }, d === t ? "✓" : `${d}/${t}`));
     sb.append(a);
   }
-  sb.append(el("div", { class: "navgroup" }, "Past reports"), link("#pr1", "check", "Progress Report 1", "pr1", el("span", { class: "badge all" }, "✓")));
+  sb.append(el("div", { class: "navgroup" }, "Past reports"), link("#pr2", "check", "Progress Report 2", "pr2", el("span", { class: "badge all" }, "✓")),
+    link("#pr1", "check", "Progress Report 1", "pr1", el("span", { class: "badge all" }, "✓")));
   sb.append(el("div", { class: "foot" },
     el("button", { type: "button", class: "legal-link", onclick: () => openLegal("privacy") }, "Privacy"), " · ",
     el("button", { type: "button", class: "legal-link", onclick: () => openLegal("terms") }, "Terms"), " · ",
@@ -1911,23 +2206,28 @@ function viewHome(page) {
   page.append(el("div", { class: "hero" },
     el("div", { class: "in hero-grid" },
       el("div", { class: "hero-main" },
-        el("span", { class: "k" }, "APPDAET · Game of Life with Music · Progress Report 2"),
+        el("span", { class: "k" }, "APPDAET · Game of Life with Music · Progress Report 3"),
         el("h1", {}, greet + ", Group 2"),
-        el("p", {}, "PR2 is working code: the algorithm runs, the generations evolve, and the tests pass. Pick your name below to see your part."),
-        el("div", { class: "qas" }, qa("#modules", "modules", "PR2 module"), qa("#assignments", "assign", "Assignments"), qa("#folder", "folder", "Submissions"), qa("#pr1", "check", "PR1 archive"))),
+        el("p", {}, "PR3 is the integrated app, and this time the focus is the music: the right frequency for every note, octave numbers, sharps and flats, and more instruments. Pick your name below to see your part."),
+        el("div", { class: "qas" }, qa("#modules", "modules", "PR3 module"), qa("#assignments", "assign", "Assignments"), qa("#folder", "folder", "Submissions"), qa("#pr2", "check", "PR2 archive"), qa("#pr1", "check", "PR1 archive"))),
       el("div", { class: "hero-dl" },
         el("span", { class: "k" }, "Submission deadline"),
         el("div", { class: "big" }, left === null ? "–" : String(Math.max(left, 0)), el("small", {}, left === 1 ? " day" : " days")),
-        el("b", {}, "Tue, Nov 24 · strict"),
-        el("small", { class: "pres" }, "Presentation: Wed, Nov 25"),
+        el("b", {}, SUBMIT_BY ? fmtDate(new Date(SUBMIT_BY + "T12:00:00")) + " · strict" : "Date TBA"),
+        el("small", { class: "pres" }, pr1Date ? "Presentation: " + fmtDate(new Date(pr1Date + "T12:00:00")) : "Presentation: TBA (waiting for Sir Bob)"),
         el("div", { class: "hero-prog" }, el("span", {}, `${done} of ${tot} items in`), el("div", { class: "hbar" }, el("span", { style: `width:${tot ? Math.round(done / tot * 100) : 0}%` })))))));
 
   const main = el("div", { style: "display:grid;gap:22px;min-width:0" });
   main.append(card(el("div", { style: "display:flex;gap:10px;align-items:center" }, icon("mega"), el("h2", {}, "Announcement")),
     el("div", { class: "announce" }, el("div", { class: "dot", html: `<svg class="i" viewBox="0 0 24 24">${ICON.mega}</svg>` }),
-      el("div", {}, el("b", {}, "Progress Report 2 is open"),
-        el("p", {}, "PR2 is about working code: the Game of Life rules must run and produce correct generations, with at least 3 normal tests, 1 boundary test and 1 invalid-input test. The full GUI is not needed yet. Click your name below to see your part and where to submit."),
-        el("small", {}, "Strict deadline: every PR2 item is due Tuesday, Nov 24. Submit early; no extensions without a valid reason. We present PR2 on Wednesday, Nov 25.")))));
+      el("div", {}, el("b", {}, "Progress Report 3 is open: focus on the music"),
+        el("p", {}, "Sir Bob is satisfied with our Game of Life animation. For PR3 he wants the music to be right: every note at its real frequency, the octave number on every note, sharps and flats chosen by the key, and more instruments that each sound different. PR3 also needs the full app working together, system tests and a debugging log. Click your name below to see your part."),
+        el("small", {}, "The PR3 date is not announced yet. Start now; this page will show the deadlines as soon as we know them.")))));
+  const fb = el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
+    el("thead", {}, el("tr", {}, el("th", {}, "Sir Bob's feedback"), el("th", {}, "What it means"), el("th", {}, "Who"))),
+    el("tbody", {}, ...SIR_BOB.map(([what, mean, ...who]) => el("tr", {}, el("td", {}, el("b", {}, what)), el("td", {}, mean),
+      el("td", {}, ...who.map(id => el("a", { href: "#" + id, style: "display:block;white-space:nowrap" }, MEMBERS.find(x => x.id === id).short))))))));
+  main.append(card("Sir Bob's feedback after PR2", fb));
 
   const grid = el("div", { class: "people" });
   for (const m0 of MEMBERS) {
@@ -1937,7 +2237,7 @@ function viewHome(page) {
       el("div", { class: "prog" }, el("span", {}, `${d} of ${t} submitted`), progBar(d, t)),
       el("span", { class: "go" }, "Open my tasks →")));
   }
-  main.append(card("Who are you? Click your name", [el("p", { class: "sub", style: "margin:0 0 12px" }, "Each card opens your Progress Report 2 part: steps, your code file and the Submit box."), grid]));
+  main.append(card("Who are you? Click your name", [el("p", { class: "sub", style: "margin:0 0 12px" }, "Each card opens your Progress Report 3 part: steps, your code file and the Submit box."), grid]));
 
   const mods = el("div", { style: "display:grid;gap:12px" });
   let D = 0, T = 0;
@@ -1947,7 +2247,7 @@ function viewHome(page) {
       el("div", { style: "display:flex;justify-content:space-between;gap:8px" }, el("b", {}, m.short), el("span", { class: "foot-note" }, `${d}/${t} items`)),
       progBar(d, t)));
   }
-  main.append(card("Progress Report 2 progress", mods, statusPill(D, T)));
+  main.append(card("Progress Report 3 progress", mods, statusPill(D, T)));
 
   const side = el("div", { class: "side" });
   const todo = el("ul", { class: "todo" });
@@ -1962,9 +2262,9 @@ function viewHome(page) {
 
   const fmtLong = v => new Date(v + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
   const dates = el("div", { class: "dates" },
-    el("div", {}, el("span", {}, "Code, tests and section PDFs"), el("b", {}, pr1Date ? dueText({ due: "sections" }).replace("Due ", "") : "2 days before")),
-    el("div", {}, el("span", {}, "Combined report, screenshots + slides"), el("b", {}, pr1Date ? dueText({ due: "final" }).replace("Due ", "") : "PR2 day")),
-    el("div", {}, el("span", {}, "Progress Report 2 presentation"), el("b", {}, pr1Date ? fmtLong(pr1Date) : "TBA")));
+    el("div", {}, el("span", {}, "Code, tests and part PDFs"), el("b", {}, pr1Date ? dueText({ due: "sections" }).replace("Due ", "") : "3 days before PR3")),
+    el("div", {}, el("span", {}, "Report, test report, screenshots + slides"), el("b", {}, pr1Date ? dueText({ due: "final" }).replace("Due ", "") : "Day before PR3")),
+    el("div", {}, el("span", {}, "Progress Report 3 presentation"), el("b", {}, pr1Date ? fmtLong(pr1Date) : "TBA")));
   const body = [dates];
   if (isOwnerViewer && db) {
     const p = el("input", { type: "date", id: "pr1Input", value: pr1Date || "" });
@@ -1978,14 +2278,16 @@ function viewHome(page) {
     });
     body.push(el("div", { class: "owner", style: "margin-top:12px;padding-top:12px;border-top:1px solid var(--line)" },
       el("div", { class: "label", style: "margin:0" }, "Only you see this"),
-      el("label", { for: "pr1Input" }, "PR2 presentation date", p),
+      el("label", { for: "pr1Input" }, "PR3 presentation date", p),
       el("div", { class: "actions" }, btn, note)));
   }
   const tileD = (mon, day, title, sub, cls = "") => el("div", { class: "up " + cls }, el("div", { class: "dt" }, el("small", {}, mon), el("b", {}, day)), el("div", {}, el("b", {}, title), el("small", {}, sub)));
-  const k24 = daysTo(SUBMIT_BY);
+  const k24 = daysTo(SUBMIT_BY), sub = SUBMIT_BY ? new Date(SUBMIT_BY + "T12:00:00") : null, pres = pr1Date ? new Date(pr1Date + "T12:00:00") : null;
+  const mon = d => d ? d.toLocaleDateString("en-US", { month: "short" }) : "TBA", day = d => d ? String(d.getDate()) : "–";
   const up = el("div", { class: "uplist" },
-    tileD("Nov", "24", "PR2 submissions due", k24 === null ? "Strict" : k24 > 0 ? `${dayWord(k24)[0].toUpperCase() + dayWord(k24).slice(1)} · strict` : k24 === 0 ? "Today · strict" : "Closed", "hot"),
-    tileD("Nov", "25", "PR2 presentation", "Wednesday · live run, 8–10 minutes"),
+    tileD(mon(sub), day(sub), "PR3 submissions due", k24 === null ? "Date TBA · the day before PR3" : k24 > 0 ? `${dayWord(k24)[0].toUpperCase() + dayWord(k24).slice(1)} · strict` : k24 === 0 ? "Today · strict" : "Closed", "hot"),
+    tileD(mon(pres), day(pres), "PR3 presentation", "Live run of the integrated app, 8–10 minutes"),
+    tileD("Nov", "25", "Progress Report 2", "Presented · all files in the PR2 archive", "past"),
     tileD("Nov", "11", "Progress Report 1", "Presented · all files in the PR1 archive", "past"));
   side.append(card("Upcoming", [up].concat(body.slice(1))));
   if (isOwnerViewer && db) side.append(driveCard());
@@ -1994,11 +2296,11 @@ function viewHome(page) {
 
 function viewModules(page) {
   renderCrumbs([["Home", "#"], ["Modules"]]);
-  page.append(pageHead("Progress Report 2", "Core algorithm implementation and functional prototype. Click a row to open that part."));
+  page.append(pageHead("Progress Report 3", "Application integration, visualization and system testing, with the focus on the music. Click a row to open that part."));
   const sec = el("section", { class: "card module" });
   const all = MEMBERS.map(m => viewOf(m)); let d = 0, t = 0;
   all.forEach(m => { const p = progress(m); d += p[0]; t += p[1]; });
-  sec.append(el("div", { class: "hd" }, el("div", {}, el("h2", {}, "Module · Progress Report 2"),
+  sec.append(el("div", { class: "hd" }, el("div", {}, el("h2", {}, "Module · Progress Report 3"),
     el("div", { class: "meta" }, "In presentation order · " + prCountdown(false))), statusPill(d, t)));
   const rows = el("div");
   for (const id of PRESENT_ORDER) {
@@ -2010,21 +2312,21 @@ function viewModules(page) {
       el("div", { class: "mprog" }, progBar(dd, tt), el("span", {}, `${dd}/${tt}`))));
   }
   rows.append(el("a", { class: "mrow", href: "#rules" }, icon("book"), el("div", {}, el("b", {}, "Resources: rules, repo structure, Git workflow"), el("small", {}, "Read before you start")), el("span")));
-  rows.append(el("a", { class: "mrow", href: "#timeline" }, icon("cal"), el("div", {}, el("b", {}, "PR2 schedule"), el("small", {}, "What happens on which day")), el("span")));
+  rows.append(el("a", { class: "mrow", href: "#timeline" }, icon("cal"), el("div", {}, el("b", {}, "PR3 schedule"), el("small", {}, "What happens on which day")), el("span")));
   sec.append(rows);
   page.append(sec);
 
   const req = [
-    ["Core algorithm source code", "Python files in GitHub", "armas", "pr2-life"],
-    ["Functional prototype", "Runnable Python project in GitHub", "vik", "pr2-proto"],
-    ["Algorithm implementation explanation", "PDF", "armas", "pr2-algo"],
-    ["Updated functional decomposition", "PDF", "tumulac", "pr2-decomp"],
-    ["Initial test case documentation", "PDF", "tumulac", "pr2-testdoc"],
-    ["Actual program output evidence", "Screenshots", "manalili", "pr2-shots"],
-    ["Updated GitHub repository URL", "Direct link", "vik", "pr2-repo"],
-    ["Development history and contribution summary", "Inside the combined report", "vik", "pr2-report"],
-    ["Progress Report 2 presentation", "PPTX or PDF", "vik", "pr2-slides"],
-    ["Updated AI assistance disclosure", "Inside the combined report", "vik", "pr2-report"]
+    ["Integrated Python application", "Complete source in GitHub", "vik", "pr3-app"],
+    ["Updated application documentation", "Inside the combined report (PDF)", "vik", "pr3-report"],
+    ["System test report and acceptance-test results", "PDF", "tumulac", "pr3-testreport"],
+    ["Debugging and issue-resolution log", "PDF", "tumulac", "pr3-debug"],
+    ["Application screenshots and visualization evidence", "Images or PDF", "armas", "pr3-shots"],
+    ["Updated README and dependencies", "GitHub files", "diego", "pr3-readme"],
+    ["Current GitHub repository URL", "Direct link", "vik", "pr3-repo"],
+    ["Remaining tasks and final improvement plan", "Inside the combined report", "vik", "pr3-report"],
+    ["Progress Report 3 presentation", "PPTX or PDF", "vik", "pr3-slides"],
+    ["Updated AI assistance disclosure", "Inside the combined report", "vik", "pr3-report"]
   ];
   const body = el("tbody");
   req.forEach(([what, fmt, who, slot]) => {
@@ -2032,13 +2334,13 @@ function viewModules(page) {
     body.append(el("tr", {}, el("td", {}, what), el("td", {}, fmt), el("td", {}, el("a", { href: "#" + who }, m.short)),
       el("td", {}, el("span", { class: "pill " + (n ? "in" : "miss") }, n ? "In" : "Missing"))));
   });
-  page.append(el("section", { class: "card" }, el("div", { class: "hd" }, el("h2", {}, "Required submissions (from the PR2 brief)"), el("span", { class: "foot-note" }, "Explanation, decomposition, tests and contributions may be one PDF")),
+  page.append(el("section", { class: "card" }, el("div", { class: "hd" }, el("h2", {}, "Required submissions (from the PR3 brief)"), el("span", { class: "foot-note" }, "Documentation, test results, debugging log and improvement plan may be one PDF")),
     el("div", { class: "tbl-wrap" }, el("table", { class: "t" }, el("thead", {}, el("tr", {}, el("th", {}, "Deliverable"), el("th", {}, "Format"), el("th", {}, "Owner"), el("th", {}, "Status"))), body))));
 }
 
 function viewAssignments(page) {
   renderCrumbs([["Home", "#"], ["Assignments"]]);
-  page.append(pageHead("Assignments", "Every Progress Report 2 item, earliest due first."));
+  page.append(pageHead("Assignments", "Every Progress Report 3 item, earliest due first."));
   const rows = [];
   MEMBERS.forEach(m0 => { const m = viewOf(m0); m.slots.forEach(s => rows.push({ m, s })); });
   rows.sort((a, b) => dueRank(a.s) - dueRank(b.s) || a.m.short.localeCompare(b.m.short));
@@ -2064,20 +2366,20 @@ function viewPeople(page) {
       el("td", {}, el("a", { href: "#" + m.id, style: "text-decoration:none;color:inherit" }, el("div", { class: "who" }, avatarEl(m), el("div", {}, el("b", {}, m.name), m.lead ? el("div", { class: "foot-note" }, "Group leader") : "")))),
       el("td", {}, cleanRole(viewOf(m).role)),
       el("td", {}, viewOf(m).present.replace(" · ", ", ")),
-      el("td", {}, ...m.files.filter(f => f.endsWith(".py")).map(f => el("code", { style: "margin:0 4px 4px 0;display:inline-block" }, f)))));
+      el("td", {}, ...viewOf(m).files.filter(f => f.endsWith(".py")).map(f => el("code", { style: "margin:0 4px 4px 0;display:inline-block" }, f)))));
   }
   page.append(el("section", { class: "card" }, el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
-    el("thead", {}, el("tr", {}, el("th", {}, "Name"), el("th", {}, "PR2 part"), el("th", {}, "Presents"), el("th", {}, "Code files"))), body))));
+    el("thead", {}, el("tr", {}, el("th", {}, "Name"), el("th", {}, "PR3 part"), el("th", {}, "Presents"), el("th", {}, "Code files"))), body))));
 }
 
 function viewFolder(page) {
   renderCrumbs([["Home", "#"], ["Submissions"]]);
-  page.append(pageHead("Submissions", "Everything handed in for Progress Report 2, with Progress Report 1 below for reference. Click a file to open it."));
+  page.append(pageHead("Submissions", "Everything handed in for Progress Report 3, with Progress Reports 2 and 1 below for reference. Click a file to open it."));
   const counts = {};
   const body = el("tbody");
-  for (const st of ["pr2", "pr1"]) {
+  for (const st of ["pr3", "pr2", "pr1"]) {
     let total = 0, filled = 0;
-    body.append(el("tr", { class: "stagehead" }, el("td", { colspan: "6" }, STAGE_NAME[st] + (st === "pr1" ? " · presented Nov 11" : ""))));
+    body.append(el("tr", { class: "stagehead" }, el("td", { colspan: "6" }, STAGE_NAME[st] + (st === "pr1" ? " · presented Nov 11" : st === "pr2" ? " · presented Nov 25" : ""))));
     for (const m0 of MEMBERS) {
       const m = viewOf(m0, st);
       body.append(el("tr", { class: "grp" }, el("td", { colspan: "6" }, el("div", { class: "who" }, avatarEl(m), m.name))));
@@ -2098,8 +2400,9 @@ function viewFolder(page) {
     counts[st] = [filled, total];
   }
   page.append(el("div", { class: "summary" },
-    el("div", { class: "tile" }, el("div", { class: "big" }, `${counts.pr2[0]}/${counts.pr2[1]}`), el("div", { class: "sm" }, "PR2 items in")),
-    el("div", { class: "tile" }, el("div", { class: "big" }, String(counts.pr2[1] - counts.pr2[0])), el("div", { class: "sm" }, "PR2 still missing")),
+    el("div", { class: "tile" }, el("div", { class: "big" }, `${counts.pr3[0]}/${counts.pr3[1]}`), el("div", { class: "sm" }, "PR3 items in")),
+    el("div", { class: "tile" }, el("div", { class: "big" }, String(counts.pr3[1] - counts.pr3[0])), el("div", { class: "sm" }, "PR3 still missing")),
+    el("div", { class: "tile" }, el("div", { class: "big" }, `${counts.pr2[0]}/${counts.pr2[1]}`), el("div", { class: "sm" }, "PR2 items (done)")),
     el("div", { class: "tile" }, el("div", { class: "big" }, `${counts.pr1[0]}/${counts.pr1[1]}`), el("div", { class: "sm" }, "PR1 items (done)")),
     el("div", { class: "tile" }, el("div", { class: "big" }, String(subs.length)), el("div", { class: "sm" }, "files and links"))));
   page.append(el("section", { class: "card" }, el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
@@ -2110,9 +2413,8 @@ function viewFolder(page) {
 }
 
 function viewPR1(page) {
-  renderCrumbs([["Home", "#"], ["Progress Report 1"]]);
-  page.append(pageHead("Progress Report 1", "Project foundation, planning and GitHub initialization. Presented Nov 11, 2026. Every file the group handed in is below."));
-  const req = [
+  viewArchive(page, { name: "Progress Report 1", short: "PR1", sub: "Project foundation, planning and GitHub initialization. Presented Nov 11, 2026. Every file the group handed in is below.",
+    date: "Nov 11", folder: "https://drive.google.com/drive/folders/1OJQ7x9MtcgyRUGaQkcX1NL5vdOQx_63Q", req: [
     ["Project proposal and requirements analysis", "Section A · PDF", "manalili", "pr1-scope"],
     ["Main algorithm flowchart or pseudocode", "Section B1 · PDF", "armas", "pr1-algo"],
     ["Functional decomposition and program structure", "Section B2 · PDF", "tumulac", "pr1-decomp"],
@@ -2123,7 +2425,32 @@ function viewPR1(page) {
     ["GitHub initialization evidence", "Screenshots", "vik", "pr1-gh"],
     ["Development timeline and member responsibilities", "Section E · PDF", "vik", "pr1-pm"],
     ["Progress Report 1 presentation", "PDF / Canva", "vik", "pr1-slides"]
-  ];
+  ] });
+}
+
+function viewPR2(page) {
+  viewArchive(page, { name: "Progress Report 2", short: "PR2", sub: "Core algorithm implementation and functional prototype. Presented Nov 25, 2026. Every file the group handed in is below.",
+    date: "Nov 25", folder: "https://drive.google.com/drive/folders/1aWoBSvlqrumuNmgoKNLwYFHjkH64YRcj", req: [
+    ["Core algorithm source code", "Python files in GitHub", "armas", "pr2-life"],
+    ["Algorithm implementation explanation", "Part A · PDF", "armas", "pr2-algo"],
+    ["Working state.py and unit tests", "Python files in GitHub", "tumulac", "pr2-tests"],
+    ["Initial test case documentation", "Part D · PDF", "tumulac", "pr2-testdoc"],
+    ["Updated functional decomposition", "Part B · PDF", "tumulac", "pr2-decomp"],
+    ["Working music.py", "Python file in GitHub", "manalili", "pr2-music"],
+    ["Actual program output evidence", "Screenshots", "manalili", "pr2-shots"],
+    ["sound.py connected to music.py", "Python file in GitHub", "diego", "pr2-sound"],
+    ["README with run instructions", "GitHub file", "diego", "pr2-readme"],
+    ["Functional prototype", "Runnable Python project in GitHub", "vik", "pr2-proto"],
+    ["Updated GitHub repository URL", "Direct link", "vik", "pr2-repo"],
+    ["Combined PR2 report (contributions + AI disclosure)", "One PDF", "vik", "pr2-report"],
+    ["Progress Report 2 presentation", "PDF", "vik", "pr2-slides"]
+  ] });
+}
+
+function viewArchive(page, A) {
+  renderCrumbs([["Home", "#"], [A.name]]);
+  page.append(pageHead(A.name, A.sub));
+  const req = A.req;
   let inN = 0;
   const body = el("tbody");
   req.forEach(([what, fmt, who, slot]) => {
@@ -2137,11 +2464,11 @@ function viewPR1(page) {
       el("td", {}, el("span", { class: "pill " + (items.length ? "in" : "due") }, items.length ? "Submitted" : "In folder"))));
   });
   page.append(el("div", { class: "summary" },
-    el("div", { class: "tile" }, el("div", { class: "big" }, "Nov 11"), el("div", { class: "sm" }, "Presented")),
+    el("div", { class: "tile" }, el("div", { class: "big" }, A.date), el("div", { class: "sm" }, "Presented")),
     el("div", { class: "tile" }, el("div", { class: "big" }, `${inN}/${req.length}`), el("div", { class: "sm" }, "Uploaded through the portal")),
-    el("a", { class: "tile tlink", href: "https://drive.google.com/drive/folders/1OJQ7x9MtcgyRUGaQkcX1NL5vdOQx_63Q", target: "_blank", rel: "noopener" }, el("div", { class: "big" }, "Folder ↗"), el("div", { class: "sm" }, "READY FOR SUBMISSION (final PDFs)")),
+    el("a", { class: "tile tlink", href: A.folder, target: "_blank", rel: "noopener" }, el("div", { class: "big" }, "Folder ↗"), el("div", { class: "sm" }, "READY FOR SUBMISSION (final PDFs)")),
     el("a", { class: "tile tlink", href: "https://github.com/tarravictor/Game-of-Life-Final-Project-Group-2", target: "_blank", rel: "noopener" }, el("div", { class: "big" }, "GitHub ↗"), el("div", { class: "sm" }, "Project repository"))));
-  page.append(el("section", { class: "card" }, el("div", { class: "hd" }, el("h2", {}, "PR1 submissions"), el("span", { class: "pill in" }, "Done")),
+  page.append(el("section", { class: "card" }, el("div", { class: "hd" }, el("h2", {}, A.short + " submissions"), el("span", { class: "pill in" }, "Done")),
     el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
       el("thead", {}, el("tr", {}, el("th", {}, "Deliverable"), el("th", {}, "Owner"), el("th", {}, "Files and links"), el("th", {}, "Status"))), body))));
 }
@@ -2154,19 +2481,20 @@ function viewRules(page) {
 
 function viewTimeline(page) {
   renderCrumbs([["Home", "#"], ["Calendar"]]);
-  page.append(pageHead("PR2 schedule", pr1Date ? prCountdown(false) : "Dates appear once the PR2 presentation date is announced."));
+  page.append(pageHead("PR3 schedule", pr1Date ? prCountdown(false) : "Dates appear once Sir Bob announces the PR3 date. The order below stays the same."));
   const at = off => { if (!pr1Date) return null; const d = new Date(pr1Date + "T12:00:00"); d.setDate(d.getDate() - off); return d; };
   const steps = [
-    [4, null, "life.py works", "Armas pushes a working life.py and patterns.py. Everyone else depends on it."],
-    [3, null, "Everyone's file works", "Tumulac: state.py + tests. Manalili: music.py. Diego: sound.py + README. Vik: main.py prototype."],
-    [2, null, "Tests run, screenshots taken", "Tumulac runs the test cases; Manalili captures the program output. PDFs written."],
-    [1, null, "Everything due (strict)", "All code, PDFs and screenshots uploaded here and pushed to GitHub. Vik builds the combined report and the deck."],
-    [0, null, "Progress Report 2", "Live execution, test cases, GitHub history, and submit everything to the PR2 bin."]
+    [6, null, "Music core pushed", "Manalili: note_to_midi, note_frequency, note_name with keys, octave_label. Diego: saxophone, guitar, flute."],
+    [5, null, "Everyone's piece works", "Armas: keyboard.py. Diego: measure_frequency. Tumulac: test_music.py written from the expected values."],
+    [4, null, "Integrated app", "Vik puts the key picker, the keyboard and the 6 instruments into gui.py. Everyone pulls and runs it."],
+    [3, null, "Code + part PDFs due", "All code pushed. Parts B (music) and C (instruments) uploaded. Tumulac runs the system and acceptance tests."],
+    [1, null, "Everything due (strict)", "Test report, debugging log, screenshots and README in. Vik builds the combined report and the deck."],
+    [0, null, "Progress Report 3", "Live run of the integrated app, test cases, GitHub progress, and what is left before the defense."]
   ];
   const t = el("div", { class: "timeline" });
   steps.forEach(([off, label, title, text], i) => {
     const d = at(off), n = pr1Date ? daysTo(pr1Date, off) : null;
-    const when = label && (!d || n > 0) ? label : d ? `${d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}${n !== null ? " · " + dayWord(n) : ""}` : ["", "", "", "Tue, Nov 24", "PR2 day"][i];
+    const when = label && (!d || n > 0) ? label : d ? `${d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}${n !== null ? " · " + dayWord(n) : ""}` : ["Day 1", "Day 2", "Day 3", "3 days before", "Day before", "PR3 day"][i];
     t.append(el("div", { class: "phasebox" + (n === 0 ? " pr1box" : "") + (n !== null && n < 0 ? " pastbox" : "") }, el("span", { class: "days" }, when || label), el("h3", {}, `${i + 1} · ${title}`), el("p", {}, text)));
   });
   page.append(el("section", { class: "card" }, t));
@@ -2175,7 +2503,7 @@ function viewTimeline(page) {
 function viewMember(page) {
   const m0 = MEMBERS.find(x => x.id === route.id), m = viewOf(m0);
   current = m.id;
-  renderCrumbs([["Home", "#"], ["Progress Report 2", "#modules"], [m.short]]);
+  renderCrumbs([["Home", "#"], ["Progress Report 3", "#modules"], [m.short]]);
   page.append(bannerEl());
   const [d, t] = progress(m);
   const first = m.slots.slice().sort((a, b) => dueRank(a) - dueRank(b))[0];
@@ -2192,7 +2520,7 @@ function viewMember(page) {
       el("span", {}, el("b", {}, "Submitting: "), "file upload or link"),
       el("span", {}, el("b", {}, "Status: "), statusPill(d, t)))));
 
-  const tabs = stage === "pr1" ? [["instr", "Instructions"], ["research", "Research"], ["starter", "Starter file"]] : stage === "pr2" ? [["instr", "Instructions"], ["starter", "Code file"]]
+  const tabs = stage === "pr1" ? [["instr", "Instructions"], ["research", "Research"], ["starter", "Starter file"]] : (stage === "pr2" || stage === "pr3") ? [["instr", "Instructions"], ["starter", "Code file"]]
                                 : [["instr", "Instructions"], ["starter", "Starter file"], ["research", "Research questions"]];
   const key = m.id + ":" + stage;
   if (!activeTab[key]) activeTab[key] = "instr";
@@ -2206,7 +2534,7 @@ function viewMember(page) {
   const instr = el("div", { class: "tabpanel", id: "tp-instr", role: "tabpanel" });
   instr.append(el("div", { class: "depends" }, m.depends), el("div", { class: "label" }, "Steps"),
     el("ol", { class: "steps" }, ...m.steps.map(s => el("li", { html: s }))));
-  if (m.include) instr.append(el("div", { style: "height:18px" }), el("div", { class: "label" }, stage === "pr2" ? "What your work must show" : "What to include in your section"),
+  if (m.include) instr.append(el("div", { style: "height:18px" }), el("div", { class: "label" }, (stage === "pr2" || stage === "pr3") ? "What your work must show" : "What to include in your section"),
     el("ul", { class: "qs" }, ...m.include.map(q => el("li", {}, q))));
   panels.instr = instr;
 
@@ -2224,9 +2552,9 @@ function viewMember(page) {
 
   const starter = el("div", { class: "tabpanel", id: "tp-starter", role: "tabpanel" });
   const copyBtn = el("button", { class: "copy", type: "button" }, "Copy starter file");
-  copyBtn.addEventListener("click", ev => { ev.preventDefault(); copyText(m0.sig, copyBtn); });
-  starter.append(el("p", { class: "rnote" }, stage === "pr1" ? "For PR1, commit this file as-is (functions with TODOs) to show your first commit. You fill it in during the final build." : "Fill in every TODO. Keep the function names and return values exactly as written, since other members' code calls them."),
-    el("details", { class: "sig", open: "" }, el("summary", {}, el("span", {}, m0.files.filter(f => f.endsWith(".py")).join(" + ") || "Starter file"), copyBtn), el("pre", {}, m0.sig)));
+  copyBtn.addEventListener("click", ev => { ev.preventDefault(); copyText(m.sig || m0.sig, copyBtn); });
+  starter.append(el("p", { class: "rnote" }, stage === "pr1" ? "For PR1, commit this file as-is (functions with TODOs) to show your first commit. You fill it in during the final build." : stage === "pr3" ? "What to add for PR3. Keep these names exactly, because other members' code calls them. Your PR2 code stays." : "Fill in every TODO. Keep the function names and return values exactly as written, since other members' code calls them."),
+    el("details", { class: "sig", open: "" }, el("summary", {}, el("span", {}, m.files.filter(f => f.endsWith(".py")).join(" + ") || "Starter file"), copyBtn), el("pre", {}, m.sig || m0.sig)));
   panels.starter = starter;
 
   for (const [id] of tabs) { panels[id].hidden = activeTab[key] !== id; }
@@ -2281,7 +2609,7 @@ function renderSlot(m, s) {
 function parseHash() {
   const h = location.hash.slice(1);
   if (MEMBERS.some(m => m.id === h)) return { view: "member", id: h };
-  if (["modules", "assignments", "people", "folder", "rules", "timeline", "pr1"].includes(h)) return { view: h, id: null };
+  if (["modules", "assignments", "people", "folder", "rules", "timeline", "pr1", "pr2"].includes(h)) return { view: h, id: null };
   return { view: "home", id: null };
 }
 
@@ -2294,7 +2622,7 @@ function renderAll() {
 
   renderSidebar(); renderTop();
   const page = $("#page"); page.textContent = "";
-  ({ home: viewHome, modules: viewModules, assignments: viewAssignments, people: viewPeople, folder: viewFolder, rules: viewRules, timeline: viewTimeline, member: viewMember, pr1: viewPR1 })[route.view](page);
+  ({ home: viewHome, modules: viewModules, assignments: viewAssignments, people: viewPeople, folder: viewFolder, rules: viewRules, timeline: viewTimeline, member: viewMember, pr1: viewPR1, pr2: viewPR2 })[route.view](page);
 
   for (const [id, v] of Object.entries(typed)) { const i = document.getElementById(id); if (i) { i.value = v; i.closest(".linkrow").classList.add("open"); } }
   for (const [id, [t, c]] of Object.entries(msgs)) { const sl = document.getElementById(id); const mm = sl && sl.querySelector(".msg"); if (mm) { mm.textContent = t; mm.className = c; } }
@@ -2416,7 +2744,7 @@ async function loadSubs() {
   const out = await res.json();
   if (!out.ok) throw new Error(out.error || "bad answer");
   subs = (out.subs || []).map(x => ({ id: x.id, data: x })).sort((a, b) => String(a.data.at).localeCompare(String(b.data.at)));
-  if (out.config && /^\d{4}-\d{2}-\d{2}$/.test(out.config.pr2 || "")) pr1Date = out.config.pr2;
+  if (out.config && /^\d{4}-\d{2}-\d{2}$/.test(out.config.pr3 || "")) pr1Date = out.config.pr3;
   renderAll();
 }
 
@@ -2464,8 +2792,8 @@ function confetti() {
 document.addEventListener("keydown", e => { if (e.key === "Escape") { const o = document.getElementById("ovl"); if (o && !o.hidden && !o.querySelector(".gol")) hideOverlay(); } });
 
 const TOUR = [
-  { art: "👋", title: "Welcome to the Group 2 portal", body: "This is where we finish Progress Report 2 for Game of Life with Music: working code, tests and a live run. No sign-in needed: just open the link.",
-    list: ["Everything due: Tuesday, November 24 (strict)", "PR2 presentation: Wednesday, November 25"] },
+  { art: "👋", title: "Welcome to the Group 2 portal", body: "This is where we finish Progress Report 3 for Game of Life with Music: the integrated app, with the focus on the music. No sign-in needed: just open the link.",
+    list: ["Sir Bob's feedback: right frequencies, octaves, sharps and flats, more instruments", "PR3 date: TBA. PR1 and PR2 are kept under Past reports"] },
   { art: "🧑‍💻", title: "Find your part", body: "Click your name under Group members on the left (on a phone, tap ☰ first).",
     list: ["Instructions: your steps, what your work must show, and when you're done", "Code file: the functions to fill in, with their exact names"] },
   { art: "📤", title: "Submit your work", body: "In the Submission box on your page:",
@@ -2525,7 +2853,7 @@ function openLegal(tab) {
 
 /* ================================================================== boot */
 route = parseHash();
-pr1Date = "2026-11-25";   /* PR2 presentation: Wednesday, Nov 25 */
+pr1Date = PR3_DATE;   /* current presentation date (PR3); null = TBA */
 renderAll();
 
 /* splash: a glider walks across a 6x6 board while the submissions load */
