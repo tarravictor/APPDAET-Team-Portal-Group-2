@@ -488,6 +488,11 @@ h2 { font-size: 17px; }
 .pill { font-family: var(--font-body); font-weight: 500; font-size: 12px; padding: 2px 9px; }
 .pill.part { color: var(--born); }
 .pill.due { background: var(--hover); }
+.pill.due.red, .slot .pill.due { background: var(--bad-soft); color: var(--bad); font-weight: 600; }
+.redtxt { color: var(--bad) !important; font-weight: 600; }
+.redtag { display: inline-block; background: #DC2626; color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 700; }
+.redtag.sm { padding: 2px 9px; font-size: 12.5px; font-weight: 600; }
+.phasebox .days.redtxt { color: var(--bad); }
 .t th { font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-size: 12.5px; color: var(--faint); background: var(--surface); }
 .t tr.grp td { background: var(--hover); }
 .t tr.stagehead td { background: var(--accent-soft); color: var(--accent-text); font-family: var(--font-body); text-transform: none; letter-spacing: 0; }
@@ -2056,16 +2061,14 @@ function phaseDue(phaseId) {
   const d = new Date(deadline + "T12:00:00"); d.setDate(d.getDate() - p.offset);
   return "Due " + fmtDate(d);
 }
-/* PR3 presentation date: not announced yet. When Sir Bob gives it, set it here as "YYYY-MM-DD".
-   Code and part PDFs are then due 3 days before; the report, screenshots and slides the day before. */
-const PR3_DATE = null;
+/* PR3: every item is due Tuesday, Dec 1 (strict); the presentation is Wednesday, Dec 2. */
+const PR3_DATE = "2026-12-02";
 const shiftDate = (iso, days) => { if (!iso) return null; const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + days); return d.toLocaleDateString("en-CA"); };
-const SUBMIT_BY = shiftDate(PR3_DATE, -1);
+const SUBMIT_BY = "2026-12-01";
 const ARCHIVE_DUE = { pr1: "Nov 11", pr2: "Nov 24" };
 function dueDateOf(slot) {
   if (slot.due) {
-    if (!pr1Date) return null;
-    const d = new Date(pr1Date + "T12:00:00"); d.setDate(d.getDate() - (slot.due === "sections" ? 3 : 1)); return d;
+    return SUBMIT_BY ? new Date(SUBMIT_BY + "T12:00:00") : null;
   }
   if (!deadline) return null;
   const p = PHASES.find(x => x.id === slot.phase);
@@ -2185,7 +2188,7 @@ function renderCrumbs(list) {
 
 function renderTop() {
   const t = $("#topStage"); t.textContent = "";
-  t.append(el("span", { class: "pill due", style: "font-size:12px" }, prCountdown(true)));
+  t.append(el("span", { class: "pill due red", style: "font-size:12px" }, prCountdown(true)));
   const me = $("#me"); me.textContent = "";
   if (meInfo && meInfo.id) me.append(el("img", { src: meInfo.avatarUrl, alt: "" }), el("span", {}, meInfo.name || "Signed in"));
 }
@@ -2213,8 +2216,8 @@ function viewHome(page) {
       el("div", { class: "hero-dl" },
         el("span", { class: "k" }, "Submission deadline"),
         el("div", { class: "big" }, left === null ? "–" : String(Math.max(left, 0)), el("small", {}, left === 1 ? " day" : " days")),
-        el("b", {}, SUBMIT_BY ? fmtDate(new Date(SUBMIT_BY + "T12:00:00")) + " · strict" : "Date TBA"),
-        el("small", { class: "pres" }, pr1Date ? "Presentation: " + fmtDate(new Date(pr1Date + "T12:00:00")) : "Presentation: TBA (waiting for Sir Bob)"),
+        el("b", { class: "redtag" }, "Due Tue, Dec 1 · strict"),
+        el("small", { class: "pres" }, el("span", { class: "redtag sm" }, "Presentation: Wed, Dec 2")),
         el("div", { class: "hero-prog" }, el("span", {}, `${done} of ${tot} items in`), el("div", { class: "hbar" }, el("span", { style: `width:${tot ? Math.round(done / tot * 100) : 0}%` })))))));
 
   const main = el("div", { style: "display:grid;gap:22px;min-width:0" });
@@ -2222,7 +2225,7 @@ function viewHome(page) {
     el("div", { class: "announce" }, el("div", { class: "dot", html: `<svg class="i" viewBox="0 0 24 24">${ICON.mega}</svg>` }),
       el("div", {}, el("b", {}, "Progress Report 3 is open: focus on the music"),
         el("p", {}, "Sir Bob is satisfied with our Game of Life animation. For PR3 he wants the music to be right: every note at its real frequency, the octave number on every note, sharps and flats chosen by the key, and more instruments that each sound different. PR3 also needs the full app working together, system tests and a debugging log. Click your name below to see your part."),
-        el("small", {}, "The PR3 date is not announced yet. Start now; this page will show the deadlines as soon as we know them.")))));
+        el("small", { class: "redtxt" }, "Strict deadline: every PR3 item is due Tuesday, Dec 1. We present PR3 on Wednesday, Dec 2. Submit early; no extensions without a valid reason.")))));
   const fb = el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
     el("thead", {}, el("tr", {}, el("th", {}, "Sir Bob's feedback"), el("th", {}, "What it means"), el("th", {}, "Who"))),
     el("tbody", {}, ...SIR_BOB.map(([what, mean, ...who]) => el("tr", {}, el("td", {}, el("b", {}, what)), el("td", {}, mean),
@@ -2262,9 +2265,9 @@ function viewHome(page) {
 
   const fmtLong = v => new Date(v + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
   const dates = el("div", { class: "dates" },
-    el("div", {}, el("span", {}, "Code, tests and part PDFs"), el("b", {}, pr1Date ? dueText({ due: "sections" }).replace("Due ", "") : "3 days before PR3")),
-    el("div", {}, el("span", {}, "Report, test report, screenshots + slides"), el("b", {}, pr1Date ? dueText({ due: "final" }).replace("Due ", "") : "Day before PR3")),
-    el("div", {}, el("span", {}, "Progress Report 3 presentation"), el("b", {}, pr1Date ? fmtLong(pr1Date) : "TBA")));
+    el("div", {}, el("span", {}, "Code, tests and part PDFs"), el("b", { class: "redtxt" }, "Tue, Dec 1")),
+    el("div", {}, el("span", {}, "Report, test report, screenshots + slides"), el("b", { class: "redtxt" }, "Tue, Dec 1")),
+    el("div", {}, el("span", {}, "Progress Report 3 presentation"), el("b", { class: "redtxt" }, "Wed, Dec 2")));
   const body = [dates];
   if (isOwnerViewer && db) {
     const p = el("input", { type: "date", id: "pr1Input", value: pr1Date || "" });
@@ -2286,7 +2289,7 @@ function viewHome(page) {
   const mon = d => d ? d.toLocaleDateString("en-US", { month: "short" }) : "TBA", day = d => d ? String(d.getDate()) : "–";
   const up = el("div", { class: "uplist" },
     tileD(mon(sub), day(sub), "PR3 submissions due", k24 === null ? "Date TBA · the day before PR3" : k24 > 0 ? `${dayWord(k24)[0].toUpperCase() + dayWord(k24).slice(1)} · strict` : k24 === 0 ? "Today · strict" : "Closed", "hot"),
-    tileD(mon(pres), day(pres), "PR3 presentation", "Live run of the integrated app, 8–10 minutes"),
+    tileD(mon(pres), day(pres), "PR3 presentation", "Wednesday · live run of the integrated app, 8–10 minutes", "hot"),
     tileD("Nov", "25", "Progress Report 2", "Presented · all files in the PR2 archive", "past"),
     tileD("Nov", "11", "Progress Report 1", "Presented · all files in the PR1 archive", "past"));
   side.append(card("Upcoming", [up].concat(body.slice(1))));
@@ -2481,21 +2484,19 @@ function viewRules(page) {
 
 function viewTimeline(page) {
   renderCrumbs([["Home", "#"], ["Calendar"]]);
-  page.append(pageHead("PR3 schedule", pr1Date ? prCountdown(false) : "Dates appear once Sir Bob announces the PR3 date. The order below stays the same."));
+  page.append(pageHead("PR3 schedule", prCountdown(false)));
   const at = off => { if (!pr1Date) return null; const d = new Date(pr1Date + "T12:00:00"); d.setDate(d.getDate() - off); return d; };
   const steps = [
-    [6, null, "Music core pushed", "Manalili: note_to_midi, note_frequency, note_name with keys, octave_label. Diego: saxophone, guitar, flute."],
-    [5, null, "Everyone's piece works", "Armas: keyboard.py. Diego: measure_frequency. Tumulac: test_music.py written from the expected values."],
-    [4, null, "Integrated app", "Vik puts the key picker, the keyboard and the 6 instruments into gui.py. Everyone pulls and runs it."],
-    [3, null, "Code + part PDFs due", "All code pushed. Parts B (music) and C (instruments) uploaded. Tumulac runs the system and acceptance tests."],
-    [1, null, "Everything due (strict)", "Test report, debugging log, screenshots and README in. Vik builds the combined report and the deck."],
+    [3, null, "Music core + instruments pushed", "Manalili: note_to_midi, note_frequency, note_name with keys, octave_label. Diego: saxophone, guitar, flute and measure_frequency."],
+    [2, null, "Keyboard, tests, integrated app", "Armas: keyboard.py. Tumulac: test_music.py and the system tests. Vik puts the key picker, the keyboard and the 6 instruments into gui.py."],
+    [1, null, "Everything due (strict)", "All code pushed and every PDF, screenshot and the README uploaded here. Vik builds the combined report and the deck."],
     [0, null, "Progress Report 3", "Live run of the integrated app, test cases, GitHub progress, and what is left before the defense."]
   ];
   const t = el("div", { class: "timeline" });
   steps.forEach(([off, label, title, text], i) => {
     const d = at(off), n = pr1Date ? daysTo(pr1Date, off) : null;
-    const when = label && (!d || n > 0) ? label : d ? `${d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}${n !== null ? " · " + dayWord(n) : ""}` : ["Day 1", "Day 2", "Day 3", "3 days before", "Day before", "PR3 day"][i];
-    t.append(el("div", { class: "phasebox" + (n === 0 ? " pr1box" : "") + (n !== null && n < 0 ? " pastbox" : "") }, el("span", { class: "days" }, when || label), el("h3", {}, `${i + 1} · ${title}`), el("p", {}, text)));
+    const when = label && (!d || n > 0) ? label : d ? `${d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}${n !== null ? " · " + dayWord(n) : ""}` : ["Sun, Nov 29", "Mon, Nov 30", "Tue, Dec 1", "Wed, Dec 2"][i];
+    t.append(el("div", { class: "phasebox" + (n === 0 ? " pr1box" : "") + (n !== null && n < 0 ? " pastbox" : "") }, el("span", { class: "days" + (off <= 1 ? " redtxt" : "") }, when || label), el("h3", {}, `${i + 1} · ${title}`), el("p", {}, text)));
   });
   page.append(el("section", { class: "card" }, t));
 }
@@ -2793,7 +2794,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { const o = 
 
 const TOUR = [
   { art: "👋", title: "Welcome to the Group 2 portal", body: "This is where we finish Progress Report 3 for Game of Life with Music: the integrated app, with the focus on the music. No sign-in needed: just open the link.",
-    list: ["Sir Bob's feedback: right frequencies, octaves, sharps and flats, more instruments", "PR3 date: TBA. PR1 and PR2 are kept under Past reports"] },
+    list: ["Sir Bob's feedback: right frequencies, octaves, sharps and flats, more instruments", "Everything due: Tuesday, December 1 (strict) · PR3 presentation: Wednesday, December 2"] },
   { art: "🧑‍💻", title: "Find your part", body: "Click your name under Group members on the left (on a phone, tap ☰ first).",
     list: ["Instructions: your steps, what your work must show, and when you're done", "Code file: the functions to fill in, with their exact names"] },
   { art: "📤", title: "Submit your work", body: "In the Submission box on your page:",
