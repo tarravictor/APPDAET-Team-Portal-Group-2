@@ -96,7 +96,31 @@ h3 { margin: 0; font-size: 16px; }
 .congrats p { margin: 4px 0 0; font-size: 14px; color: #4a3b1a; }
 .congrats .cg-link { white-space: nowrap; font-weight: 600; color: #b4451a; text-decoration: none; }
 .congrats .cg-link:hover { text-decoration: underline; }
-@media (max-width: 640px) { .congrats { grid-template-columns: auto 1fr; } .congrats .cg-link { grid-column: 2; } }
+@media (max-width: 640px) { .congrats { grid-template-columns: 1fr; gap: 6px; padding: 14px 16px; } .congrats .cg-ic { display: none; } .congrats b { font-size: 16px; } }
+.parts { display: grid; gap: 8px; }
+.part { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.part.total { background: var(--bg, #f6f7fb); border-style: dashed; }
+.part-k { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; background: var(--accent-soft, #e8edff); color: var(--accent-text, #2f4ac0); }
+.part-body { min-width: 0; display: grid; gap: 3px; }
+.part-body b { font-weight: 600; font-size: 14.5px; }
+.part-body small { color: var(--muted); font-size: 13px; }
+.part-who { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.part-who a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--accent-text, #2f4ac0); }
+.part-who a:hover { text-decoration: underline; }
+.part-t { font-weight: 600; font-size: 13.5px; white-space: nowrap; color: var(--ink); }
+.avatar.xs { width: 22px; height: 22px; font-size: 9.5px; border-radius: 50%; flex: none; }
+.arch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.arch { display: grid; gap: 8px; align-content: start; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
+.arch:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20,30,60,.10); }
+.arch-top { display: flex; justify-content: space-between; align-items: center; }
+.arch-tag { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft, #e8edff); color: var(--accent-text, #2f4ac0); }
+.arch b { font-size: 16px; }
+.arch small { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.arch-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--muted); }
+.arch-who { display: flex; gap: 4px; }
+.arch .go { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .arch:hover { transform: none; } }
+@media (max-width: 640px) { .part { grid-template-columns: 30px 1fr; } .part > :last-child { grid-column: 2; justify-self: start; } .part-k { width: 30px; height: 30px; } }
 .announce { display: grid; grid-template-columns: auto 1fr; gap: 12px; }
 .announce .dot { width: 36px; height: 36px; border-radius: 50%; background: var(--born-soft); color: var(--born); display: grid; place-items: center; }
 .announce b { display: block; }
@@ -1838,6 +1862,7 @@ const REC_PARTS = [
   ["C", "Features of the application", "4 min", ["tumulac"]],
   ["D", "Conclusion, findings and recommendations", "2 min", ["diego", "manalili"]]
 ];
+const PART_LABEL = { armas: "A · Introduction · 2 min", vik: "B · Discussion · 10 min + final files", tumulac: "C · Features · 4 min", manalili: "D · Findings · about 1 min", diego: "D · Conclusion · about 1 min" };
 const FINAL_DELIVERABLES = [
   ["Application bundle", "The complete app: source from GitHub, README, requirements, ready to run", "vik", "final-bundle"],
   ["Presentation slide", "One deck, sections A to D", "vik", "final-slides"],
@@ -2388,7 +2413,7 @@ function renderSidebar() {
       el("span", { class: "cnt" + (d === t ? " ok" : "") }, d === t ? "✓" : `${d}/${t}`));
     sb.append(a);
   }
-  sb.append(el("div", { class: "navgroup" }, "Past reports"), link("#pr3", "check", "Progress Report 3", "pr3", el("span", { class: "badge all" }, "✓")),
+  sb.append(el("div", { class: "navgroup" }, "Archives"), link("#archive", "folder", "All archives", "archive"), link("#pr3", "check", "Progress Report 3", "pr3", el("span", { class: "badge all" }, "✓")),
     link("#pr2", "check", "Progress Report 2", "pr2", el("span", { class: "badge all" }, "✓")),
     link("#pr1", "check", "Progress Report 1", "pr1", el("span", { class: "badge all" }, "✓")));
   sb.append(el("div", { class: "foot" },
@@ -2451,7 +2476,7 @@ function viewHome(page) {
   page.append(el("section", { class: "congrats", role: "status" },
     el("div", { class: "cg-ic", "aria-hidden": "true" }, "🎉"),
     el("div", {}, el("b", {}, "Congratulations, Group 2! Progress Report 3 is complete."),
-      el("p", {}, "We presented PR3 on Wednesday, Dec 2, and Sir Bob had no feedback and no suggestions. Every one of the 14 PR3 items was submitted, and all 66 tests pass. Thank you, everyone. On to the final presentation!")),
+      el("p", {}, "Sir Bob had no feedback and no suggestions on our PR3 presentation (Dec 2). All 14 items in, all 66 tests passing. Thank you, everyone!")),
     el("a", { class: "cg-link", href: "#pr3" }, "See PR3 →")));
 
   page.append(el("div", { class: "hero" },
@@ -2460,7 +2485,7 @@ function viewHome(page) {
         el("span", { class: "k" }, "APPDAET · Game of Life with Music · Final Presentation"),
         el("h1", {}, greet + ", Group 2"),
         el("p", {}, "Last stop: the Final Presentation Recording. One video of 18 ± 2 minutes in four parts, with everyone on camera, plus the application bundle and the slides. Pick your name below to see your part."),
-        el("div", { class: "qas" }, qa("#modules", "modules", "Final module"), qa("#assignments", "assign", "Assignments"), qa("#folder", "folder", "Submissions"), qa("#pr3", "check", "PR3 archive"), qa("#pr2", "check", "PR2"), qa("#pr1", "check", "PR1"))),
+        el("div", { class: "qas" }, qa("#modules", "modules", "Final module"), qa("#assignments", "assign", "Assignments"), qa("#folder", "folder", "Submissions"), qa("#archive", "check", "Archives: PR1–PR3"))),
       el("div", { class: "hero-dl" },
         el("span", { class: "k" }, "Submission deadline"),
         el("div", { class: "big" }, left === null ? "–" : String(Math.max(left, 0)), el("small", {}, left === 1 ? " day" : " days")),
@@ -2475,57 +2500,48 @@ function viewHome(page) {
         el("p", {}, "Deliverables: 1) the application bundle, 2) the presentation slide, 3) the presentation recording. The recording has four parts (below) and runs 18 ± 2 minutes. Everyone takes part in the discussion, with video while discussing. Click your name to see your part and upload your video and slides."),
         el("small", { class: "redtxt" }, "Strict deadline: everything is due Wednesday, Dec 9. Record and upload your part early so Victor has time to join the video; no extensions without a valid reason.")))));
 
-  const parts = el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
-    el("thead", {}, el("tr", {}, el("th", {}, "Part"), el("th", {}, "Recording component"), el("th", {}, "Time"), el("th", {}, "Who"))),
-    el("tbody", {}, ...REC_PARTS.map(([k, what, time, who]) => el("tr", {}, el("td", {}, el("b", {}, k)), el("td", {}, what), el("td", { style: "white-space:nowrap" }, time),
-      el("td", {}, ...who.map(id => el("a", { href: "#" + id, style: "display:block;white-space:nowrap" }, MEMBERS.find(x => x.id === id).name))))),
-      el("tr", {}, el("td", {}, ""), el("td", {}, el("b", {}, "Total")), el("td", { style: "white-space:nowrap" }, el("b", {}, "18 ± 2 min")), el("td", {}, "Everyone in the discussion, on video")))));
-  main.append(card("Recording components", el("div", {}, el("p", { style: "margin:0 0 10px;color:var(--muted);font-size:14px" }, "All members take part in the discussion (B), each on camera while discussing their own part of the code."), parts)));
-
-  const dl = el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
-    el("thead", {}, el("tr", {}, el("th", {}, "Deliverable"), el("th", {}, "What it is"), el("th", {}, "Status"))),
-    el("tbody", {}, ...FINAL_DELIVERABLES.map(([what, how, who, slot], i) => { const n = slotItems(who, slot).length;
-      return el("tr", {}, el("td", {}, el("b", {}, `${i + 1}) ${what}`)), el("td", {}, how), el("td", {}, el("span", { class: "pill " + (n ? "in" : "miss") }, n ? "In" : "Missing"))); }))));
-  main.append(card("Final deliverables", dl));
-
   const grid = el("div", { class: "people" });
-  for (const m0 of MEMBERS) {
-    const m = viewOf(m0), [d, t] = progress(m);
+  for (const id of PRESENT_ORDER) {
+    const m0 = MEMBERS.find(x => x.id === id), m = viewOf(m0), [d, t] = progress(m);
     grid.append(el("a", { class: "person", href: "#" + m.id, style: `border-top-color:${COLORS[m.id]}` },
-      el("div", { class: "top" }, avatarEl(m), el("div", {}, el("b", {}, m.name), el("small", {}, cleanRole(m.role)))),
+      el("div", { class: "top" }, avatarEl(m), el("div", {}, el("b", {}, m.name), el("small", {}, PART_LABEL[m.id] || cleanRole(m.role)))),
       el("div", { class: "prog" }, el("span", {}, `${d} of ${t} submitted`), progBar(d, t)),
       el("span", { class: "go" }, "Open my tasks →")));
   }
   main.append(card("Who are you? Click your name", [el("p", { class: "sub", style: "margin:0 0 12px" }, "Each card opens your final-presentation part: steps, your segment outline and the Submit box."), grid]));
+  const parts = el("div", { class: "parts" }, ...REC_PARTS.map(([k, what, time, who]) => el("div", { class: "part" },
+    el("span", { class: "part-k" }, k),
+    el("div", { class: "part-body" }, el("b", {}, what), el("div", { class: "part-who" }, ...who.map(id => { const m = MEMBERS.find(x => x.id === id); return el("a", { href: "#" + id }, avatarEl(m, "xs"), m.name); }))),
+    el("span", { class: "part-t" }, time))),
+    el("div", { class: "part total" }, el("span", { class: "part-k" }, "Σ"), el("div", { class: "part-body" }, el("b", {}, "Total"), el("small", {}, "Everyone takes part in the discussion, on video")), el("span", { class: "part-t" }, "18 ± 2 min")));
+  main.append(card("Recording components", el("div", {}, el("p", { style: "margin:0 0 10px;color:var(--muted);font-size:14px" }, "All members take part in the discussion (B), each on camera while discussing their own part of the code."), parts)));
 
-  const mods = el("div", { style: "display:grid;gap:12px" });
-  let D = 0, T = 0;
-  for (const m0 of MEMBERS) {
-    const m = viewOf(m0), [d, t] = progress(m); D += d; T += t;
-    mods.append(el("a", { href: "#" + m.id, style: "text-decoration:none;color:inherit;display:grid;gap:5px" },
-      el("div", { style: "display:flex;justify-content:space-between;gap:8px" }, el("b", {}, m.short), el("span", { class: "foot-note" }, `${d}/${t} items`)),
-      progBar(d, t)));
-  }
-  main.append(card("Final presentation progress", mods, statusPill(D, T)));
+  const dl = el("div", { class: "parts" }, ...FINAL_DELIVERABLES.map(([what, how, who, slot], i) => { const n = slotItems(who, slot).length;
+    return el("div", { class: "part" }, el("span", { class: "part-k num" }, String(i + 1)), el("div", { class: "part-body" }, el("b", {}, what), el("small", {}, how)),
+      el("span", { class: "pill " + (n ? "in" : "miss") }, n ? "In" : "Missing")); }));
+  main.append(card("Final deliverables", dl));
+
+
+
+  main.append(card("Archives: Progress Reports 1 to 3", archiveGrid(false), el("a", { href: "#archive", class: "foot-note" }, "All archives →")));
 
   const side = el("div", { class: "side" });
   const todo = el("ul", { class: "todo" });
   const items = [];
   MEMBERS.forEach(m0 => { const m = viewOf(m0); m.slots.forEach(s => { if (!slotItems(m.id, s.id).length) items.push({ m, s }); }); });
   items.sort((a, b) => PRESENT_ORDER.indexOf(a.m.id) - PRESENT_ORDER.indexOf(b.m.id));
-  items.slice(0, 8).forEach(({ m, s }) => todo.append(el("li", {}, el("a", { href: "#" + m.id },
+  items.slice(0, 5).forEach(({ m, s }) => todo.append(el("li", {}, el("a", { href: "#" + m.id },
     icon("alert"), el("div", {}, el("b", {}, s.title), el("small", {}, `${m.short} · ${dueText(s)}`))))));
   if (!items.length) todo.append(el("li", {}, el("div", { class: "empty" }, "Nothing missing. Nice work.")));
-  if (items.length > 8) todo.append(el("li", {}, el("a", { href: "#assignments" }, el("span"), el("div", {}, el("b", {}, `See all ${items.length} missing items →`)))));
+  if (items.length > 5) todo.append(el("li", {}, el("a", { href: "#assignments" }, el("span"), el("div", {}, el("b", {}, `See all ${items.length} missing items →`)))));
   side.append(el("section", { class: "card" }, el("div", { class: "hd" }, el("h2", {}, "To Do"), el("span", { class: "pill miss" }, String(items.length))), todo));
 
   const tileD = (mon, day, title, sub, cls = "") => el("div", { class: "up " + cls }, el("div", { class: "dt" }, el("small", {}, mon), el("b", {}, day)), el("div", {}, el("b", {}, title), el("small", {}, sub)));
   const up = el("div", { class: "uplist" },
-    tileD("Dec", "9", "Final submissions due", (left === null ? "" : left > 0 ? dayWord(left)[0].toUpperCase() + dayWord(left).slice(1) + " · " : left === 0 ? "Today · " : "Closed · ") + "bundle, slides and recording · strict", "hot"),
-    tileD("Dec", "9", "Final presentation recording", "18 ± 2 minutes · parts A to D · everyone on camera", "hot"),
-    tileD("Dec", "2", "Progress Report 3", "Presented · complete, no feedback · files in the PR3 archive", "past"),
-    tileD("Nov", "25", "Progress Report 2", "Presented · all files in the PR2 archive", "past"),
-    tileD("Nov", "11", "Progress Report 1", "Presented · all files in the PR1 archive", "past"));
+    tileD("Dec", "9", "Final submissions due", (left === null ? "" : left > 0 ? dayWord(left)[0].toUpperCase() + dayWord(left).slice(1) + " · " : left === 0 ? "Today · " : "Closed · ") + "bundle, slides and the 18 ± 2 min recording · strict", "hot"),
+    tileD("Dec", "2", "Progress Report 3", "Presented · no feedback", "past"),
+    tileD("Nov", "25", "Progress Report 2", "Presented", "past"),
+    tileD("Nov", "11", "Progress Report 1", "Presented", "past"));
   side.append(card("Upcoming", up));
   if (isOwnerViewer && db) side.append(driveCard());
   page.append(el("div", { class: "grid2" }, main, side));
@@ -2648,43 +2664,12 @@ function viewFolder(page) {
   page.append(el("p", { class: "foot-note" }, "Accepted uploads: .pdf, .png, .jpg, .py, .md, .txt, .csv, .json, .docx, .pptx, .xlsx, .zip, .mp4 (max 20 MB). Videos are usually bigger: upload them to Google Drive and paste the link."));
 }
 
-function viewPR1(page) {
-  viewArchive(page, { name: "Progress Report 1", short: "PR1", sub: "Project foundation, planning and GitHub initialization. Presented Nov 11, 2026. Every file the group handed in is below.",
-    date: "Nov 11", folder: "https://drive.google.com/drive/folders/1OJQ7x9MtcgyRUGaQkcX1NL5vdOQx_63Q", req: [
-    ["Project proposal and requirements analysis", "Section A · PDF", "manalili", "pr1-scope"],
-    ["Main algorithm flowchart or pseudocode", "Section B1 · PDF", "armas", "pr1-algo"],
-    ["Functional decomposition and program structure", "Section B2 · PDF", "tumulac", "pr1-decomp"],
-    ["Combined PR1 report (with AI disclosure)", "One PDF", "tumulac", "pr1-report"],
-    ["Development environment and resources", "Section C · PDF", "diego", "pr1-env"],
-    ["Initial GUI wireframe", "PDF or image", "diego", "pr1-wire"],
-    ["GitHub repository URL", "Direct link", "vik", "pr1-repo"],
-    ["GitHub initialization evidence", "Screenshots", "vik", "pr1-gh"],
-    ["Development timeline and member responsibilities", "Section E · PDF", "vik", "pr1-pm"],
-    ["Progress Report 1 presentation", "PDF / Canva", "vik", "pr1-slides"]
-  ] });
-}
+function viewPR1(page) { viewArchive(page, ARCHIVES.pr1); }
 
-function viewPR2(page) {
-  viewArchive(page, { name: "Progress Report 2", short: "PR2", sub: "Core algorithm implementation and functional prototype. Presented Nov 25, 2026. Every file the group handed in is below.",
-    date: "Nov 25", folder: "https://drive.google.com/drive/folders/1aWoBSvlqrumuNmgoKNLwYFHjkH64YRcj", req: [
-    ["Core algorithm source code", "Python files in GitHub", "armas", "pr2-life"],
-    ["Algorithm implementation explanation", "Part A · PDF", "armas", "pr2-algo"],
-    ["Working state.py and unit tests", "Python files in GitHub", "tumulac", "pr2-tests"],
-    ["Initial test case documentation", "Part D · PDF", "tumulac", "pr2-testdoc"],
-    ["Updated functional decomposition", "Part B · PDF", "tumulac", "pr2-decomp"],
-    ["Working music.py", "Python file in GitHub", "manalili", "pr2-music"],
-    ["Actual program output evidence", "Screenshots", "manalili", "pr2-shots"],
-    ["sound.py connected to music.py", "Python file in GitHub", "diego", "pr2-sound"],
-    ["README with run instructions", "GitHub file", "diego", "pr2-readme"],
-    ["Functional prototype", "Runnable Python project in GitHub", "vik", "pr2-proto"],
-    ["Updated GitHub repository URL", "Direct link", "vik", "pr2-repo"],
-    ["Combined PR2 report (contributions + AI disclosure)", "One PDF", "vik", "pr2-report"],
-    ["Progress Report 2 presentation", "PDF", "vik", "pr2-slides"]
-  ] });
-}
+function viewPR2(page) { viewArchive(page, ARCHIVES.pr2); }
 
-function viewPR3(page) {
-  viewArchive(page, { name: "Progress Report 3", short: "PR3", sub: "Application integration, visualization and system testing, with the focus on the music. Presented Dec 2, 2026: complete, with no feedback and no suggestions from Sir Bob. Every file the group handed in is below.",
+const ARCHIVES = {
+  pr3: { name: "Progress Report 3", short: "PR3", topic: "Integrated app, music theory, instruments, system tests. No feedback from Sir Bob.", sub: "Application integration, visualization and system testing, with the focus on the music. Presented Dec 2, 2026: complete, with no feedback and no suggestions from Sir Bob. Every file the group handed in is below.",
     date: "Dec 2", folder: "https://drive.google.com/drive/folders/17aHJEh4v5iilbm09gabw7kAGXO4Ppess", req: [
     ["Integrated Python application", "Complete source in GitHub", "vik", "pr3-app"],
     ["music.py: notes, frequencies, octaves, sharps and flats", "Python file in GitHub", "manalili", "pr3-music"],
@@ -2700,11 +2685,64 @@ function viewPR3(page) {
     ["Current GitHub repository URL", "Direct link", "vik", "pr3-repo"],
     ["Combined PR3 report (documentation, improvement plan, AI disclosure)", "One PDF", "vik", "pr3-report"],
     ["Progress Report 3 presentation", "PDF", "vik", "pr3-slides"]
-  ] });
+  ] },
+  pr2: { name: "Progress Report 2", short: "PR2", topic: "Core algorithm, functional prototype, first unit tests.", sub: "Core algorithm implementation and functional prototype. Presented Nov 25, 2026. Every file the group handed in is below.",
+    date: "Nov 25", folder: "https://drive.google.com/drive/folders/1aWoBSvlqrumuNmgoKNLwYFHjkH64YRcj", req: [
+    ["Core algorithm source code", "Python files in GitHub", "armas", "pr2-life"],
+    ["Algorithm implementation explanation", "Part A · PDF", "armas", "pr2-algo"],
+    ["Working state.py and unit tests", "Python files in GitHub", "tumulac", "pr2-tests"],
+    ["Initial test case documentation", "Part D · PDF", "tumulac", "pr2-testdoc"],
+    ["Updated functional decomposition", "Part B · PDF", "tumulac", "pr2-decomp"],
+    ["Working music.py", "Python file in GitHub", "manalili", "pr2-music"],
+    ["Actual program output evidence", "Screenshots", "manalili", "pr2-shots"],
+    ["sound.py connected to music.py", "Python file in GitHub", "diego", "pr2-sound"],
+    ["README with run instructions", "GitHub file", "diego", "pr2-readme"],
+    ["Functional prototype", "Runnable Python project in GitHub", "vik", "pr2-proto"],
+    ["Updated GitHub repository URL", "Direct link", "vik", "pr2-repo"],
+    ["Combined PR2 report (contributions + AI disclosure)", "One PDF", "vik", "pr2-report"],
+    ["Progress Report 2 presentation", "PDF", "vik", "pr2-slides"]
+  ] },
+  pr1: { name: "Progress Report 1", short: "PR1", topic: "Proposal, flowchart, decomposition, GitHub set-up, wireframe.", sub: "Project foundation, planning and GitHub initialization. Presented Nov 11, 2026. Every file the group handed in is below.",
+    date: "Nov 11", folder: "https://drive.google.com/drive/folders/1OJQ7x9MtcgyRUGaQkcX1NL5vdOQx_63Q", req: [
+    ["Project proposal and requirements analysis", "Section A · PDF", "manalili", "pr1-scope"],
+    ["Main algorithm flowchart or pseudocode", "Section B1 · PDF", "armas", "pr1-algo"],
+    ["Functional decomposition and program structure", "Section B2 · PDF", "tumulac", "pr1-decomp"],
+    ["Combined PR1 report (with AI disclosure)", "One PDF", "tumulac", "pr1-report"],
+    ["Development environment and resources", "Section C · PDF", "diego", "pr1-env"],
+    ["Initial GUI wireframe", "PDF or image", "diego", "pr1-wire"],
+    ["GitHub repository URL", "Direct link", "vik", "pr1-repo"],
+    ["GitHub initialization evidence", "Screenshots", "vik", "pr1-gh"],
+    ["Development timeline and member responsibilities", "Section E · PDF", "vik", "pr1-pm"],
+    ["Progress Report 1 presentation", "PDF / Canva", "vik", "pr1-slides"]
+  ] }
+};
+
+function viewArchiveIndex(page) {
+  renderCrumbs([["Home", "#"], ["Archives"]]);
+  page.append(pageHead("Archives", "Everything from Progress Reports 1, 2 and 3: what was asked, who made it, and where the files are. All three are done."));
+  page.append(archiveGrid(true));
 }
 
+function archiveGrid(full) {
+  const g = el("div", { class: "arch-grid" });
+  for (const k of ["pr3", "pr2", "pr1"]) {
+    const A = ARCHIVES[k]; let inN = 0; A.req.forEach(([, , who, slot]) => { if (slotItems(who, slot).length) inN++; });
+    const owners = [...new Set(A.req.map(r => r[2]))];
+    g.append(el("a", { class: "arch", href: "#" + k },
+      el("div", { class: "arch-top" }, el("span", { class: "arch-tag" }, A.short), el("span", { class: "pill in" }, "Done")),
+      el("b", {}, A.name),
+      el("small", {}, A.topic),
+      el("div", { class: "arch-meta" }, el("span", {}, "Presented " + A.date), el("span", {}, `${A.req.length} deliverables`), full ? el("span", {}, `${inN} uploaded here`) : ""),
+      el("div", { class: "arch-who" }, ...owners.map(id => { const m = MEMBERS.find(x => x.id === id); return avatarEl(m, "xs"); })),
+      el("span", { class: "go" }, "Open the " + A.short + " archive →")));
+  }
+  return g;
+}
+
+function viewPR3(page) { viewArchive(page, ARCHIVES.pr3); }
+
 function viewArchive(page, A) {
-  renderCrumbs([["Home", "#"], [A.name]]);
+  renderCrumbs([["Home", "#"], ["Archives", "#archive"], [A.name]]);
   page.append(pageHead(A.name, A.sub));
   const req = A.req;
   let inN = 0;
@@ -2859,7 +2897,7 @@ function renderSlot(m, s) {
 function parseHash() {
   const h = location.hash.slice(1);
   if (MEMBERS.some(m => m.id === h)) return { view: "member", id: h };
-  if (["modules", "assignments", "people", "folder", "rules", "timeline", "pr1", "pr2", "pr3"].includes(h)) return { view: h, id: null };
+  if (["modules", "assignments", "people", "folder", "rules", "timeline", "pr1", "pr2", "pr3", "archive"].includes(h)) return { view: h, id: null };
   return { view: "home", id: null };
 }
 
@@ -2872,7 +2910,7 @@ function renderAll() {
 
   renderSidebar(); renderTop();
   const page = $("#page"); page.textContent = "";
-  ({ home: viewHome, modules: viewModules, assignments: viewAssignments, people: viewPeople, folder: viewFolder, rules: viewRules, timeline: viewTimeline, member: viewMember, pr1: viewPR1, pr2: viewPR2, pr3: viewPR3 })[route.view](page);
+  ({ home: viewHome, modules: viewModules, assignments: viewAssignments, people: viewPeople, folder: viewFolder, rules: viewRules, timeline: viewTimeline, member: viewMember, pr1: viewPR1, pr2: viewPR2, pr3: viewPR3, archive: viewArchiveIndex })[route.view](page);
 
   for (const [id, v] of Object.entries(typed)) { const i = document.getElementById(id); if (i) { i.value = v; i.closest(".linkrow").classList.add("open"); } }
   for (const [id, [t, c]] of Object.entries(msgs)) { const sl = document.getElementById(id); const mm = sl && sl.querySelector(".msg"); if (mm) { mm.textContent = t; mm.className = c; } }
