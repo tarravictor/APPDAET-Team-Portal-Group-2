@@ -89,14 +89,18 @@ h3 { margin: 0; font-size: 16px; }
 .hero .k { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: #f2b938; text-transform: uppercase; }
 .hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 3.6vw, 38px); margin: 0; line-height: 1.05; }
 .hero p { margin: 0; opacity: .85; font-size: 14.5px; }
-.congrats { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 16px 20px; border-radius: 14px;
-  background: linear-gradient(100deg, #fff4d6 0%, #ffe3d3 55%, #e9f7ef 100%); border: 1px solid #f2c46b; color: #3a2a06; box-shadow: 0 2px 10px rgba(242,185,56,.18); }
-.congrats .cg-ic { font-size: 30px; line-height: 1; }
-.congrats b { display: block; font-family: var(--font-display); font-size: 18px; color: #1c1b19; }
-.congrats p { margin: 4px 0 0; font-size: 14px; color: #4a3b1a; }
-.congrats .cg-link { white-space: nowrap; font-weight: 600; color: #b4451a; text-decoration: none; }
-.congrats .cg-link:hover { text-decoration: underline; }
-@media (max-width: 640px) { .congrats { grid-template-columns: 1fr; gap: 6px; padding: 14px 16px; } .congrats .cg-ic { display: none; } .congrats b { font-size: 16px; } }
+.congrats { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--good); border-radius: 12px; box-shadow: var(--shadow); }
+.cg-glider { display: grid; grid-template-columns: repeat(3, 12px); gap: 3px; padding: 9px; border-radius: 10px; background: var(--good-soft); }
+.cg-glider i { width: 12px; height: 12px; border-radius: 3px; background: rgba(22,163,74,.14); }
+.cg-glider i.on { background: var(--good); }
+.congrats .cg-k { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--good); font-weight: 600; }
+.congrats h2 { margin: 3px 0 4px; font-size: 19px; font-weight: 650; letter-spacing: -.01em; color: var(--ink); }
+.congrats p { margin: 0; font-size: 14px; color: var(--muted); max-width: 62ch; }
+.cg-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.cg-stats b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.congrats .cg-link { white-space: nowrap; font-size: 13.5px; font-weight: 600; color: var(--accent-text); text-decoration: none; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.congrats .cg-link:hover { background: var(--hover); }
+@media (max-width: 640px) { .congrats { grid-template-columns: auto 1fr; gap: 14px; padding: 16px; } .cg-glider { grid-template-columns: repeat(3, 8px); gap: 2px; padding: 6px; align-self: start; } .cg-glider i { width: 8px; height: 8px; border-radius: 2px; } .congrats h2 { font-size: 17px; } .congrats .cg-link { grid-column: 2; justify-self: start; } }
 .parts { display: grid; gap: 8px; }
 .part { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .part.total { background: var(--bg, #f6f7fb); border-style: dashed; }
@@ -2472,12 +2476,15 @@ function viewHome(page) {
   const hr = +hourWord(), greet = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
   const qa = (href, ic, text) => el("a", { class: "qa", href }, icon(ic), el("span", {}, text));
 
-  /* congratulations: PR3 complete, no feedback or suggestions */
-  page.append(el("section", { class: "congrats", role: "status" },
-    el("div", { class: "cg-ic", "aria-hidden": "true" }, "🎉"),
-    el("div", {}, el("b", {}, "Congratulations, Group 2! Progress Report 3 is complete."),
-      el("p", {}, "Sir Bob had no feedback and no suggestions on our PR3 presentation (Dec 2). All 14 items in, all 66 tests passing. Thank you, everyone!")),
-    el("a", { class: "cg-link", href: "#pr3" }, "See PR3 →")));
+  /* PR3 done: no feedback, no suggestions */
+  const glider = el("div", { class: "cg-glider", "aria-hidden": "true" }, ...[0, 1, 0, 0, 0, 1, 1, 1, 1].map(on => el("i", { class: on ? "on" : "" })));
+  page.append(el("section", { class: "congrats", "aria-label": "PR3 result" }, glider,
+    el("div", {},
+      el("span", { class: "cg-k" }, "Progress Report 3 · Dec 2"),
+      el("h2", {}, "PR3 is done. Zero feedback, zero suggestions."),
+      el("p", {}, "Sir Bob had nothing to add after our presentation. Congrats, Group 2, and thank you all for the work. One more to go: the final recording."),
+      el("div", { class: "cg-stats" }, el("span", {}, el("b", {}, "14/14"), " items submitted"), el("span", {}, el("b", {}, "66/66"), " tests passing"), el("span", {}, el("b", {}, "0"), " revisions asked"))),
+    el("a", { class: "cg-link", href: "#pr3" }, "PR3 archive →")));
 
   page.append(el("div", { class: "hero" },
     el("div", { class: "in hero-grid" },
