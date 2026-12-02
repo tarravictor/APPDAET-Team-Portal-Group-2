@@ -89,6 +89,14 @@ h3 { margin: 0; font-size: 16px; }
 .hero .k { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: #f2b938; text-transform: uppercase; }
 .hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 3.6vw, 38px); margin: 0; line-height: 1.05; }
 .hero p { margin: 0; opacity: .85; font-size: 14.5px; }
+.congrats { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 16px 20px; border-radius: 14px;
+  background: linear-gradient(100deg, #fff4d6 0%, #ffe3d3 55%, #e9f7ef 100%); border: 1px solid #f2c46b; color: #3a2a06; box-shadow: 0 2px 10px rgba(242,185,56,.18); }
+.congrats .cg-ic { font-size: 30px; line-height: 1; }
+.congrats b { display: block; font-family: var(--font-display); font-size: 18px; color: #1c1b19; }
+.congrats p { margin: 4px 0 0; font-size: 14px; color: #4a3b1a; }
+.congrats .cg-link { white-space: nowrap; font-weight: 600; color: #b4451a; text-decoration: none; }
+.congrats .cg-link:hover { text-decoration: underline; }
+@media (max-width: 640px) { .congrats { grid-template-columns: auto 1fr; } .congrats .cg-link { grid-column: 2; } }
 .announce { display: grid; grid-template-columns: auto 1fr; gap: 12px; }
 .announce .dot { width: 36px; height: 36px; border-radius: 50%; background: var(--born-soft); color: var(--born); display: grid; place-items: center; }
 .announce b { display: block; }
@@ -1820,6 +1828,227 @@ SCALE = "C major"        # now a key name from music.KEYS`,
   }
 };
 
+/* Final Presentation Recording (after PR3). PR3 was completed with no feedback or suggestions from Sir Bob.
+   Deliverables: 1) Application Bundle  2) Presentation Slide  3) Presentation Recording.
+   Recording: A Introduction 2 min · B Discussion 10 min · C Features 4 min · D Conclusion, findings,
+   recommendations 2 min · total 18 ± 2 min. Everyone takes part in the discussion, on video while discussing. */
+const REC_PARTS = [
+  ["A", "Introduction of the project", "2 min", ["armas"]],
+  ["B", "Discussion of the project", "10 min", ["vik"]],
+  ["C", "Features of the application", "4 min", ["tumulac"]],
+  ["D", "Conclusion, findings and recommendations", "2 min", ["diego", "manalili"]]
+];
+const FINAL_DELIVERABLES = [
+  ["Application bundle", "The complete app: source from GitHub, README, requirements, ready to run", "vik", "final-bundle"],
+  ["Presentation slide", "One deck, sections A to D", "vik", "final-slides"],
+  ["Presentation recording", "One video, 18 ± 2 minutes, every member on camera", "vik", "final-recording"]
+];
+const FINAL = {
+  armas: {
+    role: "Final · A. Introduction of the project (2 min)",
+    files: ["Slides: section A", "Video: your introduction"],
+    depends: "You open the recording. Everyone else builds on what you set up, so keep it to 2 minutes. You are on camera while you speak, and you also speak in the Discussion (B) about your life.py and keyboard.py.",
+    present: "A · Introduction of the project · 2 minutes (first)",
+    sig: `A · INTRODUCTION OF THE PROJECT · Armas · 2 minutes
+(on camera; slides or the app on screen behind you)
+
+1. Greeting and the group: "Good day. We are BTIS2 Group 2 ..." and name all five members.
+2. The project in one sentence: Game of Life with Music, Conway's Game of Life where every
+   birth plays a note.
+3. The problem / idea: why turn a cellular automaton into music.
+4. The goal and scope: what the application does (simulation, notes with real frequencies,
+   octaves, sharps and flats, six instruments, the on-screen keyboard).
+5. Tools: Python, pygame-ce, NumPy, GitHub.
+6. Hand over: "Victor will now discuss the project."`,
+    steps: [
+      "Write your 2-minute introduction using the outline in the <b>Your segment</b> tab: who we are, what the project is, the idea behind it, what the app does, and the tools we used.",
+      "Make the slides for section A (2–3 slides) in the group deck, in the same style as our PR slides.",
+      "Record your part <b>on camera</b> (face visible) with the slides or the app on screen. Keep it to <b>2 minutes</b>.",
+      "Prepare your 1–2 minutes inside the Discussion (B): how <code>life.py</code> applies the B3/S23 rule and how <code>keyboard.py</code> shows the notes. Victor leads it; everyone speaks.",
+      "Upload your video and your slides here."
+    ],
+    include: [
+      "The group and all five members",
+      "What Game of Life with Music is, in plain words",
+      "The goal and what the application does",
+      "Tools used",
+      "On camera, 2 minutes"
+    ],
+    done: [
+      "Section A slides in the group deck",
+      "Your 2-minute video uploaded",
+      "Your part in the Discussion ready"
+    ],
+    slots: [
+      { id: "final-intro-video", title: "A · Introduction video (2 min, on camera)", hint: "Video file or a Google Drive link", due: "final" },
+      { id: "final-intro-slides", title: "A · Introduction slides", hint: "PDF, or a link to the section in the deck", due: "final" }
+    ]
+  },
+  vik: {
+    role: "Final · B. Discussion of the project (10 min) + the bundle, slides and recording",
+    files: ["Slides: section B", "Video: the discussion", "Application bundle", "Final deck", "Final recording"],
+    depends: "You lead the longest part. Everyone takes part in the discussion: each member explains their own file while on camera, and you connect it all together. You also put together the three deliverables.",
+    present: "B · Discussion of the project · 10 minutes (second)",
+    sig: `B · DISCUSSION OF THE PROJECT · Victor leads · 10 minutes
+(everyone takes part, each on camera while discussing)
+
+1. How the system fits together (Victor, ~2 min): gui.py -> state.py -> life.py -> music.py
+   -> sound.py -> keyboard.py. One step: births and deaths -> notes -> sound -> screen.
+2. The algorithm (Armas, ~1.5 min): life.py, the B3/S23 rule, births and deaths.
+3. The music theory (Manalili, ~1.5 min): music.py, f = 440 x 2^((m - 69)/12), octaves,
+   sharps and flats by key, notes in the key.
+4. The instruments (Diego, ~1.5 min): sound.py, harmonics, the six instruments, the
+   frequency check with numpy.fft.
+5. State and testing (Tumulac, ~1.5 min): state.py, the 66 unit tests, acceptance tests.
+6. The interface (Victor, ~2 min): gui.py, how you see which note is playing (labels,
+   keyboard, Now playing), and how the parts were integrated on GitHub.
+Hand over: "Rain will now show the features of the application."`,
+    steps: [
+      "Plan the 10-minute Discussion with the outline in the <b>Your segment</b> tab. Give each member about 1.5 minutes on their own file, and keep 4 minutes for yourself (how it fits together, and gui.py).",
+      "Make the slides for section B in the group deck: the architecture, one slide per file, and how the GUI connects to the algorithm.",
+      "Record the Discussion with everyone <b>on camera while discussing</b> (a group call or in person). Keep it to about <b>10 minutes</b>.",
+      "Build the <b>Application bundle</b>: the latest code from GitHub with the README and <code>requirements.txt</code>, checked from a fresh clone (<code>python -m unittest</code> passes, <code>python gui.py</code> runs).",
+      "Put together the <b>Presentation slide</b> deck: sections A to D from everyone, one style, in order.",
+      "Join the four parts into the <b>Presentation recording</b>: A → B → C → D, <b>18 ± 2 minutes</b> in total (16 to 20). Upload all three here."
+    ],
+    include: [
+      "Every member speaks in the Discussion, on camera",
+      "How the files connect: interface ↔ algorithm",
+      "Application bundle that runs from a fresh clone",
+      "One deck, one video, 18 ± 2 minutes"
+    ],
+    done: [
+      "Discussion recorded (about 10 minutes)",
+      "Application bundle, deck and full recording uploaded",
+      "Recording length between 16 and 20 minutes"
+    ],
+    slots: [
+      { id: "final-discussion-video", title: "B · Discussion video (10 min, everyone on camera)", hint: "Video file or a Google Drive link", due: "final" },
+      { id: "final-bundle", title: "Application bundle", hint: "ZIP of the app, or the GitHub release link", due: "final" },
+      { id: "final-slides", title: "Presentation slide (sections A–D)", hint: "PDF, or a link to the PPTX / Canva", due: "final" },
+      { id: "final-recording", title: "Presentation recording (18 ± 2 min)", hint: "Video file or a Google Drive link", due: "final" }
+    ]
+  },
+  tumulac: {
+    role: "Final · C. Features of the application (4 min)",
+    files: ["Slides: section C", "Video: the features demo"],
+    depends: "You show the app working. Record the screen while you demonstrate, with your face on camera. You also speak in the Discussion (B) about state.py and the tests.",
+    present: "C · Features of the application · 4 minutes (third)",
+    sig: `C · FEATURES OF THE APPLICATION · Rain · 4 minutes
+(screen recording of python gui.py, with your face on camera)
+
+1. The board: click cells, Block, Blinker, Glider, Play / Pause, Step, Clear, Random.
+2. Speed and volume sliders, Mute.
+3. Which note is playing: lit row (note) and column labels, the keyboard, Now playing
+   with the note, its Hz and its column.
+4. Keys: change the key and show sharps (D major: C#5) and flats (Eb major: Bb4 = 466.16 Hz).
+5. Instruments: Piano, Organ, Bell, Saxophone, Guitar, Flute on the same notes.
+6. Reliability: Stopped: stable (block), Stopped: empty, a click outside the board is ignored.
+Hand over: "Manalili and Diego will now give our conclusion."`,
+    steps: [
+      "Follow the outline in the <b>Your segment</b> tab and show every feature in the running app (<code>python gui.py</code>).",
+      "Make the slides for section C: a feature list with one screenshot each.",
+      "Record your <b>screen and your face</b> while you demonstrate. Keep it to <b>4 minutes</b>, and keep the speed below 10.",
+      "Prepare your 1–2 minutes inside the Discussion (B): <code>state.py</code>, the unit tests and the acceptance tests.",
+      "Upload your video and your slides here."
+    ],
+    include: [
+      "Every control shown working",
+      "Which note is playing: labels, keyboard, Now playing",
+      "Keys with sharps and flats, and the six instruments",
+      "On camera while demonstrating, 4 minutes"
+    ],
+    done: [
+      "Section C slides in the group deck",
+      "Your 4-minute video uploaded",
+      "Your part in the Discussion ready"
+    ],
+    slots: [
+      { id: "final-features-video", title: "C · Features demo video (4 min, screen + on camera)", hint: "Video file or a Google Drive link", due: "final" },
+      { id: "final-features-slides", title: "C · Features slides", hint: "PDF, or a link to the section in the deck", due: "final" }
+    ]
+  },
+  manalili: {
+    role: "Final · D. Findings (with Diego: conclusion, findings, recommendations · 2 min)",
+    files: ["Slides: section D (findings)", "Video: findings"],
+    depends: "Section D is shared with Diego: you give the findings (about 1 minute), Diego gives the conclusion and recommendations (about 1 minute). You also speak in the Discussion (B) about music.py.",
+    present: "D · Findings (with Diego) · about 1 minute (fourth)",
+    sig: `D · FINDINGS · Manalili · about 1 minute (shared with Diego · 2 minutes in total)
+(on camera)
+
+1. What we found: every note plays its real frequency (A4 = 440 Hz), octaves and
+   sharps or flats follow the key, all 18 instrument frequency checks within 1%.
+2. Test results: 66 of 66 unit tests pass; 19 of 20 acceptance tests pass.
+3. What we learned: how the rule, the music theory and the sound fit together; working
+   as five owners in one GitHub repository.
+4. The one known issue: at the top speed the sound can cut out (test B6).
+Hand over: "Diego will now give our conclusion and recommendations."`,
+    steps: [
+      "Agree with Diego on the split: you give the <b>findings</b>, Diego the <b>conclusion and recommendations</b>. Together it is <b>2 minutes</b>.",
+      "Write your findings with the outline in the <b>Your segment</b> tab: what works, the test results, what we learned, and the known issue.",
+      "Make your section D slides (findings) in the group deck.",
+      "Record your part <b>on camera</b>, about <b>1 minute</b>.",
+      "Prepare your 1–2 minutes inside the Discussion (B): <code>music.py</code>, the frequency formula, octaves, and sharps and flats.",
+      "Upload your video and your slides here."
+    ],
+    include: [
+      "Findings backed by numbers (Hz, tests)",
+      "What we learned",
+      "The known issue, honestly",
+      "On camera, about 1 minute"
+    ],
+    done: [
+      "Section D (findings) slides in the deck",
+      "Your video uploaded",
+      "Your part in the Discussion ready"
+    ],
+    slots: [
+      { id: "final-findings-video", title: "D · Findings video (about 1 min, on camera)", hint: "Video file or a Google Drive link", due: "final" },
+      { id: "final-findings-slides", title: "D · Findings slides", hint: "PDF, or a link to the section in the deck", due: "final" }
+    ]
+  },
+  diego: {
+    role: "Final · D. Conclusion and recommendations (with Manalili · 2 min)",
+    files: ["Slides: section D (conclusion, recommendations)", "Video: conclusion"],
+    depends: "Section D is shared with Manalili: Manalili gives the findings, you close the recording with the conclusion and recommendations (about 1 minute). You also speak in the Discussion (B) about sound.py.",
+    present: "D · Conclusion and recommendations (with Manalili) · about 1 minute (last)",
+    sig: `D · CONCLUSION AND RECOMMENDATIONS · Diego · about 1 minute (shared with Manalili)
+(on camera)
+
+1. Conclusion: we built a working Game of Life that plays music with correct
+   frequencies, octaves, sharps and flats, six instruments, and you can see which
+   note is playing.
+2. Recommendations: fix the sound at the top speed; more patterns, keys and
+   instruments; save and load boards; export the music; a waveform view for the
+   C# piano vs saxophone comparison.
+3. Thank the audience and Sir Bob, and close: "That is our final presentation.
+   Thank you."`,
+    steps: [
+      "Agree with Manalili on the split: Manalili gives the <b>findings</b>, you give the <b>conclusion and recommendations</b> and close the recording. Together it is <b>2 minutes</b>.",
+      "Write your part with the outline in the <b>Your segment</b> tab.",
+      "Make your section D slides (conclusion, recommendations, thank you) in the group deck.",
+      "Record your part <b>on camera</b>, about <b>1 minute</b>.",
+      "Prepare your 1–2 minutes inside the Discussion (B): <code>sound.py</code>, harmonics, the six instruments and the frequency check.",
+      "Upload your video and your slides here."
+    ],
+    include: [
+      "A clear conclusion",
+      "Concrete recommendations for future work",
+      "Closing and thank you",
+      "On camera, about 1 minute"
+    ],
+    done: [
+      "Section D (conclusion) slides in the deck",
+      "Your video uploaded",
+      "Your part in the Discussion ready"
+    ],
+    slots: [
+      { id: "final-conclusion-video", title: "D · Conclusion and recommendations video (about 1 min, on camera)", hint: "Video file or a Google Drive link", due: "final" },
+      { id: "final-conclusion-slides", title: "D · Conclusion and recommendations slides", hint: "PDF, or a link to the section in the deck", due: "final" }
+    ]
+  }
+};
+
 /* What each member researches for PR1 (answers go in their section, with 3+ cited sources) */
 const W = "https://en.wikipedia.org/wiki/";
 const RESEARCH = {
@@ -1909,8 +2138,8 @@ const RESEARCH = {
   ]
 };
 
-const PRESENT_ORDER_BY = { pr1: ["manalili", "armas", "tumulac", "diego", "vik"], pr2: ["manalili", "armas", "tumulac", "diego", "vik"], pr3: ["vik", "manalili", "diego", "armas", "tumulac"] };
-let PRESENT_ORDER = PRESENT_ORDER_BY.pr3;
+const PRESENT_ORDER_BY = { pr1: ["manalili", "armas", "tumulac", "diego", "vik"], pr2: ["manalili", "armas", "tumulac", "diego", "vik"], pr3: ["vik", "manalili", "diego", "armas", "tumulac"], final: ["armas", "vik", "tumulac", "manalili", "diego"] };
+let PRESENT_ORDER = PRESENT_ORDER_BY.final;
 
 /* ------------------------------------------------------------------ helpers */
 const $ = s => document.querySelector(s);
@@ -2037,12 +2266,12 @@ let deadline = null, pr1Date = null;
 let names = {};
 let isOwnerViewer = false, canManage = false;
 let bannerText = "Connecting to the submission folder…", bannerShow = true;
-let stage = "pr3";   /* portal is focused on Progress Report 3 (PR1 and PR2 are archives) */
+let stage = "final";   /* portal is focused on the Final Presentation Recording (PR1, PR2 and PR3 are archives) */
 let route = { view: "home", id: null };
 const activeTab = {};
 let current = "armas";
 
-const STAGE_NAME = { pr1: "Progress Report 1", pr2: "Progress Report 2", pr3: "Progress Report 3", final: "Final build" };
+const STAGE_NAME = { pr1: "Progress Report 1", pr2: "Progress Report 2", pr3: "Progress Report 3", final: "Final Presentation" };
 const ICON = {
   home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
   modules: '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
@@ -2059,21 +2288,22 @@ const ICON = {
 const icon = (n, cls = "") => el("span", { class: "ic " + cls, "aria-hidden": "true", html: `<svg class="i" viewBox="0 0 24 24">${ICON[n]}</svg>` });
 
 /* ================================================================== helpers */
-const STAGE_DATA = { pr1: PR1, pr2: PR2, pr3: PR3 };
+const STAGE_DATA = { pr1: PR1, pr2: PR2, pr3: PR3, final: FINAL };
 const viewOf = (m, st = stage) => STAGE_DATA[st] ? Object.assign({}, m, STAGE_DATA[st][m.id], { id: m.id, name: m.name, short: m.short, lead: m.lead }) : m;
 const slotItems = (m, s) => subs.filter(x => x.data.member === m && x.data.slot === s);
-const cleanRole = r => r.replace(/^PR\d · /, "");
+const cleanRole = r => r.replace(/^(PR\d|Final) · /, "");
 function phaseDue(phaseId) {
   const p = PHASES.find(x => x.id === phaseId);
   if (!deadline) return p.days;
   const d = new Date(deadline + "T12:00:00"); d.setDate(d.getDate() - p.offset);
   return "Due " + fmtDate(d);
 }
-/* PR3: every item is due Tuesday, Dec 1 (strict); the presentation is Wednesday, Dec 2. */
+/* Final Presentation Recording: no due date yet (TBA). PR3 was due Dec 1 and presented Dec 2. */
 const PR3_DATE = "2026-12-02";
+const FINAL_DATE = null;   /* set when Sir Bob announces it, e.g. "2026-12-15" */
 const shiftDate = (iso, days) => { if (!iso) return null; const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + days); return d.toLocaleDateString("en-CA"); };
-const SUBMIT_BY = "2026-12-01";
-const ARCHIVE_DUE = { pr1: "Nov 11", pr2: "Nov 24" };
+const SUBMIT_BY = null;   /* final submission date: TBA */
+const ARCHIVE_DUE = { pr1: "Nov 11", pr2: "Nov 24", pr3: "Dec 1" };
 function dueDateOf(slot) {
   if (slot.due) {
     return SUBMIT_BY ? new Date(SUBMIT_BY + "T12:00:00") : null;
@@ -2083,11 +2313,11 @@ function dueDateOf(slot) {
   const d = new Date(deadline + "T12:00:00"); d.setDate(d.getDate() - p.offset); return d;
 }
 function dueText(slot) {
-  const arch = /^(pr[12])-/.exec(slot.id || "");
+  const arch = /^(pr[123])-/.exec(slot.id || "");
   if (arch) return "Due " + ARCHIVE_DUE[arch[1]];
   if (!slot.due) return phaseDue(slot.phase);
   const d = dueDateOf(slot);
-  if (!d) return slot.due === "sections" ? "3 days before PR3" : "Day before PR3";
+  if (!d) return "Due date TBA";
   return "Due " + fmtDate(d);
 }
 const dueRank = s => s.due ? (s.due === "sections" ? 0 : 1) : 10 + s.phase;
@@ -2115,13 +2345,13 @@ function daysTo(dateStr, offset = 0) {
 const dayWord = n => n === 0 ? "today" : n === 1 ? "tomorrow" : n === -1 ? "yesterday" : n > 0 ? `in ${n} days` : `${-n} days ago`;
 function prCountdown(short) {
   const n = daysTo(pr1Date), k = daysTo(SUBMIT_BY);
-  if (n === null) return short ? "PR3 date TBA" : "The PR3 date is not announced yet. Start now: the music work takes the longest.";
+  if (n === null) return short ? "Final date TBA" : "The final submission and recording dates are not announced yet. Start planning and recording your part now.";
   if (short) {
     if (k !== null && k >= 0) return k === 0 ? "Everything due today" : `Everything due ${dayWord(k)}`;
-    return n > 0 ? `PR3 presentation ${dayWord(n)}` : n === 0 ? "PR3 presentation today" : "PR3 done";
+    return n > 0 ? `Final recording ${dayWord(n)}` : n === 0 ? "Final recording today" : "Final done";
   }
-  const due = k >= 0 ? `Everything is due ${fmtDate(new Date(SUBMIT_BY + "T12:00:00"))} (${dayWord(k)}). ` : "Submissions are closed. ";
-  const pres = n >= 0 ? `The PR3 presentation is ${fmtDate(new Date(pr1Date + "T12:00:00"))} (${dayWord(n)}).` : "PR3 has been presented.";
+  const due = k !== null && k >= 0 ? `Everything is due ${fmtDate(new Date(SUBMIT_BY + "T12:00:00"))} (${dayWord(k)}). ` : "Submissions are closed. ";
+  const pres = n >= 0 ? `The final presentation is ${fmtDate(new Date(pr1Date + "T12:00:00"))} (${dayWord(n)}).` : "The final presentation is done.";
   return (due + pres).trim();
 }
 const avatarEl = (m, cls = "") => el("div", { class: "avatar " + cls, style: `background:${COLORS[m.id]}`, "aria-hidden": "true" }, initials(m.name));
@@ -2130,7 +2360,7 @@ const totalSlots = () => MEMBERS.map(m => viewOf(m)).reduce((n, m) => n + m.slot
 function progressBadge() {
   const total = totalSlots(), missing = missingCount(), done = total - missing;
   const state = done === 0 ? "none" : missing === 0 ? "all" : "some";
-  const title = state === "all" ? `All ${total} PR3 items submitted` : `${missing} of ${total} PR3 items still missing`;
+  const title = state === "all" ? `All ${total} final items submitted` : `${missing} of ${total} final items still missing`;
   return el("span", { class: "badge " + state, title, "aria-label": title }, state === "all" ? "✓" : String(missing));
 }
 const missingCount = () => MEMBERS.map(m => viewOf(m)).reduce((n, m) => n + m.slots.filter(s => !slotItems(m.id, s.id).length).length, 0);
@@ -2145,10 +2375,10 @@ function renderSidebar() {
     return a;
   };
   sb.append(el("div", { class: "course" }, el("div", { class: "name" }, "APPDAET Project 06"), el("div", { class: "code" }, "Game of Life · Group 2")));
-  sb.append(link("#", "home", "Home", "home"), link("#modules", "modules", "Progress Report 3", "modules"),
+  sb.append(link("#", "home", "Home", "home"), link("#modules", "modules", "Final Presentation", "modules"),
     link("#assignments", "assign", "Assignments", "assignments", progressBadge()), link("#folder", "folder", "Submissions", "folder"),
     link("#people", "people", "People", "people"));
-  sb.append(el("div", { class: "navgroup" }, "Course"), link("#rules", "book", "Resources", "rules"), link("#timeline", "cal", "PR3 schedule", "timeline"));
+  sb.append(el("div", { class: "navgroup" }, "Course"), link("#rules", "book", "Resources", "rules"), link("#timeline", "cal", "Final schedule", "timeline"));
   sb.append(el("div", { class: "navgroup" }, "Group members"));
   for (const m of MEMBERS) {
     const [d, t] = progress(viewOf(m));
@@ -2157,7 +2387,8 @@ function renderSidebar() {
       el("span", { class: "cnt" + (d === t ? " ok" : "") }, d === t ? "✓" : `${d}/${t}`));
     sb.append(a);
   }
-  sb.append(el("div", { class: "navgroup" }, "Past reports"), link("#pr2", "check", "Progress Report 2", "pr2", el("span", { class: "badge all" }, "✓")),
+  sb.append(el("div", { class: "navgroup" }, "Past reports"), link("#pr3", "check", "Progress Report 3", "pr3", el("span", { class: "badge all" }, "✓")),
+    link("#pr2", "check", "Progress Report 2", "pr2", el("span", { class: "badge all" }, "✓")),
     link("#pr1", "check", "Progress Report 1", "pr1", el("span", { class: "badge all" }, "✓")));
   sb.append(el("div", { class: "foot" },
     el("button", { type: "button", class: "legal-link", onclick: () => openLegal("privacy") }, "Privacy"), " · ",
@@ -2214,36 +2445,47 @@ function viewHome(page) {
   const hourWord = () => { const h = new Date(); return h.toLocaleString("en-US", { hour: "numeric", hour12: false, timeZone: "Asia/Manila" }); };
   const hr = +hourWord(), greet = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
   const qa = (href, ic, text) => el("a", { class: "qa", href }, icon(ic), el("span", {}, text));
+
+  /* congratulations: PR3 complete, no feedback or suggestions */
+  page.append(el("section", { class: "congrats", role: "status" },
+    el("div", { class: "cg-ic", "aria-hidden": "true" }, "🎉"),
+    el("div", {}, el("b", {}, "Congratulations, Group 2! Progress Report 3 is complete."),
+      el("p", {}, "We presented PR3 on Wednesday, Dec 2, and Sir Bob had no feedback and no suggestions. Every one of the 14 PR3 items was submitted, and all 66 tests pass. Thank you, everyone. On to the final presentation!")),
+    el("a", { class: "cg-link", href: "#pr3" }, "See PR3 →")));
+
   page.append(el("div", { class: "hero" },
     el("div", { class: "in hero-grid" },
       el("div", { class: "hero-main" },
-        el("span", { class: "k" }, "APPDAET · Game of Life with Music · Progress Report 3"),
+        el("span", { class: "k" }, "APPDAET · Game of Life with Music · Final Presentation"),
         el("h1", {}, greet + ", Group 2"),
-        el("p", {}, "PR3 is the integrated app, and this time the focus is the music: the right frequency for every note, octave numbers, sharps and flats, and more instruments. Pick your name below to see your part."),
-        el("div", { class: "qas" }, qa("#modules", "modules", "PR3 module"), qa("#assignments", "assign", "Assignments"), qa("#folder", "folder", "Submissions"), qa("#pr2", "check", "PR2 archive"), qa("#pr1", "check", "PR1 archive"))),
+        el("p", {}, "Last stop: the Final Presentation Recording. One video of 18 ± 2 minutes in four parts, with everyone on camera, plus the application bundle and the slides. Pick your name below to see your part."),
+        el("div", { class: "qas" }, qa("#modules", "modules", "Final module"), qa("#assignments", "assign", "Assignments"), qa("#folder", "folder", "Submissions"), qa("#pr3", "check", "PR3 archive"), qa("#pr2", "check", "PR2"), qa("#pr1", "check", "PR1"))),
       el("div", { class: "hero-dl" },
         el("span", { class: "k" }, "Submission deadline"),
-        el("div", { class: "big" }, left === null ? "–" : String(Math.max(left, 0)), el("small", {}, left === 1 ? " day" : " days")),
-        el("b", { class: "redtag" }, "Due Tue, Dec 1 · strict"),
-        el("small", { class: "pres" }, el("span", { class: "redtag sm" }, "Presentation: Wed, Dec 2")),
+        el("div", { class: "big" }, left === null ? "TBA" : String(Math.max(left, 0)), left === null ? "" : el("small", {}, left === 1 ? " day" : " days")),
+        el("b", {}, "Due date: to be announced"),
+        el("small", { class: "pres" }, "Recording length: 18 ± 2 minutes"),
         el("div", { class: "hero-prog" }, el("span", {}, `${done} of ${tot} items in`), el("div", { class: "hbar" }, el("span", { style: `width:${tot ? Math.round(done / tot * 100) : 0}%` })))))));
 
   const main = el("div", { style: "display:grid;gap:22px;min-width:0" });
   main.append(card(el("div", { style: "display:flex;gap:10px;align-items:center" }, icon("mega"), el("h2", {}, "Announcement")),
     el("div", { class: "announce" }, el("div", { class: "dot", html: `<svg class="i" viewBox="0 0 24 24">${ICON.mega}</svg>` }),
-      el("div", {}, el("b", {}, "Progress Report 3 is open: focus on the music"),
-        el("p", {}, "Sir Bob is satisfied with our Game of Life animation. For PR3 he wants the music to be right: every note at its real frequency, the octave number on every note, sharps and flats chosen by the key, and more instruments that each sound different. PR3 also needs the full app working together, system tests and a debugging log. Click your name below to see your part."),
-        el("small", { class: "redtxt" }, "Strict deadline: every PR3 item is due Tuesday, Dec 1. We present PR3 on Wednesday, Dec 2. Submit early; no extensions without a valid reason.")))));
-  const fb = el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
-    el("thead", {}, el("tr", {}, el("th", {}, "Sir Bob's feedback"), el("th", {}, "What it means"), el("th", {}, "Who"))),
-    el("tbody", {}, ...SIR_BOB.map(([what, mean, ...who]) => el("tr", {}, el("td", {}, el("b", {}, what)), el("td", {}, mean),
-      el("td", {}, ...who.map(id => el("a", { href: "#" + id, style: "display:block;white-space:nowrap" }, MEMBERS.find(x => x.id === id).short))))))));
-  main.append(card("Sir Bob's feedback after PR2", fb));
-  const addList = el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
-    el("thead", {}, el("tr", {}, el("th", {}, "To be added"), el("th", {}, "What it should be"), el("th", {}, "Who"))),
-    el("tbody", {}, ...TO_ADD.map(([what, how]) => el("tr", {}, el("td", {}, el("b", {}, what)), el("td", {}, how),
-      el("td", {}, el("a", { href: "#diego", style: "white-space:nowrap" }, "Diego")))))));
-  main.append(card("Instruments to be added (Sir Bob's request)", el("div", {}, el("p", { style: "margin:0 0 10px;color:var(--muted);font-size:14px" }, "Sir Bob asked for these during PR2. They go into sound.py and show up in the app's Instrument button."), addList)));
+      el("div", {}, el("b", {}, "The Final Presentation Recording is open"),
+        el("p", {}, "Deliverables: 1) the application bundle, 2) the presentation slide, 3) the presentation recording. The recording has four parts (below) and runs 18 ± 2 minutes. Everyone takes part in the discussion, with video while discussing. Click your name to see your part and upload your video and slides."),
+        el("small", { class: "foot-note" }, "The due date is not set yet. It will be posted here as soon as Sir Bob announces it.")))));
+
+  const parts = el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
+    el("thead", {}, el("tr", {}, el("th", {}, "Part"), el("th", {}, "Recording component"), el("th", {}, "Time"), el("th", {}, "Who"))),
+    el("tbody", {}, ...REC_PARTS.map(([k, what, time, who]) => el("tr", {}, el("td", {}, el("b", {}, k)), el("td", {}, what), el("td", { style: "white-space:nowrap" }, time),
+      el("td", {}, ...who.map(id => el("a", { href: "#" + id, style: "display:block;white-space:nowrap" }, MEMBERS.find(x => x.id === id).name))))),
+      el("tr", {}, el("td", {}, ""), el("td", {}, el("b", {}, "Total")), el("td", { style: "white-space:nowrap" }, el("b", {}, "18 ± 2 min")), el("td", {}, "Everyone in the discussion, on video")))));
+  main.append(card("Recording components", el("div", {}, el("p", { style: "margin:0 0 10px;color:var(--muted);font-size:14px" }, "All members take part in the discussion (B), each on camera while discussing their own part of the code."), parts)));
+
+  const dl = el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
+    el("thead", {}, el("tr", {}, el("th", {}, "Deliverable"), el("th", {}, "What it is"), el("th", {}, "Status"))),
+    el("tbody", {}, ...FINAL_DELIVERABLES.map(([what, how, who, slot], i) => { const n = slotItems(who, slot).length;
+      return el("tr", {}, el("td", {}, el("b", {}, `${i + 1}) ${what}`)), el("td", {}, how), el("td", {}, el("span", { class: "pill " + (n ? "in" : "miss") }, n ? "In" : "Missing"))); }))));
+  main.append(card("Final deliverables", dl));
 
   const grid = el("div", { class: "people" });
   for (const m0 of MEMBERS) {
@@ -2253,7 +2495,7 @@ function viewHome(page) {
       el("div", { class: "prog" }, el("span", {}, `${d} of ${t} submitted`), progBar(d, t)),
       el("span", { class: "go" }, "Open my tasks →")));
   }
-  main.append(card("Who are you? Click your name", [el("p", { class: "sub", style: "margin:0 0 12px" }, "Each card opens your Progress Report 3 part: steps, your code file and the Submit box."), grid]));
+  main.append(card("Who are you? Click your name", [el("p", { class: "sub", style: "margin:0 0 12px" }, "Each card opens your final-presentation part: steps, your segment outline and the Submit box."), grid]));
 
   const mods = el("div", { style: "display:grid;gap:12px" });
   let D = 0, T = 0;
@@ -2263,60 +2505,38 @@ function viewHome(page) {
       el("div", { style: "display:flex;justify-content:space-between;gap:8px" }, el("b", {}, m.short), el("span", { class: "foot-note" }, `${d}/${t} items`)),
       progBar(d, t)));
   }
-  main.append(card("Progress Report 3 progress", mods, statusPill(D, T)));
+  main.append(card("Final presentation progress", mods, statusPill(D, T)));
 
   const side = el("div", { class: "side" });
   const todo = el("ul", { class: "todo" });
   const items = [];
   MEMBERS.forEach(m0 => { const m = viewOf(m0); m.slots.forEach(s => { if (!slotItems(m.id, s.id).length) items.push({ m, s }); }); });
-  items.sort((a, b) => dueRank(a.s) - dueRank(b.s));
+  items.sort((a, b) => PRESENT_ORDER.indexOf(a.m.id) - PRESENT_ORDER.indexOf(b.m.id));
   items.slice(0, 8).forEach(({ m, s }) => todo.append(el("li", {}, el("a", { href: "#" + m.id },
     icon("alert"), el("div", {}, el("b", {}, s.title), el("small", {}, `${m.short} · ${dueText(s)}`))))));
   if (!items.length) todo.append(el("li", {}, el("div", { class: "empty" }, "Nothing missing. Nice work.")));
   if (items.length > 8) todo.append(el("li", {}, el("a", { href: "#assignments" }, el("span"), el("div", {}, el("b", {}, `See all ${items.length} missing items →`)))));
   side.append(el("section", { class: "card" }, el("div", { class: "hd" }, el("h2", {}, "To Do"), el("span", { class: "pill miss" }, String(items.length))), todo));
 
-  const fmtLong = v => new Date(v + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
-  const dates = el("div", { class: "dates" },
-    el("div", {}, el("span", {}, "Code, tests and part PDFs"), el("b", { class: "redtxt" }, "Tue, Dec 1")),
-    el("div", {}, el("span", {}, "Report, test report, screenshots + slides"), el("b", { class: "redtxt" }, "Tue, Dec 1")),
-    el("div", {}, el("span", {}, "Progress Report 3 presentation"), el("b", { class: "redtxt" }, "Wed, Dec 2")));
-  const body = [dates];
-  if (isOwnerViewer && db) {
-    const p = el("input", { type: "date", id: "pr1Input", value: pr1Date || "" });
-    const note = el("span", { class: "msg" });
-    const btn = el("button", { type: "button", class: "btn" }, "Save date");
-    btn.addEventListener("click", async () => {
-      const ok = v => v === "" || /^\d{4}-\d{2}-\d{2}$/.test(v);
-      if (!ok(p.value)) { note.textContent = "Check the date."; return; }
-      try { await db.doc("config/main").set({ pr2: p.value || null, deadline: deadline || null }); note.textContent = "Saved."; }
-      catch (e) { note.textContent = "Couldn't save."; }
-    });
-    body.push(el("div", { class: "owner", style: "margin-top:12px;padding-top:12px;border-top:1px solid var(--line)" },
-      el("div", { class: "label", style: "margin:0" }, "Only you see this"),
-      el("label", { for: "pr1Input" }, "PR3 presentation date", p),
-      el("div", { class: "actions" }, btn, note)));
-  }
   const tileD = (mon, day, title, sub, cls = "") => el("div", { class: "up " + cls }, el("div", { class: "dt" }, el("small", {}, mon), el("b", {}, day)), el("div", {}, el("b", {}, title), el("small", {}, sub)));
-  const k24 = daysTo(SUBMIT_BY), sub = SUBMIT_BY ? new Date(SUBMIT_BY + "T12:00:00") : null, pres = pr1Date ? new Date(pr1Date + "T12:00:00") : null;
-  const mon = d => d ? d.toLocaleDateString("en-US", { month: "short" }) : "TBA", day = d => d ? String(d.getDate()) : "–";
   const up = el("div", { class: "uplist" },
-    tileD(mon(sub), day(sub), "PR3 submissions due", k24 === null ? "Date TBA · the day before PR3" : k24 > 0 ? `${dayWord(k24)[0].toUpperCase() + dayWord(k24).slice(1)} · strict` : k24 === 0 ? "Today · strict" : "Closed", "hot"),
-    tileD(mon(pres), day(pres), "PR3 presentation", "Wednesday · live run of the integrated app, 8–10 minutes", "hot"),
+    tileD("TBA", "–", "Final submissions due", "Application bundle, slides and recording · date to be announced", "hot"),
+    tileD("TBA", "–", "Final presentation recording", "18 ± 2 minutes · parts A to D · everyone on camera", "hot"),
+    tileD("Dec", "2", "Progress Report 3", "Presented · complete, no feedback · files in the PR3 archive", "past"),
     tileD("Nov", "25", "Progress Report 2", "Presented · all files in the PR2 archive", "past"),
     tileD("Nov", "11", "Progress Report 1", "Presented · all files in the PR1 archive", "past"));
-  side.append(card("Upcoming", [up].concat(body.slice(1))));
+  side.append(card("Upcoming", up));
   if (isOwnerViewer && db) side.append(driveCard());
   page.append(el("div", { class: "grid2" }, main, side));
 }
 
 function viewModules(page) {
   renderCrumbs([["Home", "#"], ["Modules"]]);
-  page.append(pageHead("Progress Report 3", "Application integration, visualization and system testing, with the focus on the music. Click a row to open that part."));
+  page.append(pageHead("Final Presentation", "The final presentation recording: four parts, 18 ± 2 minutes, everyone on camera. Click a row to open that part."));
   const sec = el("section", { class: "card module" });
   const all = MEMBERS.map(m => viewOf(m)); let d = 0, t = 0;
   all.forEach(m => { const p = progress(m); d += p[0]; t += p[1]; });
-  sec.append(el("div", { class: "hd" }, el("div", {}, el("h2", {}, "Module · Progress Report 3"),
+  sec.append(el("div", { class: "hd" }, el("div", {}, el("h2", {}, "Module · Final Presentation Recording"),
     el("div", { class: "meta" }, "In presentation order · " + prCountdown(false))), statusPill(d, t)));
   const rows = el("div");
   for (const id of PRESENT_ORDER) {
@@ -2328,21 +2548,19 @@ function viewModules(page) {
       el("div", { class: "mprog" }, progBar(dd, tt), el("span", {}, `${dd}/${tt}`))));
   }
   rows.append(el("a", { class: "mrow", href: "#rules" }, icon("book"), el("div", {}, el("b", {}, "Resources: rules, repo structure, Git workflow"), el("small", {}, "Read before you start")), el("span")));
-  rows.append(el("a", { class: "mrow", href: "#timeline" }, icon("cal"), el("div", {}, el("b", {}, "PR3 schedule"), el("small", {}, "What happens on which day")), el("span")));
+  rows.append(el("a", { class: "mrow", href: "#timeline" }, icon("cal"), el("div", {}, el("b", {}, "Final schedule"), el("small", {}, "Dates to be announced")), el("span")));
   sec.append(rows);
   page.append(sec);
 
   const req = [
-    ["Integrated Python application", "Complete source in GitHub", "vik", "pr3-app"],
-    ["Updated application documentation", "Inside the combined report (PDF)", "vik", "pr3-report"],
-    ["System test report and acceptance-test results", "PDF", "tumulac", "pr3-testreport"],
-    ["Debugging and issue-resolution log", "PDF", "tumulac", "pr3-debug"],
-    ["Application screenshots and visualization evidence", "Images or PDF", "armas", "pr3-shots"],
-    ["Updated README and dependencies", "GitHub files", "diego", "pr3-readme"],
-    ["Current GitHub repository URL", "Direct link", "vik", "pr3-repo"],
-    ["Remaining tasks and final improvement plan", "Inside the combined report", "vik", "pr3-report"],
-    ["Progress Report 3 presentation", "PPTX or PDF", "vik", "pr3-slides"],
-    ["Updated AI assistance disclosure", "Inside the combined report", "vik", "pr3-report"]
+    ["A · Introduction of the project (2 min)", "Video + slides", "armas", "final-intro-video"],
+    ["B · Discussion of the project (10 min, everyone)", "Video + slides", "vik", "final-discussion-video"],
+    ["C · Features of the application (4 min)", "Video + slides", "tumulac", "final-features-video"],
+    ["D · Findings (about 1 min)", "Video + slides", "manalili", "final-findings-video"],
+    ["D · Conclusion and recommendations (about 1 min)", "Video + slides", "diego", "final-conclusion-video"],
+    ["1) Application bundle", "ZIP or GitHub release link", "vik", "final-bundle"],
+    ["2) Presentation slide", "PDF / PPTX / Canva", "vik", "final-slides"],
+    ["3) Presentation recording", "One video, 18 ± 2 minutes", "vik", "final-recording"]
   ];
   const body = el("tbody");
   req.forEach(([what, fmt, who, slot]) => {
@@ -2350,16 +2568,16 @@ function viewModules(page) {
     body.append(el("tr", {}, el("td", {}, what), el("td", {}, fmt), el("td", {}, el("a", { href: "#" + who }, m.short)),
       el("td", {}, el("span", { class: "pill " + (n ? "in" : "miss") }, n ? "In" : "Missing"))));
   });
-  page.append(el("section", { class: "card" }, el("div", { class: "hd" }, el("h2", {}, "Required submissions (from the PR3 brief)"), el("span", { class: "foot-note" }, "Documentation, test results, debugging log and improvement plan may be one PDF")),
-    el("div", { class: "tbl-wrap" }, el("table", { class: "t" }, el("thead", {}, el("tr", {}, el("th", {}, "Deliverable"), el("th", {}, "Format"), el("th", {}, "Owner"), el("th", {}, "Status"))), body))));
+  page.append(el("section", { class: "card" }, el("div", { class: "hd" }, el("h2", {}, "Required: recording parts and deliverables"), el("span", { class: "foot-note" }, "Total 18 ± 2 minutes · due date TBA")),
+    el("div", { class: "tbl-wrap" }, el("table", { class: "t" }, el("thead", {}, el("tr", {}, el("th", {}, "Item"), el("th", {}, "Format"), el("th", {}, "Owner"), el("th", {}, "Status"))), body))));
 }
 
 function viewAssignments(page) {
   renderCrumbs([["Home", "#"], ["Assignments"]]);
-  page.append(pageHead("Assignments", "Every Progress Report 3 item, earliest due first."));
+  page.append(pageHead("Assignments", "Every final-presentation item, in recording order. Due dates are not set yet."));
   const rows = [];
   MEMBERS.forEach(m0 => { const m = viewOf(m0); m.slots.forEach(s => rows.push({ m, s })); });
-  rows.sort((a, b) => dueRank(a.s) - dueRank(b.s) || a.m.short.localeCompare(b.m.short));
+  rows.sort((a, b) => PRESENT_ORDER.indexOf(a.m.id) - PRESENT_ORDER.indexOf(b.m.id));
   const body = el("tbody");
   rows.forEach(({ m, s }) => {
     const n = slotItems(m.id, s.id).length;
@@ -2382,20 +2600,20 @@ function viewPeople(page) {
       el("td", {}, el("a", { href: "#" + m.id, style: "text-decoration:none;color:inherit" }, el("div", { class: "who" }, avatarEl(m), el("div", {}, el("b", {}, m.name), m.lead ? el("div", { class: "foot-note" }, "Group leader") : "")))),
       el("td", {}, cleanRole(viewOf(m).role)),
       el("td", {}, viewOf(m).present.replace(" · ", ", ")),
-      el("td", {}, ...viewOf(m).files.filter(f => f.endsWith(".py")).map(f => el("code", { style: "margin:0 4px 4px 0;display:inline-block" }, f)))));
+      el("td", {}, ...viewOf(m).files.map(f => el("span", { class: "pill due", style: "margin:0 4px 4px 0;display:inline-block" }, f)))));
   }
   page.append(el("section", { class: "card" }, el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
-    el("thead", {}, el("tr", {}, el("th", {}, "Name"), el("th", {}, "PR3 part"), el("th", {}, "Presents"), el("th", {}, "Code files"))), body))));
+    el("thead", {}, el("tr", {}, el("th", {}, "Name"), el("th", {}, "Final part"), el("th", {}, "Records"), el("th", {}, "Hands in"))), body))));
 }
 
 function viewFolder(page) {
   renderCrumbs([["Home", "#"], ["Submissions"]]);
-  page.append(pageHead("Submissions", "Everything handed in for Progress Report 3, with Progress Reports 2 and 1 below for reference. Click a file to open it."));
+  page.append(pageHead("Submissions", "Everything handed in for the final presentation, with Progress Reports 3, 2 and 1 below for reference. Click a file to open it."));
   const counts = {};
   const body = el("tbody");
-  for (const st of ["pr3", "pr2", "pr1"]) {
+  for (const st of ["final", "pr3", "pr2", "pr1"]) {
     let total = 0, filled = 0;
-    body.append(el("tr", { class: "stagehead" }, el("td", { colspan: "6" }, STAGE_NAME[st] + (st === "pr1" ? " · presented Nov 11" : st === "pr2" ? " · presented Nov 25" : ""))));
+    body.append(el("tr", { class: "stagehead" }, el("td", { colspan: "6" }, STAGE_NAME[st] + (st === "pr1" ? " · presented Nov 11" : st === "pr2" ? " · presented Nov 25" : st === "pr3" ? " · presented Dec 2" : " · due date TBA"))));
     for (const m0 of MEMBERS) {
       const m = viewOf(m0, st);
       body.append(el("tr", { class: "grp" }, el("td", { colspan: "6" }, el("div", { class: "who" }, avatarEl(m), m.name))));
@@ -2416,8 +2634,9 @@ function viewFolder(page) {
     counts[st] = [filled, total];
   }
   page.append(el("div", { class: "summary" },
-    el("div", { class: "tile" }, el("div", { class: "big" }, `${counts.pr3[0]}/${counts.pr3[1]}`), el("div", { class: "sm" }, "PR3 items in")),
-    el("div", { class: "tile" }, el("div", { class: "big" }, String(counts.pr3[1] - counts.pr3[0])), el("div", { class: "sm" }, "PR3 still missing")),
+    el("div", { class: "tile" }, el("div", { class: "big" }, `${counts.final[0]}/${counts.final[1]}`), el("div", { class: "sm" }, "Final items in")),
+    el("div", { class: "tile" }, el("div", { class: "big" }, String(counts.final[1] - counts.final[0])), el("div", { class: "sm" }, "Final still missing")),
+    el("div", { class: "tile" }, el("div", { class: "big" }, `${counts.pr3[0]}/${counts.pr3[1]}`), el("div", { class: "sm" }, "PR3 items (done)")),
     el("div", { class: "tile" }, el("div", { class: "big" }, `${counts.pr2[0]}/${counts.pr2[1]}`), el("div", { class: "sm" }, "PR2 items (done)")),
     el("div", { class: "tile" }, el("div", { class: "big" }, `${counts.pr1[0]}/${counts.pr1[1]}`), el("div", { class: "sm" }, "PR1 items (done)")),
     el("div", { class: "tile" }, el("div", { class: "big" }, String(subs.length)), el("div", { class: "sm" }, "files and links"))));
@@ -2425,7 +2644,7 @@ function viewFolder(page) {
     el("thead", {}, el("tr", {}, el("th", {}, "Item"), el("th", {}, "Due"), el("th", {}, "File or link"), el("th", {}, "Submitted by"), el("th", {}, "Uploaded (PH time)"), el("th", {}, "Google Drive"))), body))));
   page.append(el("p", { class: "foot-note" }, "Uploads go straight into the group's Google Drive folder (one folder per member). Every submission is logged with its date and time in SUBMISSIONS_LOG.md and the Project 06 Submissions sheet. No sign-in needed."));
   if (isOwnerViewer && db) page.append(driveCard());
-  page.append(el("p", { class: "foot-note" }, "Accepted uploads: .pdf, .png, .jpg, .py, .md, .txt, .csv, .json, .docx, .pptx, .xlsx, .zip (max 20 MB). Bigger files: paste a Google Drive link."));
+  page.append(el("p", { class: "foot-note" }, "Accepted uploads: .pdf, .png, .jpg, .py, .md, .txt, .csv, .json, .docx, .pptx, .xlsx, .zip, .mp4 (max 20 MB). Videos are usually bigger: upload them to Google Drive and paste the link."));
 }
 
 function viewPR1(page) {
@@ -2463,6 +2682,26 @@ function viewPR2(page) {
   ] });
 }
 
+function viewPR3(page) {
+  viewArchive(page, { name: "Progress Report 3", short: "PR3", sub: "Application integration, visualization and system testing, with the focus on the music. Presented Dec 2, 2026: complete, with no feedback and no suggestions from Sir Bob. Every file the group handed in is below.",
+    date: "Dec 2", folder: "https://drive.google.com/drive/folders/17aHJEh4v5iilbm09gabw7kAGXO4Ppess", req: [
+    ["Integrated Python application", "Complete source in GitHub", "vik", "pr3-app"],
+    ["music.py: notes, frequencies, octaves, sharps and flats", "Python file in GitHub", "manalili", "pr3-music"],
+    ["Music theory and frequency explanation", "Part B · PDF", "manalili", "pr3-theory"],
+    ["sound.py with the new instruments", "Python file in GitHub", "diego", "pr3-sound"],
+    ["Instrument and frequency check", "Part C · PDF", "diego", "pr3-freqcheck"],
+    ["Updated README and dependencies", "GitHub files", "diego", "pr3-readme"],
+    ["keyboard.py: the on-screen piano", "Python file in GitHub", "armas", "pr3-keyboard"],
+    ["Application screenshots and visualization evidence", "Images or PDF", "armas", "pr3-shots"],
+    ["test_music.py and instrument tests", "Python files in GitHub", "tumulac", "pr3-tests"],
+    ["System test report and acceptance-test results", "Part D · PDF", "tumulac", "pr3-testreport"],
+    ["Debugging and issue-resolution log", "Part E · PDF", "tumulac", "pr3-debug"],
+    ["Current GitHub repository URL", "Direct link", "vik", "pr3-repo"],
+    ["Combined PR3 report (documentation, improvement plan, AI disclosure)", "One PDF", "vik", "pr3-report"],
+    ["Progress Report 3 presentation", "PDF", "vik", "pr3-slides"]
+  ] });
+}
+
 function viewArchive(page, A) {
   renderCrumbs([["Home", "#"], [A.name]]);
   page.append(pageHead(A.name, A.sub));
@@ -2482,7 +2721,7 @@ function viewArchive(page, A) {
   page.append(el("div", { class: "summary" },
     el("div", { class: "tile" }, el("div", { class: "big" }, A.date), el("div", { class: "sm" }, "Presented")),
     el("div", { class: "tile" }, el("div", { class: "big" }, `${inN}/${req.length}`), el("div", { class: "sm" }, "Uploaded through the portal")),
-    el("a", { class: "tile tlink", href: A.folder, target: "_blank", rel: "noopener" }, el("div", { class: "big" }, "Folder ↗"), el("div", { class: "sm" }, "READY FOR SUBMISSION (final PDFs)")),
+    el("a", { class: "tile tlink", href: A.folder, target: "_blank", rel: "noopener" }, el("div", { class: "big" }, "Folder ↗"), el("div", { class: "sm" }, A.short === "PR3" ? "PR3 submission folder" : "READY FOR SUBMISSION (final PDFs)")),
     el("a", { class: "tile tlink", href: "https://github.com/tarravictor/Game-of-Life-Final-Project-Group-2", target: "_blank", rel: "noopener" }, el("div", { class: "big" }, "GitHub ↗"), el("div", { class: "sm" }, "Project repository"))));
   page.append(el("section", { class: "card" }, el("div", { class: "hd" }, el("h2", {}, A.short + " submissions"), el("span", { class: "pill in" }, "Done")),
     el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
@@ -2497,27 +2736,23 @@ function viewRules(page) {
 
 function viewTimeline(page) {
   renderCrumbs([["Home", "#"], ["Calendar"]]);
-  page.append(pageHead("PR3 schedule", prCountdown(false)));
-  const at = off => { if (!pr1Date) return null; const d = new Date(pr1Date + "T12:00:00"); d.setDate(d.getDate() - off); return d; };
+  page.append(pageHead("Final schedule", "Due dates are not set yet. They will be added here when Sir Bob announces them."));
   const steps = [
-    [3, null, "Music core + instruments pushed", "Manalili: note_to_midi, note_frequency, note_name with keys, octave_label. Diego: saxophone, guitar, flute and measure_frequency."],
-    [2, null, "Keyboard, tests, integrated app", "Armas: keyboard.py. Tumulac: test_music.py and the system tests. Vik puts the key picker, the keyboard and the 6 instruments into gui.py."],
-    [1, null, "Everything due (strict)", "All code pushed and every PDF, screenshot and the README uploaded here. Vik builds the combined report and the deck."],
-    [0, null, "Progress Report 3", "Live run of the integrated app, test cases, GitHub progress, and what is left before the defense."]
+    ["Now", "Plan your part", "Write your segment from the outline on your page. Agree on who says what in the Discussion (B); Manalili and Diego agree on the split of D."],
+    ["TBA", "Slides for every section", "Each member adds their section (A, B, C, D) to the group deck. Victor puts them into one style."],
+    ["TBA", "Record the parts", "A (Armas, 2 min), B (everyone, led by Victor, 10 min), C (Rain, 4 min), D (Manalili and Diego, 2 min). Everyone on camera."],
+    ["TBA", "Everything due", "Victor joins the recording (18 ± 2 min), builds the application bundle and uploads the deck."],
+    ["TBA", "Final presentation", "Submit the recording, slides and bundle."]
   ];
   const t = el("div", { class: "timeline" });
-  steps.forEach(([off, label, title, text], i) => {
-    const d = at(off), n = pr1Date ? daysTo(pr1Date, off) : null;
-    const when = label && (!d || n > 0) ? label : d ? `${d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}${n !== null ? " · " + dayWord(n) : ""}` : ["Sun, Nov 29", "Mon, Nov 30", "Tue, Dec 1", "Wed, Dec 2"][i];
-    t.append(el("div", { class: "phasebox" + (n === 0 ? " pr1box" : "") + (n !== null && n < 0 ? " pastbox" : "") }, el("span", { class: "days" + (off <= 1 ? " redtxt" : "") }, when || label), el("h3", {}, `${i + 1} · ${title}`), el("p", {}, text)));
-  });
+  steps.forEach(([when, title, text], i) => t.append(el("div", { class: "phasebox" }, el("span", { class: "days" }, when), el("h3", {}, `${i + 1} · ${title}`), el("p", {}, text))));
   page.append(el("section", { class: "card" }, t));
 }
 
 function viewMember(page) {
   const m0 = MEMBERS.find(x => x.id === route.id), m = viewOf(m0);
   current = m.id;
-  renderCrumbs([["Home", "#"], ["Progress Report 3", "#modules"], [m.short]]);
+  renderCrumbs([["Home", "#"], ["Final Presentation", "#modules"], [m.short]]);
   page.append(bannerEl());
   const [d, t] = progress(m);
   const first = m.slots.slice().sort((a, b) => dueRank(a) - dueRank(b))[0];
@@ -2534,7 +2769,7 @@ function viewMember(page) {
       el("span", {}, el("b", {}, "Submitting: "), "file upload or link"),
       el("span", {}, el("b", {}, "Status: "), statusPill(d, t)))));
 
-  const tabs = stage === "pr1" ? [["instr", "Instructions"], ["research", "Research"], ["starter", "Starter file"]] : (stage === "pr2" || stage === "pr3") ? [["instr", "Instructions"], ["starter", "Code file"]]
+  const tabs = stage === "pr1" ? [["instr", "Instructions"], ["research", "Research"], ["starter", "Starter file"]] : stage === "final" ? [["instr", "Instructions"], ["starter", "Your segment"]] : (stage === "pr2" || stage === "pr3") ? [["instr", "Instructions"], ["starter", "Code file"]]
                                 : [["instr", "Instructions"], ["starter", "Starter file"], ["research", "Research questions"]];
   const key = m.id + ":" + stage;
   if (!activeTab[key]) activeTab[key] = "instr";
@@ -2548,7 +2783,7 @@ function viewMember(page) {
   const instr = el("div", { class: "tabpanel", id: "tp-instr", role: "tabpanel" });
   instr.append(el("div", { class: "depends" }, m.depends), el("div", { class: "label" }, "Steps"),
     el("ol", { class: "steps" }, ...m.steps.map(s => el("li", { html: s }))));
-  if (m.include) instr.append(el("div", { style: "height:18px" }), el("div", { class: "label" }, (stage === "pr2" || stage === "pr3") ? "What your work must show" : "What to include in your section"),
+  if (m.include) instr.append(el("div", { style: "height:18px" }), el("div", { class: "label" }, (stage === "pr2" || stage === "pr3" || stage === "final") ? "What your part must show" : "What to include in your section"),
     el("ul", { class: "qs" }, ...m.include.map(q => el("li", {}, q))));
   panels.instr = instr;
 
@@ -2567,8 +2802,8 @@ function viewMember(page) {
   const starter = el("div", { class: "tabpanel", id: "tp-starter", role: "tabpanel" });
   const copyBtn = el("button", { class: "copy", type: "button" }, "Copy starter file");
   copyBtn.addEventListener("click", ev => { ev.preventDefault(); copyText(m.sig || m0.sig, copyBtn); });
-  starter.append(el("p", { class: "rnote" }, stage === "pr1" ? "For PR1, commit this file as-is (functions with TODOs) to show your first commit. You fill it in during the final build." : stage === "pr3" ? "What to add for PR3. Keep these names exactly, because other members' code calls them. Your PR2 code stays." : "Fill in every TODO. Keep the function names and return values exactly as written, since other members' code calls them."),
-    el("details", { class: "sig", open: "" }, el("summary", {}, el("span", {}, m.files.filter(f => f.endsWith(".py")).join(" + ") || "Starter file"), copyBtn), el("pre", {}, m.sig || m0.sig)));
+  starter.append(el("p", { class: "rnote" }, stage === "pr1" ? "For PR1, commit this file as-is (functions with TODOs) to show your first commit. You fill it in during the final build." : stage === "final" ? "The outline of your part of the recording. Say it in your own words, on camera, and keep to your time." : stage === "pr3" ? "What to add for PR3. Keep these names exactly, because other members' code calls them. Your PR2 code stays." : "Fill in every TODO. Keep the function names and return values exactly as written, since other members' code calls them."),
+    el("details", { class: "sig", open: "" }, el("summary", {}, el("span", {}, stage === "final" ? "Your segment outline" : (m.files.filter(f => f.endsWith(".py")).join(" + ") || "Starter file")), copyBtn), el("pre", {}, m.sig || m0.sig)));
   panels.starter = starter;
 
   for (const [id] of tabs) { panels[id].hidden = activeTab[key] !== id; }
@@ -2585,7 +2820,7 @@ function viewMember(page) {
   for (const s of m.slots) slots.append(renderSlot(m, s));
   sub.append(slots);
   side.append(sub);
-  if (m.present) side.append(el("div", { class: "present" }, el("div", { class: "label" }, "You present"), el("b", {}, m.present),
+  if (m.present) side.append(el("div", { class: "present" }, el("div", { class: "label" }, stage === "final" ? "You record" : "You present"), el("b", {}, m.present),
     el("small", {}, "Order: " + PRESENT_ORDER.map(id => MEMBERS.find(x => x.id === id).short).join(" → "))));
   side.append(card("Done when", el("ul", { class: "done" }, ...m.done.map(x => el("li", {}, x)))));
   page.append(el("div", { class: "grid2" }, left, side));
@@ -2623,7 +2858,7 @@ function renderSlot(m, s) {
 function parseHash() {
   const h = location.hash.slice(1);
   if (MEMBERS.some(m => m.id === h)) return { view: "member", id: h };
-  if (["modules", "assignments", "people", "folder", "rules", "timeline", "pr1", "pr2"].includes(h)) return { view: h, id: null };
+  if (["modules", "assignments", "people", "folder", "rules", "timeline", "pr1", "pr2", "pr3"].includes(h)) return { view: h, id: null };
   return { view: "home", id: null };
 }
 
@@ -2636,7 +2871,7 @@ function renderAll() {
 
   renderSidebar(); renderTop();
   const page = $("#page"); page.textContent = "";
-  ({ home: viewHome, modules: viewModules, assignments: viewAssignments, people: viewPeople, folder: viewFolder, rules: viewRules, timeline: viewTimeline, member: viewMember, pr1: viewPR1, pr2: viewPR2 })[route.view](page);
+  ({ home: viewHome, modules: viewModules, assignments: viewAssignments, people: viewPeople, folder: viewFolder, rules: viewRules, timeline: viewTimeline, member: viewMember, pr1: viewPR1, pr2: viewPR2, pr3: viewPR3 })[route.view](page);
 
   for (const [id, v] of Object.entries(typed)) { const i = document.getElementById(id); if (i) { i.value = v; i.closest(".linkrow").classList.add("open"); } }
   for (const [id, [t, c]] of Object.entries(msgs)) { const sl = document.getElementById(id); const mm = sl && sl.querySelector(".msg"); if (mm) { mm.textContent = t; mm.className = c; } }
@@ -2758,7 +2993,7 @@ async function loadSubs() {
   const out = await res.json();
   if (!out.ok) throw new Error(out.error || "bad answer");
   subs = (out.subs || []).map(x => ({ id: x.id, data: x })).sort((a, b) => String(a.data.at).localeCompare(String(b.data.at)));
-  if (out.config && /^\d{4}-\d{2}-\d{2}$/.test(out.config.pr3 || "")) pr1Date = out.config.pr3;
+  if (out.config && /^\d{4}-\d{2}-\d{2}$/.test(out.config.final || "")) pr1Date = out.config.final;
   renderAll();
 }
 
@@ -2806,19 +3041,19 @@ function confetti() {
 document.addEventListener("keydown", e => { if (e.key === "Escape") { const o = document.getElementById("ovl"); if (o && !o.hidden && !o.querySelector(".gol")) hideOverlay(); } });
 
 const TOUR = [
-  { art: "👋", title: "Welcome to the Group 2 portal", body: "This is where we finish Progress Report 3 for Game of Life with Music: the integrated app, with the focus on the music. No sign-in needed: just open the link.",
-    list: ["Sir Bob's feedback: right frequencies, octaves, sharps and flats, more instruments", "Everything due: Tuesday, December 1 (strict) · PR3 presentation: Wednesday, December 2"] },
+  { art: "👋", title: "Welcome to the Group 2 portal", body: "PR3 is done, with no feedback from Sir Bob. Now we make the Final Presentation Recording for Game of Life with Music. No sign-in needed: just open the link.",
+    list: ["Deliverables: application bundle, presentation slide, presentation recording", "One video, 18 ± 2 minutes: A Introduction · B Discussion · C Features · D Conclusion", "Due date: to be announced"] },
   { art: "🧑‍💻", title: "Find your part", body: "Click your name under Group members on the left (on a phone, tap ☰ first).",
-    list: ["Instructions: your steps, what your work must show, and when you're done", "Code file: the functions to fill in, with their exact names"] },
+    list: ["Instructions: your steps, what your work must show, and when you're done", "Your segment: the outline of what you say in the recording"] },
   { art: "📤", title: "Submit your work", body: "In the Submission box on your page:",
-    list: ["Upload file: PDF, image, or code, up to 20 MB", "Paste a link: Google Drive, Canva, GitHub", "Wait for the pop-up: it means your file is saved in our Google Drive"] },
+    list: ["Upload file: PDF, image, or video, up to 20 MB", "Paste a link: Google Drive (best for videos), Canva, GitHub", "Wait for the pop-up: it means your file is saved in our Google Drive"] },
   { art: "✅", title: "Check what's in", body: "The Submissions page shows every item as In or Missing, with the date and time it came in.",
     list: ["Made a mistake? Click Remove (works from the same browser you used)", "Stuck? Message Vik in the group chat"] }
 ];
 function showTour(start = 0) {
   let i = start;
   const o = overlay(); clearTimeout(ovlTimer);
-  const close = () => { try { localStorage.setItem("p06-tour-done", "1"); } catch (e) {} hideOverlay(); };
+  const close = () => { try { localStorage.setItem("p06-tour-final", "1"); } catch (e) {} hideOverlay(); };
   const draw = () => {
     const t = TOUR[i];
     o.className = "ovl tour"; o.textContent = "";
@@ -2843,7 +3078,7 @@ function showTour(start = 0) {
   const fab = el("button", { class: "help-fab", type: "button", title: "How to use this portal", "aria-label": "Show the tutorial" }, "?");
   fab.addEventListener("click", () => showTour(0));
   document.body.append(fab);
-  let seen = false; try { seen = localStorage.getItem("p06-tour-done") === "1"; } catch (e) {}
+  let seen = false; try { seen = localStorage.getItem("p06-tour-final") === "1"; } catch (e) {}
   if (!seen) window.addEventListener("intro-done", () => setTimeout(() => showTour(0), 300), { once: true });
 })();
 
@@ -2867,7 +3102,7 @@ function openLegal(tab) {
 
 /* ================================================================== boot */
 route = parseHash();
-pr1Date = PR3_DATE;   /* current presentation date (PR3); null = TBA */
+pr1Date = FINAL_DATE;   /* current presentation date (final); null = TBA */
 renderAll();
 
 /* splash: a glider walks across a 6x6 board while the submissions load */
