@@ -2298,11 +2298,11 @@ function phaseDue(phaseId) {
   const d = new Date(deadline + "T12:00:00"); d.setDate(d.getDate() - p.offset);
   return "Due " + fmtDate(d);
 }
-/* Final Presentation Recording: no due date yet (TBA). PR3 was due Dec 1 and presented Dec 2. */
+/* Final Presentation Recording: everything is due Wednesday, Dec 9 (strict). PR3 was due Dec 1 and presented Dec 2. */
 const PR3_DATE = "2026-12-02";
-const FINAL_DATE = null;   /* set when Sir Bob announces it, e.g. "2026-12-15" */
+const FINAL_DATE = "2026-12-09";
 const shiftDate = (iso, days) => { if (!iso) return null; const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + days); return d.toLocaleDateString("en-CA"); };
-const SUBMIT_BY = null;   /* final submission date: TBA */
+const SUBMIT_BY = "2026-12-09";   /* bundle, slides and recording */
 const ARCHIVE_DUE = { pr1: "Nov 11", pr2: "Nov 24", pr3: "Dec 1" };
 function dueDateOf(slot) {
   if (slot.due) {
@@ -2351,6 +2351,7 @@ function prCountdown(short) {
     return n > 0 ? `Final recording ${dayWord(n)}` : n === 0 ? "Final recording today" : "Final done";
   }
   const due = k !== null && k >= 0 ? `Everything is due ${fmtDate(new Date(SUBMIT_BY + "T12:00:00"))} (${dayWord(k)}). ` : "Submissions are closed. ";
+  if (pr1Date === SUBMIT_BY) return n >= 0 ? `The application bundle, presentation slide and recording are all due ${fmtDate(new Date(SUBMIT_BY + "T12:00:00"))} (${dayWord(n)}). Strict deadline.` : "The final presentation has been submitted.";
   const pres = n >= 0 ? `The final presentation is ${fmtDate(new Date(pr1Date + "T12:00:00"))} (${dayWord(n)}).` : "The final presentation is done.";
   return (due + pres).trim();
 }
@@ -2462,8 +2463,8 @@ function viewHome(page) {
         el("div", { class: "qas" }, qa("#modules", "modules", "Final module"), qa("#assignments", "assign", "Assignments"), qa("#folder", "folder", "Submissions"), qa("#pr3", "check", "PR3 archive"), qa("#pr2", "check", "PR2"), qa("#pr1", "check", "PR1"))),
       el("div", { class: "hero-dl" },
         el("span", { class: "k" }, "Submission deadline"),
-        el("div", { class: "big" }, left === null ? "TBA" : String(Math.max(left, 0)), left === null ? "" : el("small", {}, left === 1 ? " day" : " days")),
-        el("b", {}, "Due date: to be announced"),
+        el("div", { class: "big" }, left === null ? "–" : String(Math.max(left, 0)), el("small", {}, left === 1 ? " day" : " days")),
+        el("b", { class: "redtag" }, "Due Wed, Dec 9 · strict"),
         el("small", { class: "pres" }, "Recording length: 18 ± 2 minutes"),
         el("div", { class: "hero-prog" }, el("span", {}, `${done} of ${tot} items in`), el("div", { class: "hbar" }, el("span", { style: `width:${tot ? Math.round(done / tot * 100) : 0}%` })))))));
 
@@ -2472,7 +2473,7 @@ function viewHome(page) {
     el("div", { class: "announce" }, el("div", { class: "dot", html: `<svg class="i" viewBox="0 0 24 24">${ICON.mega}</svg>` }),
       el("div", {}, el("b", {}, "The Final Presentation Recording is open"),
         el("p", {}, "Deliverables: 1) the application bundle, 2) the presentation slide, 3) the presentation recording. The recording has four parts (below) and runs 18 ± 2 minutes. Everyone takes part in the discussion, with video while discussing. Click your name to see your part and upload your video and slides."),
-        el("small", { class: "foot-note" }, "The due date is not set yet. It will be posted here as soon as Sir Bob announces it.")))));
+        el("small", { class: "redtxt" }, "Strict deadline: everything is due Wednesday, Dec 9. Record and upload your part early so Victor has time to join the video; no extensions without a valid reason.")))));
 
   const parts = el("div", { class: "tbl-wrap" }, el("table", { class: "t" },
     el("thead", {}, el("tr", {}, el("th", {}, "Part"), el("th", {}, "Recording component"), el("th", {}, "Time"), el("th", {}, "Who"))),
@@ -2520,8 +2521,8 @@ function viewHome(page) {
 
   const tileD = (mon, day, title, sub, cls = "") => el("div", { class: "up " + cls }, el("div", { class: "dt" }, el("small", {}, mon), el("b", {}, day)), el("div", {}, el("b", {}, title), el("small", {}, sub)));
   const up = el("div", { class: "uplist" },
-    tileD("TBA", "–", "Final submissions due", "Application bundle, slides and recording · date to be announced", "hot"),
-    tileD("TBA", "–", "Final presentation recording", "18 ± 2 minutes · parts A to D · everyone on camera", "hot"),
+    tileD("Dec", "9", "Final submissions due", (left === null ? "" : left > 0 ? dayWord(left)[0].toUpperCase() + dayWord(left).slice(1) + " · " : left === 0 ? "Today · " : "Closed · ") + "bundle, slides and recording · strict", "hot"),
+    tileD("Dec", "9", "Final presentation recording", "18 ± 2 minutes · parts A to D · everyone on camera", "hot"),
     tileD("Dec", "2", "Progress Report 3", "Presented · complete, no feedback · files in the PR3 archive", "past"),
     tileD("Nov", "25", "Progress Report 2", "Presented · all files in the PR2 archive", "past"),
     tileD("Nov", "11", "Progress Report 1", "Presented · all files in the PR1 archive", "past"));
@@ -2548,7 +2549,7 @@ function viewModules(page) {
       el("div", { class: "mprog" }, progBar(dd, tt), el("span", {}, `${dd}/${tt}`))));
   }
   rows.append(el("a", { class: "mrow", href: "#rules" }, icon("book"), el("div", {}, el("b", {}, "Resources: rules, repo structure, Git workflow"), el("small", {}, "Read before you start")), el("span")));
-  rows.append(el("a", { class: "mrow", href: "#timeline" }, icon("cal"), el("div", {}, el("b", {}, "Final schedule"), el("small", {}, "Dates to be announced")), el("span")));
+  rows.append(el("a", { class: "mrow", href: "#timeline" }, icon("cal"), el("div", {}, el("b", {}, "Final schedule"), el("small", {}, "Everything due Wed, Dec 9")), el("span")));
   sec.append(rows);
   page.append(sec);
 
@@ -2568,13 +2569,13 @@ function viewModules(page) {
     body.append(el("tr", {}, el("td", {}, what), el("td", {}, fmt), el("td", {}, el("a", { href: "#" + who }, m.short)),
       el("td", {}, el("span", { class: "pill " + (n ? "in" : "miss") }, n ? "In" : "Missing"))));
   });
-  page.append(el("section", { class: "card" }, el("div", { class: "hd" }, el("h2", {}, "Required: recording parts and deliverables"), el("span", { class: "foot-note" }, "Total 18 ± 2 minutes · due date TBA")),
+  page.append(el("section", { class: "card" }, el("div", { class: "hd" }, el("h2", {}, "Required: recording parts and deliverables"), el("span", { class: "foot-note" }, "Total 18 ± 2 minutes · due Wed, Dec 9")),
     el("div", { class: "tbl-wrap" }, el("table", { class: "t" }, el("thead", {}, el("tr", {}, el("th", {}, "Item"), el("th", {}, "Format"), el("th", {}, "Owner"), el("th", {}, "Status"))), body))));
 }
 
 function viewAssignments(page) {
   renderCrumbs([["Home", "#"], ["Assignments"]]);
-  page.append(pageHead("Assignments", "Every final-presentation item, in recording order. Due dates are not set yet."));
+  page.append(pageHead("Assignments", "Every final-presentation item, in recording order. Everything is due Wednesday, Dec 9."));
   const rows = [];
   MEMBERS.forEach(m0 => { const m = viewOf(m0); m.slots.forEach(s => rows.push({ m, s })); });
   rows.sort((a, b) => PRESENT_ORDER.indexOf(a.m.id) - PRESENT_ORDER.indexOf(b.m.id));
@@ -2613,7 +2614,7 @@ function viewFolder(page) {
   const body = el("tbody");
   for (const st of ["final", "pr3", "pr2", "pr1"]) {
     let total = 0, filled = 0;
-    body.append(el("tr", { class: "stagehead" }, el("td", { colspan: "6" }, STAGE_NAME[st] + (st === "pr1" ? " · presented Nov 11" : st === "pr2" ? " · presented Nov 25" : st === "pr3" ? " · presented Dec 2" : " · due date TBA"))));
+    body.append(el("tr", { class: "stagehead" }, el("td", { colspan: "6" }, STAGE_NAME[st] + (st === "pr1" ? " · presented Nov 11" : st === "pr2" ? " · presented Nov 25" : st === "pr3" ? " · presented Dec 2" : " · due Dec 9"))));
     for (const m0 of MEMBERS) {
       const m = viewOf(m0, st);
       body.append(el("tr", { class: "grp" }, el("td", { colspan: "6" }, el("div", { class: "who" }, avatarEl(m), m.name))));
@@ -2736,13 +2737,13 @@ function viewRules(page) {
 
 function viewTimeline(page) {
   renderCrumbs([["Home", "#"], ["Calendar"]]);
-  page.append(pageHead("Final schedule", "Due dates are not set yet. They will be added here when Sir Bob announces them."));
+  page.append(pageHead("Final schedule", prCountdown(false)));
   const steps = [
-    ["Now", "Plan your part", "Write your segment from the outline on your page. Agree on who says what in the Discussion (B); Manalili and Diego agree on the split of D."],
-    ["TBA", "Slides for every section", "Each member adds their section (A, B, C, D) to the group deck. Victor puts them into one style."],
-    ["TBA", "Record the parts", "A (Armas, 2 min), B (everyone, led by Victor, 10 min), C (Rain, 4 min), D (Manalili and Diego, 2 min). Everyone on camera."],
-    ["TBA", "Everything due", "Victor joins the recording (18 ± 2 min), builds the application bundle and uploads the deck."],
-    ["TBA", "Final presentation", "Submit the recording, slides and bundle."]
+    ["Wed, Dec 2 – Thu, Dec 3", "Plan your part", "Write your segment from the outline on your page. Agree on who says what in the Discussion (B); Manalili and Diego agree on the split of D."],
+    ["Fri, Dec 4", "Slides for every section", "Each member adds their section (A, B, C, D) to the group deck. Victor puts them into one style."],
+    ["Sat, Dec 5 – Sun, Dec 6", "Record the parts", "A (Armas, 2 min), B (everyone, led by Victor, 10 min), C (Rain, 4 min), D (Manalili and Diego, 2 min). Everyone on camera."],
+    ["Mon, Dec 7 – Tue, Dec 8", "Put it together", "Victor joins the recording (18 ± 2 min), builds the application bundle and uploads the deck."],
+    ["Wed, Dec 9", "Everything due (strict)", "The presentation recording, presentation slide and application bundle are submitted."]
   ];
   const t = el("div", { class: "timeline" });
   steps.forEach(([when, title, text], i) => t.append(el("div", { class: "phasebox" }, el("span", { class: "days" }, when), el("h3", {}, `${i + 1} · ${title}`), el("p", {}, text))));
@@ -3042,7 +3043,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { const o = 
 
 const TOUR = [
   { art: "👋", title: "Welcome to the Group 2 portal", body: "PR3 is done, with no feedback from Sir Bob. Now we make the Final Presentation Recording for Game of Life with Music. No sign-in needed: just open the link.",
-    list: ["Deliverables: application bundle, presentation slide, presentation recording", "One video, 18 ± 2 minutes: A Introduction · B Discussion · C Features · D Conclusion", "Due date: to be announced"] },
+    list: ["Deliverables: application bundle, presentation slide, presentation recording", "One video, 18 ± 2 minutes: A Introduction · B Discussion · C Features · D Conclusion", "Everything due: Wednesday, December 9 (strict)"] },
   { art: "🧑‍💻", title: "Find your part", body: "Click your name under Group members on the left (on a phone, tap ☰ first).",
     list: ["Instructions: your steps, what your work must show, and when you're done", "Your segment: the outline of what you say in the recording"] },
   { art: "📤", title: "Submit your work", body: "In the Submission box on your page:",
@@ -3102,7 +3103,7 @@ function openLegal(tab) {
 
 /* ================================================================== boot */
 route = parseHash();
-pr1Date = FINAL_DATE;   /* current presentation date (final); null = TBA */
+pr1Date = FINAL_DATE;   /* final due date */
 renderAll();
 
 /* splash: a glider walks across a 6x6 board while the submissions load */
