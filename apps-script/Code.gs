@@ -16,7 +16,7 @@ var FOLDERS = {
   tumulac: '1By3FZKTVJwRrkgjjC0qKzFUj6DAtuRiP',
   vik: '1HOO6iKbrLaKwZbUrYnkPhzJQIqJ2kNJb'
 };
-var NAMES = { armas: 'Armas', manalili: 'Manalili', diego: 'Diego', tumulac: 'Tumulac', vik: 'Vik' };
+var NAMES = { armas: 'Armas', manalili: 'Manalili', diego: 'Diego', tumulac: 'Tumulac', vik: 'Victor' };
 var SLOTS = {
   manalili: ['pr1-scope', 'pr2-music', 'pr2-shots', 'pr3-music', 'pr3-theory', 'final-findings-video', 'final-findings-slides'],
   armas: ['pr1-algo', 'pr2-life', 'pr2-algo', 'pr3-keyboard', 'pr3-shots', 'final-intro-video', 'final-intro-slides'],
@@ -131,7 +131,7 @@ function submit_(b) {
 function remove_(b) {
   var r = rows_().filter(function (x) { return x.id === b.id; })[0];
   if (!r || r.removed) return { ok: true };
-  if (!b.token || String(r.token) !== String(b.token)) return { ok: false, error: 'Only the person who submitted this can remove it (from the same browser). Ask Vik.' };
+  if (!b.token || String(r.token) !== String(b.token)) return { ok: false, error: 'Only the person who submitted this can remove it (from the same browser). Ask Victor.' };
   sheet_().getRange(r._row, HEAD.indexOf('removed') + 1).setValue(new Date().toISOString());
   writeLog_();
   return { ok: true };

@@ -780,7 +780,7 @@ git push</pre>
         <div class="flow"><span class="node">life.py</span><span class="arrow">→</span><span class="node">state.py</span><span class="arrow">→</span><span class="node">gui.py</span></div>
         <div class="flow"><span class="node">music.py</span><span class="arrow">→</span><span class="node">sound.py</span><span class="arrow">→</span><span class="node">gui.py</span></div>
         <div class="flow"><span class="node">music.py</span><span class="arrow">→</span><span class="node">keyboard.py</span><span class="arrow">→</span><span class="node">gui.py</span></div>
-        <p class="msg" style="margin:0">For PR3, Manalili's <code>music.py</code> is needed first: Diego's <code>sound.py</code>, Armas's <code>keyboard.py</code> and Tumulac's tests all use it, and Vik's <code>gui.py</code> imports everything.</p>
+        <p class="msg" style="margin:0">For PR3, Manalili's <code>music.py</code> is needed first: Diego's <code>sound.py</code>, Armas's <code>keyboard.py</code> and Tumulac's tests all use it, and Victor's <code>gui.py</code> imports everything.</p>
       </div>
     </div>
 </template>
@@ -789,7 +789,7 @@ git push</pre>
 /* ------------------------------------------------------------------ data */
 const PHASES = [
   { id: 1, name: "Build your file", days: "Days 1–4", offset: 6, text: "Write your file, test it on your PC, submit the code." },
-  { id: 2, name: "Combine", days: "Days 5–6", offset: 4, text: "Vik joins all files; owners fix anything that doesn't fit. Research notes due." },
+  { id: 2, name: "Combine", days: "Days 5–6", offset: 4, text: "Victor joins all files; owners fix anything that doesn't fit. Research notes due." },
   { id: 3, name: "Test and document", days: "Days 7–8", offset: 2, text: "Tests, README, screenshots and test results submitted." },
   { id: 4, name: "Demo", days: "Days 9–10", offset: 0, text: "Rehearse; each owner explains their file. Final submission." }
 ];
@@ -798,7 +798,7 @@ const MEMBERS = [
   {
     id: "armas", short: "Armas", name: "Joaquin Carmelo Armas", role: "Core algorithm · worth 30 of 100 points",
     files: ["life.py", "patterns.py"],
-    depends: "Submit first: Tumulac and Vik need your life.py to start.",
+    depends: "Submit first: Tumulac and Victor need your life.py to start.",
     steps: [
       "Copy the starter file below into <code>life.py</code>.",
       "Write <code>count_live_neighbors()</code>: look at the 8 cells around (row, col), skip positions outside the board, and add up the 1s.",
@@ -899,7 +899,7 @@ def place_pattern(grid, cells, top, left):
   {
     id: "manalili", short: "Manalili", name: "Ethan Austin Manalili", role: "Music-mapping rules",
     files: ["music.py"],
-    depends: "No one blocks you. Diego's sound.py and Vik's app.py use your Note format.",
+    depends: "No one blocks you. Diego's sound.py and Victor's app.py use your Note format.",
     steps: [
       "Copy the starter file below into <code>music.py</code>.",
       "As a group, agree on at least 2 rules that turn simulation data into notes. Our suggestion: row of a birth sets the pitch; number of births sets how many notes (max 5); living-cell count sets volume; mostly deaths adds a bass note.",
@@ -1163,7 +1163,7 @@ class Simulation:
     ]
   },
   {
-    id: "vik", short: "Vik", name: "Victor Danielle Tarra", role: "Lead · window, controls and combining everything", lead: true,
+    id: "vik", short: "Victor", name: "Victor Danielle Tarra", role: "Lead · window, controls and combining everything", lead: true,
     files: ["app.py", "main.py"],
     depends: "Needs everyone's files. Build the window with fake data first, then swap in the real modules as they arrive.",
     steps: [
@@ -1175,7 +1175,7 @@ class Simulation:
       "Write <code>main.py</code>: read options like <code>--speed</code> and <code>--instrument</code>, reject bad values with a clear message, and start the app.",
       "When all files are in, join them in one folder, run the tests, and upload the combined project as a Google Drive link."
     ],
-    sig: `"""app.py - Window, buttons, drawing and main loop.  Owner: Vik
+    sig: `"""app.py - Window, buttons, drawing and main loop.  Owner: Victor
 No Game of Life logic here: it calls state.py, music.py and sound.py."""
 
 import pygame
@@ -1247,7 +1247,7 @@ const PR1 = {
     depends: "Your section opens the report and the presentation. Send it to Tumulac by the section due date.",
     present: "Purpose and expected functionality · about 1.5 minutes",
     steps: [
-      "Accept Vik's GitHub invite, clone the repo, add your <code>music.py</code> starter file (below), and commit it with a clear message like <code>Add music.py stub</code>. Push.",
+      "Accept Victor's GitHub invite, clone the repo, add your <code>music.py</code> starter file (below), and commit it with a clear message like <code>Add music.py stub</code>. Push.",
       "Write a short introduction: what the app is, and its purpose (turn Game of Life activity into a simple soundscape).",
       "State the problem it solves, using the spec's challenge question.",
       "List all 7 mandatory features from the spec sheet: grid, correct evolution, controls, patterns, music mapping, instruments, live status.",
@@ -1280,7 +1280,7 @@ const PR1 = {
     depends: "The flowchart is the core of the report. Tumulac's decomposition builds on it, so share a draft early.",
     present: "Proposed computational algorithm · about 2 minutes",
     steps: [
-      "Accept Vik's GitHub invite, clone the repo, add your <code>life.py</code> starter file (below), commit with a clear message, and push.",
+      "Accept Victor's GitHub invite, clone the repo, add your <code>life.py</code> starter file (below), commit with a clear message, and push.",
       "Name the principal algorithm: Conway's Game of Life, a cellular automaton with rule B3/S23.",
       "Write pseudocode for <code>count_live_neighbors</code> and <code>next_generation</code>.",
       "Draw a flowchart of one generation in draw.io (free): start, loop over every cell, count neighbours, rule decisions, write to a NEW grid, replace the grid, count births/deaths, pass them to the music rules, wait for the next tick.",
@@ -1310,7 +1310,7 @@ const PR1 = {
     depends: "You collect everyone's sections on the section due date and build the one combined PDF.",
     present: "Program decomposition and planned Python functions · about 1.5 minutes",
     steps: [
-      "Accept Vik's GitHub invite, clone the repo, add your <code>state.py</code> starter file, commit and push.",
+      "Accept Victor's GitHub invite, clone the repo, add your <code>state.py</code> starter file, commit and push.",
       "Make a components table: life.py, patterns.py, state.py, music.py, sound.py, app.py and main.py, each with what it is responsible for.",
       "List the proposed functions in each file. Use the starter files on each member's page.",
       "Draw how they interact on one tick: app → state.step_once() → life.next_generation() → music.map_generation_to_notes() → sound.play().",
@@ -1343,7 +1343,7 @@ const PR1 = {
     depends: "Help everyone install the same set-up so the code runs the same on every PC.",
     present: "Proposed GUI and development environment · about 1.5 minutes",
     steps: [
-      "Accept Vik's GitHub invite, clone the repo, add your <code>sound.py</code> starter file, commit and push.",
+      "Accept Victor's GitHub invite, clone the repo, add your <code>sound.py</code> starter file, commit and push.",
       "Install Python 3.10+ and an IDE (VS Code or PyCharm), then run <code>pip install pygame numpy</code>. Take a screenshot showing the versions.",
       "Write the libraries table: pygame (window, input, audio playback), numpy (building tones), unittest (tests, built in).",
       "List the resources: the B3/S23 rule, the note-frequency formula f = 440 × 2^((m − 69) / 12), and pattern references (block, blinker, glider). No dataset is needed.",
@@ -1412,7 +1412,7 @@ const PR2 = {
   armas: {
     role: "PR2 · Core algorithm: life.py and patterns.py",
     files: ["life.py", "patterns.py", "docs/pr2/A_algorithm.pdf"],
-    depends: "Push first. Tumulac's tests and state.py, and Vik's prototype, all import your life.py.",
+    depends: "Push first. Tumulac's tests and state.py, and Victor's prototype, all import your life.py.",
     present: "Explain the implemented algorithm, live · about 2 minutes",
     steps: [
       "Pull the repo. Fill in every TODO in <code>life.py</code>: <code>create_grid</code>, <code>count_live_neighbors</code>, <code>next_cell_state</code>, <code>next_generation</code>, <code>compare_generations</code>. Keep the names exactly as in the starter file.",
@@ -1484,7 +1484,7 @@ const PR2 = {
       "Fill in every TODO in <code>music.py</code>: <code>midi_to_freq</code>, <code>note_name</code>, <code>row_to_midi</code>, <code>population_volume</code>, <code>map_generation_to_notes</code>, <code>all_midis</code>, <code>describe_notes</code>.",
       "Keep the caps: at most 5 melody notes plus 1 bass note per generation. No pygame in this file.",
       "Check by hand: <code>midi_to_freq(69)</code> is 440.0 and <code>note_name(60)</code> is C4.",
-      "Run Vik's prototype and screenshot the output: a Blinker over 3 generations, a Glider over 5, a still Block, and the notes chosen for each generation.",
+      "Run Victor's prototype and screenshot the output: a Blinker over 3 generations, a Glider over 5, a still Block, and the notes chosen for each generation.",
       "Label each screenshot (pattern and generation numbers) and upload them here as one PDF or a ZIP."
     ],
     include: [
@@ -1586,7 +1586,7 @@ const PR3 = {
   manalili: {
     role: "PR3 · Notes, frequencies, octaves, sharps and flats (music.py)",
     files: ["music.py", "docs/pr3/B_music_theory.pdf"],
-    depends: "This is the centre of PR3: Sir Bob's points 1, 2, 3 and 6 are mostly your file. Push early. Diego, Armas, Tumulac and Vik all call your new functions.",
+    depends: "This is the centre of PR3: Sir Bob's points 1, 2, 3 and 6 are mostly your file. Push early. Diego, Armas, Tumulac and Victor all call your new functions.",
     present: "Notes, frequencies, octaves, sharps and flats · about 2 minutes",
     sig: `# music.py  (Manalili) · ADD these. Keep every PR2 function working.
 
@@ -1709,7 +1709,7 @@ def measure_frequency(wave):
   armas: {
     role: "PR3 · Piano keyboard that shows the notes being played (keyboard.py)",
     files: ["keyboard.py", "docs/pr3/screenshots/"],
-    depends: "Your Game of Life is done: Sir Bob is satisfied with it. Now you make the music visible. Uses Manalili's note_name; Vik puts your keyboard under the grid in gui.py.",
+    depends: "Your Game of Life is done: Sir Bob is satisfied with it. Now you make the music visible. Uses Manalili's note_name; Victor puts your keyboard under the grid in gui.py.",
     present: "The keyboard: what you see matches what you hear · about 1.5 minutes",
     sig: `# keyboard.py  (Armas) · NEW file. Draws a piano keyboard with pygame.
 import pygame
@@ -1735,7 +1735,7 @@ def draw_keyboard(screen, rects, lit, font, key="C major"):
       "<code>key_rects()</code>: lay out the white keys side by side, then the black keys on top, narrower, between the right white keys.",
       "<code>draw_keyboard()</code>: light up the keys that were just played (orange for melody, blue for bass). Write the note name on each lit key with <code>music.note_name(midi, key)</code>, so it shows C♯5 in a sharp key and D♭5 in a flat key.",
       "Label every C with its octave (C2, C3, C4, C5) so anyone can see which octave a note is in (Sir Bob 2).",
-      "Test it in a small pygame window first, then give it to Vik to put under the grid.",
+      "Test it in a small pygame window first, then give it to Victor to put under the grid.",
       "When the app is integrated, take the visualization screenshots: a glider, a blinker, a random board, the same notes in a sharp key and in a flat key, and each instrument. Label each one and upload them as one PDF or ZIP."
     ],
     include: [
@@ -1816,7 +1816,7 @@ class TestBoundaryAndInvalid(unittest.TestCase):
     files: ["gui.py", "main.py", "docs/pr3/PR3_Report.pdf"],
     depends: "You put everyone's work into one app. Start as soon as music.py has note_name(midi, key); add the keyboard and instruments as they arrive.",
     present: "Live run and how the GUI connects to the algorithm (start), GitHub progress and next steps (end) · about 3 minutes",
-    sig: `# gui.py  (Vik) · what changes for PR3
+    sig: `# gui.py  (Victor) · what changes for PR3
 #  - KEY button: cycles music.KEYS; the melody follows the chosen key
 #  - Status bar: notes with octave and the key's sharps or flats,
 #    e.g. "Last notes: F#5 D5 + bass B2  ·  F#5 = 739.99 Hz"
@@ -3006,7 +3006,7 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 window.addEventListener("resize", () => { if (document.getElementById("life")) startLife(); });
 
 
-/* ================================================================== submissions backend (Google Apps Script → Vik's Google Drive) */
+/* ================================================================== submissions backend (Google Apps Script → Victor's Google Drive) */
 const API = "https://script.google.com/macros/s/AKfycbx01QMI8HSDX6lR4MtXY61erlN8TRDARCJ-PALk1kBlry0sYwi_yC7n4wji2rB-LoTWAA/exec";
 const DRIVE_ROOT_URL = "https://drive.google.com/drive/folders/1kdE8-4N8xwryf6zu5rShL_P4kyEP05Ix";
 const UPLOAD_EXT = new Set(["py", "txt", "md", "csv", "json", "pdf", "png", "jpg", "jpeg", "gif", "webp", "mp4", "docx", "pptx", "xlsx", "zip"]);
@@ -3094,7 +3094,7 @@ const TOUR = [
   { art: "📤", title: "Submit your work", body: "In the Submission box on your page:",
     list: ["Upload file: PDF, image, or video, up to 20 MB", "Paste a link: Google Drive (best for videos), Canva, GitHub", "Wait for the pop-up: it means your file is saved in our Google Drive"] },
   { art: "✅", title: "Check what's in", body: "The Submissions page shows every item as In or Missing, with the date and time it came in.",
-    list: ["Made a mistake? Click Remove (works from the same browser you used)", "Stuck? Message Vik in the group chat"] }
+    list: ["Made a mistake? Click Remove (works from the same browser you used)", "Stuck? Message Victor in the group chat"] }
 ];
 function showTour(start = 0) {
   let i = start;
