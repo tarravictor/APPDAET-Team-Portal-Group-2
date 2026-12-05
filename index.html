@@ -1859,7 +1859,7 @@ SCALE = "C major"        # now a key name from music.KEYS`,
 /* Final Presentation Recording (after PR3). PR3 was completed with no feedback or suggestions from Sir Bob.
    Deliverables: 1) Application Bundle  2) Presentation Slide  3) Presentation Recording.
    Recording: A Introduction 2 min · B Discussion 10 min · C Features 4 min · D Conclusion, findings,
-   recommendations 2 min · total 18 ± 2 min. Everyone takes part in the discussion, on video while discussing. */
+   recommendations 2 min · total 18 ± 2 min. Everyone takes part in the discussion; every part is self-recorded, camera on. */
 const REC_PARTS = [
   ["A", "Introduction of the project", "2 min", ["armas"]],
   ["B", "Discussion of the project", "10 min", ["vik"]],
@@ -1871,13 +1871,13 @@ const FINAL_DELIVERABLES = [
   ["Application bundle: ZIP file", "The complete app as a ZIP: source, README, requirements, ready to run", "vik", "final-bundle"],
   ["Application bundle: GitHub repository", "Link to the repository with the final code", "vik", "final-repo"],
   ["Presentation slides", "One deck, sections A to D", "vik", "final-slides"],
-  ["Presentation recording", "One video, 16 to 20 minutes (18 ± 2), every member on camera", "vik", "final-recording"]
+  ["Presentation recording", "One video, 16 to 20 minutes (18 ± 2), joined from everyone's self-recorded clips", "vik", "final-recording"]
 ];
 const FINAL = {
   armas: {
     role: "Final · A. Introduction of the project (2 min)",
     files: ["Slides: section A", "Video: your introduction"],
-    depends: "You open the recording. Everyone else builds on what you set up, so keep it to 2 minutes. You are on camera while you speak, and you also speak in the Discussion (B) about your life.py and keyboard.py.",
+    depends: "You open the recording. Everyone else builds on what you set up, so keep it to 2 minutes. You are on camera while you speak, and you also record a short discussion clip (B) about your life.py and keyboard.py.",
     present: "A · Introduction of the project · 2 minutes (first)",
     sig: `A · INTRODUCTION OF THE PROJECT · Armas · 2 minutes
 (on camera; slides or the app on screen behind you)
@@ -1894,8 +1894,8 @@ const FINAL = {
       "Write your 2-minute introduction using the outline in the <b>Your segment</b> tab: who we are, what the project is, the idea behind it, what the app does, and the tools we used.",
       "Make the slides for section A (2–3 slides) in the group deck, in the same style as our PR slides.",
       "Record your part <b>on camera</b> (face visible) with the slides or the app on screen. Keep it to <b>2 minutes</b>.",
-      "Prepare your 1–2 minutes inside the Discussion (B): how <code>life.py</code> applies the B3/S23 rule and how <code>keyboard.py</code> shows the notes. Victor leads it; everyone speaks.",
-      "Upload your video and your slides here."
+      "Record your <b>discussion clip</b> for part B on your own, at your own pace, camera on (about 1.5 minutes): how <code>life.py</code> applies the B3/S23 rule and how <code>keyboard.py</code> shows the notes. Victor joins all the clips into part B.",
+      "Upload your videos (your part and your discussion clip) and your slides here."
     ],
     include: [
       "The group and all five members",
@@ -1907,20 +1907,21 @@ const FINAL = {
     done: [
       "Section A slides in the group deck",
       "Your 2-minute video uploaded",
-      "Your part in the Discussion ready"
+      "Your discussion clip (B) uploaded"
     ],
     slots: [
       { id: "final-intro-video", title: "A · Introduction video (2 min, on camera)", hint: "Video file or a Google Drive link", due: "final" },
+      { id: "final-disc-clip", title: "B · Your discussion clip (about 1.5 min, self-recorded, on camera)", hint: "Google Drive link to your video", due: "final" },
       { id: "final-intro-slides", title: "A · Introduction slides", hint: "PDF, or a link to the section in the deck", due: "final" }
     ]
   },
   vik: {
     role: "Final · B. Discussion of the project (10 min) + the bundle, slides and recording",
     files: ["Slides: section B", "Video: the discussion", "Application bundle", "Final deck", "Final recording"],
-    depends: "You lead the longest part. Everyone takes part in the discussion: each member explains their own file while on camera, and you connect it all together. You also put together the three deliverables.",
+    depends: "You lead the longest part. Everything is self-recorded: each member records their own discussion clip about their file, on their own and at their own pace, camera on. You record your two clips, then join all the clips in order. You also put together the deliverables.",
     present: "B · Discussion of the project · 10 minutes (second)",
     sig: `B · DISCUSSION OF THE PROJECT · Victor leads · 10 minutes
-(everyone takes part, each on camera while discussing)
+(self-recorded: each member records their own clip, camera on; Victor joins them in order)
 
 1. How the system fits together (Victor, ~2 min): gui.py -> state.py -> life.py -> music.py
    -> sound.py -> keyboard.py. One step: births and deaths -> notes -> sound -> screen.
@@ -1936,7 +1937,7 @@ Hand over: "Rain will now show the features of the application."`,
     steps: [
       "Plan the 10-minute Discussion with the outline in the <b>Your segment</b> tab. Give each member about 1.5 minutes on their own file, and keep 4 minutes for yourself (how it fits together, and gui.py).",
       "Make the slides for section B in the group deck: the architecture, one slide per file, and how the GUI connects to the algorithm.",
-      "Record the Discussion with everyone <b>on camera while discussing</b> (a group call or in person). Keep it to about <b>10 minutes</b>.",
+      "Record your own clips (how it fits together, and gui.py) <b>on camera</b>, at your own pace. Collect each member's <b>discussion clip</b> from their page and join them in the order above, about <b>10 minutes</b> in total.",
       "Build the <b>Application bundle</b>: the latest code from GitHub with the README and <code>requirements.txt</code>, checked from a fresh clone (<code>python -m unittest</code> passes, <code>python gui.py</code> runs).",
       "Put together the <b>Presentation slide</b> deck: sections A to D from everyone, one style, in order.",
       "Join the four parts into the <b>Presentation recording</b>: A → B → C → D, <b>16 to 20 minutes</b> in total (18 ± 2). Upload the ZIP, the GitHub link, the slides and the recording here."
@@ -1953,7 +1954,7 @@ Hand over: "Rain will now show the features of the application."`,
       "Recording length between 16 and 20 minutes"
     ],
     slots: [
-      { id: "final-discussion-video", title: "B · Discussion video (10 min, everyone on camera)", hint: "Video file or a Google Drive link", due: "final" },
+      { id: "final-discussion-video", title: "B · Discussion video (your clips + everyone's, joined · about 10 min)", hint: "Video file or a Google Drive link", due: "final" },
       { id: "final-bundle", title: "Application bundle: ZIP file", hint: "ZIP of the app (or a Google Drive link if over 20 MB)", due: "final" },
       { id: "final-repo", title: "Application bundle: GitHub repository", hint: "Link to the GitHub repository", due: "final" },
       { id: "final-slides", title: "Presentation slides (sections A–D)", hint: "PDF, or a link to the PPTX / Canva", due: "final" },
@@ -1963,7 +1964,7 @@ Hand over: "Rain will now show the features of the application."`,
   tumulac: {
     role: "Final · C. Features of the application (4 min)",
     files: ["Slides: section C", "Video: the features demo"],
-    depends: "You show the app working. Record the screen while you demonstrate, with your face on camera. You also speak in the Discussion (B) about state.py and the tests.",
+    depends: "You show the app working. Record the screen while you demonstrate, with your face on camera. You also record a short discussion clip (B) about state.py and the tests.",
     present: "C · Features of the application · 4 minutes (third)",
     sig: `C · FEATURES OF THE APPLICATION · Rain · 4 minutes
 (screen recording of python gui.py, with your face on camera)
@@ -1980,8 +1981,8 @@ Hand over: "Manalili and Diego will now give our conclusion."`,
       "Follow the outline in the <b>Your segment</b> tab and show every feature in the running app (<code>python gui.py</code>).",
       "Make the slides for section C: a feature list with one screenshot each.",
       "Record your <b>screen and your face</b> while you demonstrate. Keep it to <b>4 minutes</b>, and keep the speed below 10.",
-      "Prepare your 1–2 minutes inside the Discussion (B): <code>state.py</code>, the unit tests and the acceptance tests.",
-      "Upload your video and your slides here."
+      "Record your <b>discussion clip</b> for part B on your own, at your own pace, camera on (about 1.5 minutes): <code>state.py</code>, the unit tests and the acceptance tests. Victor joins all the clips into part B.",
+      "Upload your videos (your part and your discussion clip) and your slides here."
     ],
     include: [
       "Every control shown working",
@@ -1992,17 +1993,18 @@ Hand over: "Manalili and Diego will now give our conclusion."`,
     done: [
       "Section C slides in the group deck",
       "Your 4-minute video uploaded",
-      "Your part in the Discussion ready"
+      "Your discussion clip (B) uploaded"
     ],
     slots: [
       { id: "final-features-video", title: "C · Features demo video (4 min, screen + on camera)", hint: "Video file or a Google Drive link", due: "final" },
+      { id: "final-disc-clip", title: "B · Your discussion clip (about 1.5 min, self-recorded, on camera)", hint: "Google Drive link to your video", due: "final" },
       { id: "final-features-slides", title: "C · Features slides", hint: "PDF, or a link to the section in the deck", due: "final" }
     ]
   },
   manalili: {
     role: "Final · D. Findings (with Diego: conclusion, findings, recommendations · 2 min)",
     files: ["Slides: section D (findings)", "Video: findings"],
-    depends: "Section D is shared with Diego: you give the findings (about 1 minute), Diego gives the conclusion and recommendations (about 1 minute). You also speak in the Discussion (B) about music.py.",
+    depends: "Section D is shared with Diego: you give the findings (about 1 minute), Diego gives the conclusion and recommendations (about 1 minute). You also record a short discussion clip (B) about music.py.",
     present: "D · Findings (with Diego) · about 1 minute (fourth)",
     sig: `D · FINDINGS · Manalili · about 1 minute (shared with Diego · 2 minutes in total)
 (on camera)
@@ -2019,8 +2021,8 @@ Hand over: "Diego will now give our conclusion and recommendations."`,
       "Write your findings with the outline in the <b>Your segment</b> tab: what works, the test results, what we learned, and the known issue.",
       "Make your section D slides (findings) in the group deck.",
       "Record your part <b>on camera</b>, about <b>1 minute</b>.",
-      "Prepare your 1–2 minutes inside the Discussion (B): <code>music.py</code>, the frequency formula, octaves, and sharps and flats.",
-      "Upload your video and your slides here."
+      "Record your <b>discussion clip</b> for part B on your own, at your own pace, camera on (about 1.5 minutes): <code>music.py</code>, the frequency formula, octaves, and sharps and flats. Victor joins all the clips into part B.",
+      "Upload your videos (your part and your discussion clip) and your slides here."
     ],
     include: [
       "Findings backed by numbers (Hz, tests)",
@@ -2031,17 +2033,18 @@ Hand over: "Diego will now give our conclusion and recommendations."`,
     done: [
       "Section D (findings) slides in the deck",
       "Your video uploaded",
-      "Your part in the Discussion ready"
+      "Your discussion clip (B) uploaded"
     ],
     slots: [
       { id: "final-findings-video", title: "D · Findings video (about 1 min, on camera)", hint: "Video file or a Google Drive link", due: "final" },
+      { id: "final-disc-clip", title: "B · Your discussion clip (about 1.5 min, self-recorded, on camera)", hint: "Google Drive link to your video", due: "final" },
       { id: "final-findings-slides", title: "D · Findings slides", hint: "PDF, or a link to the section in the deck", due: "final" }
     ]
   },
   diego: {
     role: "Final · D. Conclusion and recommendations (with Manalili · 2 min)",
     files: ["Slides: section D (conclusion, recommendations)", "Video: conclusion"],
-    depends: "Section D is shared with Manalili: Manalili gives the findings, you close the recording with the conclusion and recommendations (about 1 minute). You also speak in the Discussion (B) about sound.py.",
+    depends: "Section D is shared with Manalili: Manalili gives the findings, you close the recording with the conclusion and recommendations (about 1 minute). You also record a short discussion clip (B) about sound.py.",
     present: "D · Conclusion and recommendations (with Manalili) · about 1 minute (last)",
     sig: `D · CONCLUSION AND RECOMMENDATIONS · Diego · about 1 minute (shared with Manalili)
 (on camera)
@@ -2059,8 +2062,8 @@ Hand over: "Diego will now give our conclusion and recommendations."`,
       "Write your part with the outline in the <b>Your segment</b> tab.",
       "Make your section D slides (conclusion, recommendations, thank you) in the group deck.",
       "Record your part <b>on camera</b>, about <b>1 minute</b>.",
-      "Prepare your 1–2 minutes inside the Discussion (B): <code>sound.py</code>, harmonics, the six instruments and the frequency check.",
-      "Upload your video and your slides here."
+      "Record your <b>discussion clip</b> for part B on your own, at your own pace, camera on (about 1.5 minutes): <code>sound.py</code>, harmonics, the six instruments and the frequency check. Victor joins all the clips into part B.",
+      "Upload your videos (your part and your discussion clip) and your slides here."
     ],
     include: [
       "A clear conclusion",
@@ -2071,10 +2074,11 @@ Hand over: "Diego will now give our conclusion and recommendations."`,
     done: [
       "Section D (conclusion) slides in the deck",
       "Your video uploaded",
-      "Your part in the Discussion ready"
+      "Your discussion clip (B) uploaded"
     ],
     slots: [
       { id: "final-conclusion-video", title: "D · Conclusion and recommendations video (about 1 min, on camera)", hint: "Video file or a Google Drive link", due: "final" },
+      { id: "final-disc-clip", title: "B · Your discussion clip (about 1.5 min, self-recorded, on camera)", hint: "Google Drive link to your video", due: "final" },
       { id: "final-conclusion-slides", title: "D · Conclusion and recommendations slides", hint: "PDF, or a link to the section in the deck", due: "final" }
     ]
   }
@@ -2493,7 +2497,7 @@ function viewHome(page) {
       el("div", { class: "hero-main" },
         el("span", { class: "k" }, "APPDAET · Game of Life with Music · Final Presentation"),
         el("h1", {}, greet + ", Group 2"),
-        el("p", {}, "Last stop: the Final Presentation Recording. One video of 16 to 20 minutes in four parts, with everyone on camera, plus the application bundle and the slides. Pick your name below to see your part."),
+        el("p", {}, "Last stop: the Final Presentation Recording. One video of 16 to 20 minutes in four parts. Everyone records their own part at their own pace, camera on, plus the application bundle and the slides. Pick your name below to see your part."),
         el("div", { class: "qas" }, qa("#modules", "modules", "Final module"), qa("#assignments", "assign", "Assignments"), qa("#folder", "folder", "Submissions"), qa("#archive", "check", "Archives: PR1–PR3"))),
       el("div", { class: "hero-dl" },
         el("span", { class: "k" }, "Submission deadline"),
@@ -2506,7 +2510,7 @@ function viewHome(page) {
   main.append(card(el("div", { style: "display:flex;gap:10px;align-items:center" }, icon("mega"), el("h2", {}, "Announcement")),
     el("div", { class: "announce" }, el("div", { class: "dot", html: `<svg class="i" viewBox="0 0 24 24">${ICON.mega}</svg>` }),
       el("div", {}, el("b", {}, "The Final Presentation Recording is open"),
-        el("p", {}, "Deliverables: 1) the application bundle (ZIP file and GitHub repository), 2) the presentation slides, 3) the presentation recording. The recording has four parts (below) and must run 16 to 20 minutes (18 ± 2). Everyone takes part in the discussion, with video while discussing. Click your name to see your part and upload your video and slides."),
+        el("p", {}, "Deliverables: 1) the application bundle (ZIP file and GitHub repository), 2) the presentation slides, 3) the presentation recording. The recording has four parts (below) and must run 16 to 20 minutes (18 ± 2). Everything is self-recorded: record your parts on your own, at your own pace, with your camera on. Victor joins all the clips into one video. Click your name to see your part and upload your video and slides."),
         el("small", { class: "redtxt" }, "Strict deadline: everything is due Tuesday, Dec 8 at 11:59 PM. Upload your part by Monday, Dec 7 so Victor has time to join the video.")))));
 
   const grid = el("div", { class: "people" });
@@ -2522,8 +2526,8 @@ function viewHome(page) {
     el("span", { class: "part-k" }, k),
     el("div", { class: "part-body" }, el("b", {}, what), el("div", { class: "part-who" }, ...who.map(id => { const m = MEMBERS.find(x => x.id === id); return el("a", { href: "#" + id }, avatarEl(m, "xs"), m.name); }))),
     el("span", { class: "part-t" }, time))),
-    el("div", { class: "part total" }, el("span", { class: "part-k", "aria-hidden": "true", html: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3z"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg>' }), el("div", { class: "part-body" }, el("b", {}, "Total"), el("small", {}, "Everyone takes part in the discussion, on video")), el("span", { class: "part-t" }, "18 ± 2 min")));
-  main.append(card("Recording components", el("div", {}, el("p", { style: "margin:0 0 10px;color:var(--muted);font-size:14px" }, "All members take part in the discussion (B), each on camera while discussing their own part of the code."), parts)));
+    el("div", { class: "part total" }, el("span", { class: "part-k", "aria-hidden": "true", html: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3z"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg>' }), el("div", { class: "part-body" }, el("b", {}, "Total"), el("small", {}, "Self-recorded at your own pace, camera on; Victor joins the clips")), el("span", { class: "part-t" }, "18 ± 2 min")));
+  main.append(card("Recording components", el("div", {}, el("p", { style: "margin:0 0 10px;color:var(--muted);font-size:14px" }, "Every part is self-recorded: record on your own, at your own pace, with your camera on. In the discussion (B), each member records a short clip about their own code, and Victor joins them."), parts)));
 
   const dl = el("div", { class: "parts" }, ...FINAL_DELIVERABLES.map(([what, how, who, slot], i) => { const n = slotItems(who, slot).length;
     return el("div", { class: "part" }, el("span", { class: "part-k num" }, String(i + 1)), el("div", { class: "part-body" }, el("b", {}, what), el("small", {}, how)),
@@ -2558,7 +2562,7 @@ function viewHome(page) {
 
 function viewModules(page) {
   renderCrumbs([["Home", "#"], ["Modules"]]);
-  page.append(pageHead("Final Presentation", "The final presentation recording: four parts, 16 to 20 minutes, everyone on camera. Click a row to open that part."));
+  page.append(pageHead("Final Presentation", "The final presentation recording: four parts, 16 to 20 minutes, self-recorded with cameras on. Click a row to open that part."));
   const sec = el("section", { class: "card module" });
   const all = MEMBERS.map(m => viewOf(m)); let d = 0, t = 0;
   all.forEach(m => { const p = progress(m); d += p[0]; t += p[1]; });
@@ -2787,8 +2791,8 @@ function viewTimeline(page) {
   renderCrumbs([["Home", "#"], ["Calendar"]]);
   page.append(pageHead("Final schedule", prCountdown(false)));
   const steps = [
-    ["Sat, Dec 5", "Plan your part", "Write your segment from the outline on your page. Agree on who says what in the Discussion (B); Manalili and Diego agree on the split of D."],
-    ["Sat, Dec 5 – Sun, Dec 6", "Slides and recording", "Add your section (A, B, C, D) to the group deck and record your part with your camera on. B is recorded together, led by Victor."],
+    ["Sat, Dec 5", "Plan your part", "Write your segment from the outline on your page. Each member also prepares a short discussion clip (B) about their own code; Manalili and Diego agree on the split of D."],
+    ["Sat, Dec 5 – Sun, Dec 6", "Slides and recording", "Add your section to the group deck. Record your part and your discussion clip on your own, at your own pace, camera on. No group call needed."],
     ["Mon, Dec 7", "Upload your part", "Upload your video (Google Drive link) and your slides on your page, so Victor can put everything together."],
     ["Tue, Dec 8", "Put it together", "Victor joins the recording (16 to 20 minutes), makes the ZIP, checks the GitHub repository and finishes the deck."],
     ["Tue, Dec 8 · 11:59 PM", "Everything due (strict)", "ZIP file, GitHub repository, presentation slides and presentation recording are submitted."]

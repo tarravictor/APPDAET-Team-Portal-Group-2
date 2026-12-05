@@ -18,10 +18,10 @@ var FOLDERS = {
 };
 var NAMES = { armas: 'Armas', manalili: 'Manalili', diego: 'Diego', tumulac: 'Tumulac', vik: 'Victor' };
 var SLOTS = {
-  manalili: ['pr1-scope', 'pr2-music', 'pr2-shots', 'pr3-music', 'pr3-theory', 'final-findings-video', 'final-findings-slides'],
-  armas: ['pr1-algo', 'pr2-life', 'pr2-algo', 'pr3-keyboard', 'pr3-shots', 'final-intro-video', 'final-intro-slides'],
-  tumulac: ['pr1-decomp', 'pr1-report', 'pr2-tests', 'pr2-testdoc', 'pr2-decomp', 'pr3-tests', 'pr3-testreport', 'pr3-debug', 'final-features-video', 'final-features-slides'],
-  diego: ['pr1-env', 'pr1-wire', 'pr2-readme', 'pr2-sound', 'pr3-sound', 'pr3-freqcheck', 'pr3-readme', 'final-conclusion-video', 'final-conclusion-slides'],
+  manalili: ['pr1-scope', 'pr2-music', 'pr2-shots', 'pr3-music', 'pr3-theory', 'final-findings-video', 'final-findings-slides', 'final-disc-clip'],
+  armas: ['pr1-algo', 'pr2-life', 'pr2-algo', 'pr3-keyboard', 'pr3-shots', 'final-intro-video', 'final-intro-slides', 'final-disc-clip'],
+  tumulac: ['pr1-decomp', 'pr1-report', 'pr2-tests', 'pr2-testdoc', 'pr2-decomp', 'pr3-tests', 'pr3-testreport', 'pr3-debug', 'final-features-video', 'final-features-slides', 'final-disc-clip'],
+  diego: ['pr1-env', 'pr1-wire', 'pr2-readme', 'pr2-sound', 'pr3-sound', 'pr3-freqcheck', 'pr3-readme', 'final-conclusion-video', 'final-conclusion-slides', 'final-disc-clip'],
   vik: ['pr1-repo', 'pr1-gh', 'pr1-pm', 'pr1-slides', 'pr2-proto', 'pr2-repo', 'pr2-report', 'pr2-slides', 'pr3-app', 'pr3-repo', 'pr3-report', 'pr3-slides', 'final-discussion-video', 'final-bundle', 'final-repo', 'final-slides', 'final-recording']
 };
 var EXT_OK = ['pdf', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'mp4', 'py', 'txt', 'md', 'csv', 'json', 'docx', 'pptx', 'xlsx', 'zip'];
