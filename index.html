@@ -1868,9 +1868,10 @@ const REC_PARTS = [
 ];
 const PART_LABEL = { armas: "A · Introduction · 2 min", vik: "B · Discussion · 10 min + final files", tumulac: "C · Features · 4 min", manalili: "D · Findings · about 1 min", diego: "D · Conclusion · about 1 min" };
 const FINAL_DELIVERABLES = [
-  ["Application bundle", "The complete app: source from GitHub, README, requirements, ready to run", "vik", "final-bundle"],
-  ["Presentation slide", "One deck, sections A to D", "vik", "final-slides"],
-  ["Presentation recording", "One video, 18 ± 2 minutes, every member on camera", "vik", "final-recording"]
+  ["Application bundle: ZIP file", "The complete app as a ZIP: source, README, requirements, ready to run", "vik", "final-bundle"],
+  ["Application bundle: GitHub repository", "Link to the repository with the final code", "vik", "final-repo"],
+  ["Presentation slides", "One deck, sections A to D", "vik", "final-slides"],
+  ["Presentation recording", "One video, 16 to 20 minutes (18 ± 2), every member on camera", "vik", "final-recording"]
 ];
 const FINAL = {
   armas: {
@@ -1938,13 +1939,13 @@ Hand over: "Rain will now show the features of the application."`,
       "Record the Discussion with everyone <b>on camera while discussing</b> (a group call or in person). Keep it to about <b>10 minutes</b>.",
       "Build the <b>Application bundle</b>: the latest code from GitHub with the README and <code>requirements.txt</code>, checked from a fresh clone (<code>python -m unittest</code> passes, <code>python gui.py</code> runs).",
       "Put together the <b>Presentation slide</b> deck: sections A to D from everyone, one style, in order.",
-      "Join the four parts into the <b>Presentation recording</b>: A → B → C → D, <b>18 ± 2 minutes</b> in total (16 to 20). Upload all three here."
+      "Join the four parts into the <b>Presentation recording</b>: A → B → C → D, <b>16 to 20 minutes</b> in total (18 ± 2). Upload the ZIP, the GitHub link, the slides and the recording here."
     ],
     include: [
       "Every member speaks in the Discussion, on camera",
       "How the files connect: interface ↔ algorithm",
       "Application bundle that runs from a fresh clone",
-      "One deck, one video, 18 ± 2 minutes"
+      "ZIP + GitHub link, one deck, one video of 16 to 20 minutes"
     ],
     done: [
       "Discussion recorded (about 10 minutes)",
@@ -1953,9 +1954,10 @@ Hand over: "Rain will now show the features of the application."`,
     ],
     slots: [
       { id: "final-discussion-video", title: "B · Discussion video (10 min, everyone on camera)", hint: "Video file or a Google Drive link", due: "final" },
-      { id: "final-bundle", title: "Application bundle", hint: "ZIP of the app, or the GitHub release link", due: "final" },
-      { id: "final-slides", title: "Presentation slide (sections A–D)", hint: "PDF, or a link to the PPTX / Canva", due: "final" },
-      { id: "final-recording", title: "Presentation recording (18 ± 2 min)", hint: "Video file or a Google Drive link", due: "final" }
+      { id: "final-bundle", title: "Application bundle: ZIP file", hint: "ZIP of the app (or a Google Drive link if over 20 MB)", due: "final" },
+      { id: "final-repo", title: "Application bundle: GitHub repository", hint: "Link to the GitHub repository", due: "final" },
+      { id: "final-slides", title: "Presentation slides (sections A–D)", hint: "PDF, or a link to the PPTX / Canva", due: "final" },
+      { id: "final-recording", title: "Presentation recording (16–20 min)", hint: "Video file or a Google Drive link", due: "final" }
     ]
   },
   tumulac: {
@@ -2327,11 +2329,11 @@ function phaseDue(phaseId) {
   const d = new Date(deadline + "T12:00:00"); d.setDate(d.getDate() - p.offset);
   return "Due " + fmtDate(d);
 }
-/* Final Presentation Recording: everything is due Wednesday, Dec 9 (strict). PR3 was due Dec 1 and presented Dec 2. */
+/* Final Presentation Recording: everything is due Tuesday, Dec 8, 11:59 PM (strict). PR3 was due Dec 1 and presented Dec 2. */
 const PR3_DATE = "2026-12-02";
-const FINAL_DATE = "2026-12-09";
+const FINAL_DATE = "2026-12-08";
 const shiftDate = (iso, days) => { if (!iso) return null; const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + days); return d.toLocaleDateString("en-CA"); };
-const SUBMIT_BY = "2026-12-09";   /* bundle, slides and recording */
+const SUBMIT_BY = "2026-12-08";   /* bundle, slides and recording */
 const ARCHIVE_DUE = { pr1: "Nov 11", pr2: "Nov 24", pr3: "Dec 1" };
 function dueDateOf(slot) {
   if (slot.due) {
@@ -2380,7 +2382,7 @@ function prCountdown(short) {
     return n > 0 ? `Final recording ${dayWord(n)}` : n === 0 ? "Final recording today" : "Final done";
   }
   const due = k !== null && k >= 0 ? `Everything is due ${fmtDate(new Date(SUBMIT_BY + "T12:00:00"))} (${dayWord(k)}). ` : "Submissions are closed. ";
-  if (pr1Date === SUBMIT_BY) return n >= 0 ? `The application bundle, presentation slide and recording are all due ${fmtDate(new Date(SUBMIT_BY + "T12:00:00"))} (${dayWord(n)}). Strict deadline.` : "The final presentation has been submitted.";
+  if (pr1Date === SUBMIT_BY) return n >= 0 ? `The ZIP file, GitHub repository, slides and recording are all due ${fmtDate(new Date(SUBMIT_BY + "T12:00:00"))} at 11:59 PM (${dayWord(n)}). Strict deadline.` : "The final presentation has been submitted.";
   const pres = n >= 0 ? `The final presentation is ${fmtDate(new Date(pr1Date + "T12:00:00"))} (${dayWord(n)}).` : "The final presentation is done.";
   return (due + pres).trim();
 }
@@ -2491,21 +2493,21 @@ function viewHome(page) {
       el("div", { class: "hero-main" },
         el("span", { class: "k" }, "APPDAET · Game of Life with Music · Final Presentation"),
         el("h1", {}, greet + ", Group 2"),
-        el("p", {}, "Last stop: the Final Presentation Recording. One video of 18 ± 2 minutes in four parts, with everyone on camera, plus the application bundle and the slides. Pick your name below to see your part."),
+        el("p", {}, "Last stop: the Final Presentation Recording. One video of 16 to 20 minutes in four parts, with everyone on camera, plus the application bundle and the slides. Pick your name below to see your part."),
         el("div", { class: "qas" }, qa("#modules", "modules", "Final module"), qa("#assignments", "assign", "Assignments"), qa("#folder", "folder", "Submissions"), qa("#archive", "check", "Archives: PR1–PR3"))),
       el("div", { class: "hero-dl" },
         el("span", { class: "k" }, "Submission deadline"),
         el("div", { class: "big" }, left === null ? "–" : String(Math.max(left, 0)), el("small", {}, left === 1 ? " day" : " days")),
-        el("b", { class: "redtag" }, "Due Wed, Dec 9 · strict"),
-        el("small", { class: "pres" }, "Recording length: 18 ± 2 minutes"),
+        el("b", { class: "redtag" }, "Due Tue, Dec 8 · 11:59 PM"),
+        el("small", { class: "pres" }, "Recording: 16 to 20 minutes"),
         el("div", { class: "hero-prog" }, el("span", {}, `${done} of ${tot} items in`), el("div", { class: "hbar" }, el("span", { style: `width:${tot ? Math.round(done / tot * 100) : 0}%` })))))));
 
   const main = el("div", { style: "display:grid;gap:22px;min-width:0" });
   main.append(card(el("div", { style: "display:flex;gap:10px;align-items:center" }, icon("mega"), el("h2", {}, "Announcement")),
     el("div", { class: "announce" }, el("div", { class: "dot", html: `<svg class="i" viewBox="0 0 24 24">${ICON.mega}</svg>` }),
       el("div", {}, el("b", {}, "The Final Presentation Recording is open"),
-        el("p", {}, "Deliverables: 1) the application bundle, 2) the presentation slide, 3) the presentation recording. The recording has four parts (below) and runs 18 ± 2 minutes. Everyone takes part in the discussion, with video while discussing. Click your name to see your part and upload your video and slides."),
-        el("small", { class: "redtxt" }, "Strict deadline: everything is due Wednesday, Dec 9. Record and upload your part early so Victor has time to join the video; no extensions without a valid reason.")))));
+        el("p", {}, "Deliverables: 1) the application bundle (ZIP file and GitHub repository), 2) the presentation slides, 3) the presentation recording. The recording has four parts (below) and must run 16 to 20 minutes (18 ± 2). Everyone takes part in the discussion, with video while discussing. Click your name to see your part and upload your video and slides."),
+        el("small", { class: "redtxt" }, "Strict deadline: everything is due Tuesday, Dec 8 at 11:59 PM. Upload your part by Monday, Dec 7 so Victor has time to join the video.")))));
 
   const grid = el("div", { class: "people" });
   for (const id of PRESENT_ORDER) {
@@ -2545,7 +2547,7 @@ function viewHome(page) {
 
   const tileD = (mon, day, title, sub, cls = "") => el("div", { class: "up " + cls }, el("div", { class: "dt" }, el("small", {}, mon), el("b", {}, day)), el("div", {}, el("b", {}, title), el("small", {}, sub)));
   const up = el("div", { class: "uplist" },
-    tileD("Dec", "9", "Final submissions due", (left === null ? "" : left > 0 ? dayWord(left)[0].toUpperCase() + dayWord(left).slice(1) + " · " : left === 0 ? "Today · " : "Closed · ") + "bundle, slides and the 18 ± 2 min recording · strict", "hot"),
+    tileD("Dec", "8", "Final submissions due · 11:59 PM", (left === null ? "" : left > 0 ? dayWord(left)[0].toUpperCase() + dayWord(left).slice(1) + " · " : left === 0 ? "Today · " : "Closed · ") + "ZIP, GitHub repo, slides and the 16–20 min recording", "hot"),
     tileD("Dec", "2", "Progress Report 3", "Presented · no feedback", "past"),
     tileD("Nov", "25", "Progress Report 2", "Presented", "past"),
     tileD("Nov", "11", "Progress Report 1", "Presented", "past"));
@@ -2556,7 +2558,7 @@ function viewHome(page) {
 
 function viewModules(page) {
   renderCrumbs([["Home", "#"], ["Modules"]]);
-  page.append(pageHead("Final Presentation", "The final presentation recording: four parts, 18 ± 2 minutes, everyone on camera. Click a row to open that part."));
+  page.append(pageHead("Final Presentation", "The final presentation recording: four parts, 16 to 20 minutes, everyone on camera. Click a row to open that part."));
   const sec = el("section", { class: "card module" });
   const all = MEMBERS.map(m => viewOf(m)); let d = 0, t = 0;
   all.forEach(m => { const p = progress(m); d += p[0]; t += p[1]; });
@@ -2572,7 +2574,7 @@ function viewModules(page) {
       el("div", { class: "mprog" }, progBar(dd, tt), el("span", {}, `${dd}/${tt}`))));
   }
   rows.append(el("a", { class: "mrow", href: "#rules" }, icon("book"), el("div", {}, el("b", {}, "Resources: rules, repo structure, Git workflow"), el("small", {}, "Read before you start")), el("span")));
-  rows.append(el("a", { class: "mrow", href: "#timeline" }, icon("cal"), el("div", {}, el("b", {}, "Final schedule"), el("small", {}, "Everything due Wed, Dec 9")), el("span")));
+  rows.append(el("a", { class: "mrow", href: "#timeline" }, icon("cal"), el("div", {}, el("b", {}, "Final schedule"), el("small", {}, "Everything due Tue, Dec 8, 11:59 PM")), el("span")));
   sec.append(rows);
   page.append(sec);
 
@@ -2582,9 +2584,10 @@ function viewModules(page) {
     ["C · Features of the application (4 min)", "Video + slides", "tumulac", "final-features-video"],
     ["D · Findings (about 1 min)", "Video + slides", "manalili", "final-findings-video"],
     ["D · Conclusion and recommendations (about 1 min)", "Video + slides", "diego", "final-conclusion-video"],
-    ["1) Application bundle", "ZIP or GitHub release link", "vik", "final-bundle"],
+    ["1) Application bundle: ZIP file", "ZIP", "vik", "final-bundle"],
+    ["1) Application bundle: GitHub repository", "Link", "vik", "final-repo"],
     ["2) Presentation slide", "PDF / PPTX / Canva", "vik", "final-slides"],
-    ["3) Presentation recording", "One video, 18 ± 2 minutes", "vik", "final-recording"]
+    ["3) Presentation recording", "One video, 16–20 minutes", "vik", "final-recording"]
   ];
   const body = el("tbody");
   req.forEach(([what, fmt, who, slot]) => {
@@ -2592,13 +2595,13 @@ function viewModules(page) {
     body.append(el("tr", {}, el("td", {}, what), el("td", {}, fmt), el("td", {}, el("a", { href: "#" + who }, m.short)),
       el("td", {}, el("span", { class: "pill " + (n ? "in" : "miss") }, n ? "In" : "Missing"))));
   });
-  page.append(el("section", { class: "card" }, el("div", { class: "hd" }, el("h2", {}, "Required: recording parts and deliverables"), el("span", { class: "foot-note" }, "Total 18 ± 2 minutes · due Wed, Dec 9")),
+  page.append(el("section", { class: "card" }, el("div", { class: "hd" }, el("h2", {}, "Required: recording parts and deliverables"), el("span", { class: "foot-note" }, "Total 16–20 minutes · due Tue, Dec 8, 11:59 PM")),
     el("div", { class: "tbl-wrap" }, el("table", { class: "t" }, el("thead", {}, el("tr", {}, el("th", {}, "Item"), el("th", {}, "Format"), el("th", {}, "Owner"), el("th", {}, "Status"))), body))));
 }
 
 function viewAssignments(page) {
   renderCrumbs([["Home", "#"], ["Assignments"]]);
-  page.append(pageHead("Assignments", "Every final-presentation item, in recording order. Everything is due Wednesday, Dec 9."));
+  page.append(pageHead("Assignments", "Every final-presentation item, in recording order. Everything is due Tuesday, Dec 8, 11:59 PM."));
   const rows = [];
   MEMBERS.forEach(m0 => { const m = viewOf(m0); m.slots.forEach(s => rows.push({ m, s })); });
   rows.sort((a, b) => PRESENT_ORDER.indexOf(a.m.id) - PRESENT_ORDER.indexOf(b.m.id));
@@ -2637,7 +2640,7 @@ function viewFolder(page) {
   const body = el("tbody");
   for (const st of ["final", "pr3", "pr2", "pr1"]) {
     let total = 0, filled = 0;
-    body.append(el("tr", { class: "stagehead" }, el("td", { colspan: "6" }, STAGE_NAME[st] + (st === "pr1" ? " · presented Nov 11" : st === "pr2" ? " · presented Nov 25" : st === "pr3" ? " · presented Dec 2" : " · due Dec 9"))));
+    body.append(el("tr", { class: "stagehead" }, el("td", { colspan: "6" }, STAGE_NAME[st] + (st === "pr1" ? " · presented Nov 11" : st === "pr2" ? " · presented Nov 25" : st === "pr3" ? " · presented Dec 2" : " · due Dec 8, 11:59 PM"))));
     for (const m0 of MEMBERS) {
       const m = viewOf(m0, st);
       body.append(el("tr", { class: "grp" }, el("td", { colspan: "6" }, el("div", { class: "who" }, avatarEl(m), m.name))));
@@ -2784,11 +2787,11 @@ function viewTimeline(page) {
   renderCrumbs([["Home", "#"], ["Calendar"]]);
   page.append(pageHead("Final schedule", prCountdown(false)));
   const steps = [
-    ["Wed, Dec 2 – Thu, Dec 3", "Plan your part", "Write your segment from the outline on your page. Agree on who says what in the Discussion (B); Manalili and Diego agree on the split of D."],
-    ["Fri, Dec 4", "Slides for every section", "Each member adds their section (A, B, C, D) to the group deck. Victor puts them into one style."],
-    ["Sat, Dec 5 – Sun, Dec 6", "Record the parts", "A (Armas, 2 min), B (everyone, led by Victor, 10 min), C (Rain, 4 min), D (Manalili and Diego, 2 min). Everyone on camera."],
-    ["Mon, Dec 7 – Tue, Dec 8", "Put it together", "Victor joins the recording (18 ± 2 min), builds the application bundle and uploads the deck."],
-    ["Wed, Dec 9", "Everything due (strict)", "The presentation recording, presentation slide and application bundle are submitted."]
+    ["Sat, Dec 5", "Plan your part", "Write your segment from the outline on your page. Agree on who says what in the Discussion (B); Manalili and Diego agree on the split of D."],
+    ["Sat, Dec 5 – Sun, Dec 6", "Slides and recording", "Add your section (A, B, C, D) to the group deck and record your part with your camera on. B is recorded together, led by Victor."],
+    ["Mon, Dec 7", "Upload your part", "Upload your video (Google Drive link) and your slides on your page, so Victor can put everything together."],
+    ["Tue, Dec 8", "Put it together", "Victor joins the recording (16 to 20 minutes), makes the ZIP, checks the GitHub repository and finishes the deck."],
+    ["Tue, Dec 8 · 11:59 PM", "Everything due (strict)", "ZIP file, GitHub repository, presentation slides and presentation recording are submitted."]
   ];
   const t = el("div", { class: "timeline" });
   steps.forEach(([when, title, text], i) => t.append(el("div", { class: "phasebox" }, el("span", { class: "days" }, when), el("h3", {}, `${i + 1} · ${title}`), el("p", {}, text))));
@@ -3088,7 +3091,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { const o = 
 
 const TOUR = [
   { art: "👋", title: "Welcome to the Group 2 portal", body: "PR3 is done, with no feedback from Sir Bob. Now we make the Final Presentation Recording for Game of Life with Music. No sign-in needed: just open the link.",
-    list: ["Deliverables: application bundle, presentation slide, presentation recording", "One video, 18 ± 2 minutes: A Introduction · B Discussion · C Features · D Conclusion", "Everything due: Wednesday, December 9 (strict)"] },
+    list: ["Deliverables: application bundle (ZIP + GitHub repo), presentation slides, presentation recording", "One video, 16–20 minutes: A Introduction · B Discussion · C Features · D Conclusion", "Everything due: Tuesday, December 8, 11:59 PM (strict)"] },
   { art: "🧑‍💻", title: "Find your part", body: "Click your name under Group members on the left (on a phone, tap ☰ first).",
     list: ["Instructions: your steps, what your work must show, and when you're done", "Your segment: the outline of what you say in the recording"] },
   { art: "📤", title: "Submit your work", body: "In the Submission box on your page:",

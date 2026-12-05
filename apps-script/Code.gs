@@ -22,7 +22,7 @@ var SLOTS = {
   armas: ['pr1-algo', 'pr2-life', 'pr2-algo', 'pr3-keyboard', 'pr3-shots', 'final-intro-video', 'final-intro-slides'],
   tumulac: ['pr1-decomp', 'pr1-report', 'pr2-tests', 'pr2-testdoc', 'pr2-decomp', 'pr3-tests', 'pr3-testreport', 'pr3-debug', 'final-features-video', 'final-features-slides'],
   diego: ['pr1-env', 'pr1-wire', 'pr2-readme', 'pr2-sound', 'pr3-sound', 'pr3-freqcheck', 'pr3-readme', 'final-conclusion-video', 'final-conclusion-slides'],
-  vik: ['pr1-repo', 'pr1-gh', 'pr1-pm', 'pr1-slides', 'pr2-proto', 'pr2-repo', 'pr2-report', 'pr2-slides', 'pr3-app', 'pr3-repo', 'pr3-report', 'pr3-slides', 'final-discussion-video', 'final-bundle', 'final-slides', 'final-recording']
+  vik: ['pr1-repo', 'pr1-gh', 'pr1-pm', 'pr1-slides', 'pr2-proto', 'pr2-repo', 'pr2-report', 'pr2-slides', 'pr3-app', 'pr3-repo', 'pr3-report', 'pr3-slides', 'final-discussion-video', 'final-bundle', 'final-repo', 'final-slides', 'final-recording']
 };
 var EXT_OK = ['pdf', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'mp4', 'py', 'txt', 'md', 'csv', 'json', 'docx', 'pptx', 'xlsx', 'zip'];
 var HEAD = ['id', 'at', 'member', 'slot', 'kind', 'fileName', 'link', 'url', 'token', 'removed'];
