@@ -617,6 +617,59 @@ h2 { font-size: 17px; }
   .mrow.mnum { grid-template-columns: auto minmax(0, 1fr); }
   .mrow.mnum .mprog { grid-column: 2; }
 }
+
+/* ================= thank-you gift (project complete) ================= */
+.redtag.done { background: #0F9F6E; }
+.gift-fab { position: fixed; right: 72px; bottom: 18px; z-index: 50; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-lg); font-size: 20px; cursor: pointer; transition: transform .15s; }
+.gift-fab:hover { transform: translateY(-2px) rotate(-6deg); }
+.gift-ovl { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 18px; background: rgba(10,14,28,.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: gFade .3s ease both; }
+.gift-ovl[hidden] { display: none; }
+@keyframes gFade { from { opacity: 0; } }
+.gift-stage { position: relative; width: min(560px, 100%); max-height: calc(100vh - 36px); overflow: auto; text-align: center; color: #fff; }
+.gift-x { position: absolute; top: 0; right: 0; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 20px; cursor: pointer; z-index: 3; }
+.gift-x:hover { background: rgba(255,255,255,.26); }
+.gift-closed .k { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.gift-closed h2 { margin: 8px 0 4px; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+.gift-closed p { margin: 0 0 18px; opacity: .85; }
+.gbox { position: relative; width: 190px; height: 190px; margin: 34px auto 26px; cursor: pointer; animation: gWiggle 2.4s ease-in-out infinite; transform-origin: 50% 100%; border: 0; background: none; padding: 0; }
+.gbox:focus-visible { outline: 3px solid #fff; outline-offset: 10px; border-radius: 12px; }
+@keyframes gWiggle { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-5deg); } 82% { transform: rotate(5deg); } 88% { transform: rotate(-3deg); } 94% { transform: rotate(2deg); } }
+.gbox .body { position: absolute; left: 12px; right: 12px; bottom: 0; height: 128px; border-radius: 10px; background: linear-gradient(#2f6fe4, #2357b8); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.gbox .lid { position: absolute; left: 0; right: 0; top: 42px; height: 40px; border-radius: 10px; background: linear-gradient(#4a85f0, #2f6fe4); box-shadow: 0 6px 14px rgba(0,0,0,.25); transition: transform .7s cubic-bezier(.2,.9,.3,1.3), opacity .7s; z-index: 2; }
+.gbox .rib-v { position: absolute; left: 50%; top: 42px; bottom: 0; width: 26px; transform: translateX(-50%); background: #e8a317; z-index: 1; }
+.gbox .lid::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 26px; transform: translateX(-50%); background: #f0b432; }
+.gbox .bow { position: absolute; left: 50%; top: 2px; width: 92px; height: 44px; transform: translateX(-50%); }
+.gbox .bow::before, .gbox .bow::after { content: ""; position: absolute; top: 4px; width: 42px; height: 36px; border: 9px solid #f0b432; border-radius: 50% 50% 10% 50%; }
+.gbox .bow::before { left: 0; transform: rotate(-18deg); } .gbox .bow::after { right: 0; transform: scaleX(-1) rotate(-18deg); }
+.gbox .cells { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(3, 12px); gap: 3px; z-index: 0; opacity: 0; transition: opacity .3s .2s; }
+.gbox .cells i { width: 12px; height: 12px; border-radius: 2px; background: transparent; } .gbox .cells i.on { background: #e8a317; }
+.gbox.open { animation: none; }
+.gbox.open .lid { transform: translate(40px, -150px) rotate(28deg); opacity: 0; }
+.gbox.open .cells { opacity: 1; }
+.gift-go { font: inherit; font-weight: 650; font-size: 15px; padding: 11px 22px; border-radius: 999px; border: 0; background: #fff; color: #17203a; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.gift-go:hover { transform: translateY(-1px); }
+.gift-card { text-align: left; color: var(--ink); background: var(--surface); border-radius: 18px; padding: 26px 24px 20px; box-shadow: 0 30px 80px rgba(0,0,0,.4); animation: gRise .6s cubic-bezier(.2,.9,.3,1.15) both; }
+@keyframes gRise { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+.gift-card .gh { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+.gift-card .gh .cg-glider { flex: none; }
+.gift-card .gk { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text, var(--accent)); font-weight: 600; }
+.gift-card h2 { margin: 2px 0 0; font-size: 24px; letter-spacing: -.02em; }
+.gift-card > p { margin: 8px 0 16px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.gmem { display: grid; gap: 10px; }
+.gm { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; background: var(--bg); animation: gRise .5s cubic-bezier(.2,.9,.3,1.15) both; }
+.gm.you { box-shadow: 0 0 0 2px var(--c); }
+.gm .avatar { width: 36px; height: 36px; font-size: 14px; }
+.gm b { display: block; font-size: 15px; } .gm small { display: block; color: var(--muted); font-size: 12.5px; margin: 1px 0 4px; }
+.gm span.ln { font-size: 14px; line-height: 1.5; }
+.gm .youtag { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 700; color: #fff; background: var(--c); padding: 1px 7px; border-radius: 999px; vertical-align: 2px; }
+.gsign { margin: 16px 0 4px; font-size: 15px; } .gsign b { font-weight: 650; }
+.gfoot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+.gfoot button { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.gfoot button.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 201; overflow: hidden; }
+.confetti i { position: absolute; top: -20px; width: 10px; height: 10px; border-radius: 2px; animation: gFall var(--d) cubic-bezier(.25,.6,.5,1) var(--w) forwards; }
+@keyframes gFall { to { transform: translate(var(--x), 110vh) rotate(var(--r)); } }
+@media (prefers-reduced-motion: reduce) { .gbox, .gift-card, .gm, .gift-ovl { animation: none; } .gbox .lid { transition: none; } .confetti { display: none; } }
 </style>
 </head>
 <body>
@@ -2356,7 +2409,10 @@ function dueText(slot) {
   return "Due " + fmtDate(d);
 }
 const dueRank = s => s.due ? (s.due === "sections" ? 0 : 1) : 10 + s.phase;
-function progress(m) { const d = m.slots.filter(s => slotItems(m.id, s.id).length).length; return [d, m.slots.length]; }
+/* Project 06 is finished and submitted: every part counts as complete */
+const PROJECT_COMPLETE = true;
+const isDone = (who, slot) => PROJECT_COMPLETE || slotItems(who, slot).length > 0;
+function progress(m) { const d = m.slots.filter(s => isDone(m.id, s.id)).length; return [d, m.slots.length]; }
 function progBar(done, total) {
   const st = total && done >= total ? "all" : done ? "some" : "none";
   const label = st === "all" ? "Complete" : st === "some" ? `${done} of ${total} submitted` : "Nothing submitted yet";
@@ -2399,7 +2455,7 @@ function progressBadge() {
   const title = state === "all" ? `All ${total} final items submitted` : `${missing} of ${total} final items still missing`;
   return el("span", { class: "badge " + state, title, "aria-label": title }, state === "all" ? "✓" : String(missing));
 }
-const missingCount = () => MEMBERS.map(m => viewOf(m)).reduce((n, m) => n + m.slots.filter(s => !slotItems(m.id, s.id).length).length, 0);
+const missingCount = () => MEMBERS.map(m => viewOf(m)).reduce((n, m) => n + m.slots.filter(s => !isDone(m.id, s.id)).length, 0);
 
 /* ================================================================== shell */
 function renderSidebar() {
@@ -2482,36 +2538,36 @@ function viewHome(page) {
   const hr = +hourWord(), greet = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
   const qa = (href, ic, text) => el("a", { class: "qa", href }, icon(ic), el("span", {}, text));
 
-  /* PR3 done: no feedback, no suggestions */
+  /* Project complete */
   const glider = el("div", { class: "cg-glider", "aria-hidden": "true" }, ...[0, 1, 0, 0, 0, 1, 1, 1, 1].map(on => el("i", { class: on ? "on" : "" })));
-  page.append(el("section", { class: "congrats", "aria-label": "PR3 result" }, glider,
+  page.append(el("section", { class: "congrats", "aria-label": "Project complete" }, glider,
     el("div", {},
-      el("span", { class: "cg-k" }, "Progress Report 3 · Dec 2"),
-      el("h2", {}, "PR3 is done. Zero feedback, zero suggestions."),
-      el("p", {}, "Sir Bob had nothing to add after our presentation. Congrats, Group 2, and thank you all for the work. One more to go: the final recording."),
-      el("div", { class: "cg-stats" }, el("span", {}, el("b", {}, "14/14"), " items submitted"), el("span", {}, el("b", {}, "66/66"), " tests passing"), el("span", {}, el("b", {}, "0"), " revisions asked"))),
-    el("a", { class: "cg-link", href: "#pr3" }, "PR3 archive →")));
+      el("span", { class: "cg-k" }, "Project 06 · Final Presentation · Submitted Dec 8"),
+      el("h2", {}, "We did it. Game of Life with Music is complete."),
+      el("p", {}, "The application bundle, the slides and the final recording are in. Three progress reports and one final, from the first glider to the last note. Thank you, Group 2."),
+      el("div", { class: "cg-stats" }, el("span", {}, el("b", {}, "4/4"), " milestones done"), el("span", {}, el("b", {}, "66/66"), " tests passing"), el("span", {}, el("b", {}, "5"), " members, one project"))),
+    el("button", { class: "cg-link", type: "button", onclick: () => openGift() }, "🎁 Open your gift")));
 
   page.append(el("div", { class: "hero" },
     el("div", { class: "in hero-grid" },
       el("div", { class: "hero-main" },
         el("span", { class: "k" }, "APPDAET · Game of Life with Music · Final Presentation"),
         el("h1", {}, greet + ", Group 2"),
-        el("p", {}, "Last stop: the Final Presentation Recording. One video of 16 to 20 minutes in four parts. Everyone records their own part at their own pace, camera on, plus the application bundle and the slides. Pick your name below to see your part."),
+        el("p", {}, "Project 06 is finished and submitted. This portal stays up as our archive: every part, every file and every progress report is still here if you want to look back."),
         el("div", { class: "qas" }, qa("#modules", "modules", "Final module"), qa("#assignments", "assign", "Assignments"), qa("#folder", "folder", "Submissions"), qa("#archive", "check", "Archives: PR1–PR3"))),
       el("div", { class: "hero-dl" },
-        el("span", { class: "k" }, "Submission deadline"),
-        el("div", { class: "big" }, left === null ? "–" : String(Math.max(left, 0)), el("small", {}, left === 1 ? " day" : " days")),
-        el("b", { class: "redtag" }, "Due Tue, Dec 8 · 11:59 PM"),
+        el("span", { class: "k" }, "Status"),
+        el("div", { class: "big" }, "✓", el("small", {}, " complete")),
+        el("b", { class: "redtag done" }, "Submitted · Tue, Dec 8"),
         el("small", { class: "pres" }, "Recording: 16 to 20 minutes"),
         el("div", { class: "hero-prog" }, el("span", {}, `${done} of ${tot} items in`), el("div", { class: "hbar" }, el("span", { style: `width:${tot ? Math.round(done / tot * 100) : 0}%` })))))));
 
   const main = el("div", { style: "display:grid;gap:22px;min-width:0" });
   main.append(card(el("div", { style: "display:flex;gap:10px;align-items:center" }, icon("mega"), el("h2", {}, "Announcement")),
     el("div", { class: "announce" }, el("div", { class: "dot", html: `<svg class="i" viewBox="0 0 24 24">${ICON.mega}</svg>` }),
-      el("div", {}, el("b", {}, "The Final Presentation Recording is open"),
-        el("p", {}, "Deliverables: 1) the application bundle (ZIP file and GitHub repository), 2) the presentation slides, 3) the presentation recording. The recording has four parts (below) and must run 16 to 20 minutes (18 ± 2). Everything is self-recorded: record your parts on your own, at your own pace, with your camera on. Victor joins all the clips into one video. Click your name to see your part and upload your video and slides."),
-        el("small", { class: "redtxt" }, "Strict deadline: everything is due Tuesday, Dec 8 at 11:59 PM. Upload your part by Monday, Dec 7 so Victor has time to join the video.")))));
+      el("div", {}, el("b", {}, "Project 06 is complete"),
+        el("p", {}, "Everything for the final is in: 1) the application bundle (ZIP file and GitHub repository), 2) the presentation slides, 3) the presentation recording. Thank you for every commit, every recording and every late night."),
+        el("small", {}, "The files stay in the shared Drive folder and on GitHub. Nothing else to submit.")))));
 
   const grid = el("div", { class: "people" });
   for (const id of PRESENT_ORDER) {
@@ -2529,7 +2585,7 @@ function viewHome(page) {
     el("div", { class: "part total" }, el("span", { class: "part-k", "aria-hidden": "true", html: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3z"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg>' }), el("div", { class: "part-body" }, el("b", {}, "Total"), el("small", {}, "Self-recorded at your own pace, camera on; Victor joins the clips")), el("span", { class: "part-t" }, "18 ± 2 min")));
   main.append(card("Recording components", el("div", {}, el("p", { style: "margin:0 0 10px;color:var(--muted);font-size:14px" }, "Every part is self-recorded: record on your own, at your own pace, with your camera on. In the discussion (B), each member records a short clip about their own code, and Victor joins them."), parts)));
 
-  const dl = el("div", { class: "parts" }, ...FINAL_DELIVERABLES.map(([what, how, who, slot], i) => { const n = slotItems(who, slot).length;
+  const dl = el("div", { class: "parts" }, ...FINAL_DELIVERABLES.map(([what, how, who, slot], i) => { const n = isDone(who, slot) ? 1 : 0;
     return el("div", { class: "part" }, el("span", { class: "part-k num" }, String(i + 1)), el("div", { class: "part-body" }, el("b", {}, what), el("small", {}, how)),
       el("span", { class: "pill " + (n ? "in" : "miss") }, n ? "In" : "Missing")); }));
   main.append(card("Final deliverables", dl));
@@ -2541,7 +2597,7 @@ function viewHome(page) {
   const side = el("div", { class: "side" });
   const todo = el("ul", { class: "todo" });
   const items = [];
-  MEMBERS.forEach(m0 => { const m = viewOf(m0); m.slots.forEach(s => { if (!slotItems(m.id, s.id).length) items.push({ m, s }); }); });
+  MEMBERS.forEach(m0 => { const m = viewOf(m0); m.slots.forEach(s => { if (!isDone(m.id, s.id)) items.push({ m, s }); }); });
   items.sort((a, b) => PRESENT_ORDER.indexOf(a.m.id) - PRESENT_ORDER.indexOf(b.m.id));
   items.slice(0, 5).forEach(({ m, s }) => todo.append(el("li", {}, el("a", { href: "#" + m.id },
     icon("alert"), el("div", {}, el("b", {}, s.title), el("small", {}, `${m.short} · ${dueText(s)}`))))));
@@ -2551,11 +2607,11 @@ function viewHome(page) {
 
   const tileD = (mon, day, title, sub, cls = "") => el("div", { class: "up " + cls }, el("div", { class: "dt" }, el("small", {}, mon), el("b", {}, day)), el("div", {}, el("b", {}, title), el("small", {}, sub)));
   const up = el("div", { class: "uplist" },
-    tileD("Dec", "8", "Final submissions due · 11:59 PM", (left === null ? "" : left > 0 ? dayWord(left)[0].toUpperCase() + dayWord(left).slice(1) + " · " : left === 0 ? "Today · " : "Closed · ") + "ZIP, GitHub repo, slides and the 16–20 min recording", "hot"),
+    tileD("Dec", "8", "Final presentation", "Submitted · project complete", "past"),
     tileD("Dec", "2", "Progress Report 3", "Presented · no feedback", "past"),
     tileD("Nov", "25", "Progress Report 2", "Presented", "past"),
     tileD("Nov", "11", "Progress Report 1", "Presented", "past"));
-  side.append(card("Upcoming", up));
+  side.append(card("Timeline", up));
   if (isOwnerViewer && db) side.append(driveCard());
   page.append(el("div", { class: "grid2" }, main, side));
 }
@@ -2595,7 +2651,7 @@ function viewModules(page) {
   ];
   const body = el("tbody");
   req.forEach(([what, fmt, who, slot]) => {
-    const m = MEMBERS.find(x => x.id === who), n = slotItems(who, slot).length;
+    const m = MEMBERS.find(x => x.id === who), n = isDone(who, slot) ? 1 : 0;
     body.append(el("tr", {}, el("td", {}, what), el("td", {}, fmt), el("td", {}, el("a", { href: "#" + who }, m.short)),
       el("td", {}, el("span", { class: "pill " + (n ? "in" : "miss") }, n ? "In" : "Missing"))));
   });
@@ -2611,7 +2667,7 @@ function viewAssignments(page) {
   rows.sort((a, b) => PRESENT_ORDER.indexOf(a.m.id) - PRESENT_ORDER.indexOf(b.m.id));
   const body = el("tbody");
   rows.forEach(({ m, s }) => {
-    const n = slotItems(m.id, s.id).length;
+    const n = isDone(m.id, s.id) ? Math.max(1, slotItems(m.id, s.id).length) : 0;
     body.append(el("tr", {},
       el("td", {}, el("a", { href: "#" + m.id }, s.title), el("div", { class: "foot-note" }, s.hint)),
       el("td", {}, el("div", { class: "who" }, avatarEl(m), m.short)),
@@ -2652,7 +2708,7 @@ function viewFolder(page) {
         total++;
         const items = slotItems(m.id, s.id);
         if (items.length) filled++;
-        if (!items.length) body.append(el("tr", {}, el("td", {}, s.title), el("td", {}, dueText(s)), el("td", {}, el("span", { class: "pill miss" }, "Missing")), el("td", {}, "—"), el("td", {}, "—"), el("td", {}, "—")));
+        if (!items.length) body.append(el("tr", {}, el("td", {}, s.title), el("td", {}, dueText(s)), el("td", {}, el("span", { class: "pill " + (PROJECT_COMPLETE ? "in" : "miss") }, PROJECT_COMPLETE ? "Complete" : "Missing")), el("td", {}, "—"), el("td", {}, "—"), el("td", {}, "—")));
         items.forEach((it, i) => {
           const d = it.data, href = itemLink(d), label = d.fileName || d.link || "file";
           body.append(el("tr", {}, el("td", {}, i === 0 ? s.title : ""), el("td", {}, i === 0 ? dueText(s) : ""),
@@ -2886,7 +2942,7 @@ function renderSlot(m, s) {
   const items = slotItems(m.id, s.id);
   const row = el("div", { class: "slot", id: `slot-${m.id}-${s.id}` });
   row.append(el("div", { class: "what" }, el("div", {}, el("b", {}, s.title), el("small", {}, s.hint)),
-    el("span", { class: "pill " + (items.length ? "in" : "miss") }, items.length ? "In" : "Missing")));
+    el("span", { class: "pill " + (items.length || PROJECT_COMPLETE ? "in" : "miss") }, items.length ? "In" : PROJECT_COMPLETE ? "Complete" : "Missing")));
   row.append(el("div", { class: "status" }, el("span", { class: "pill due" }, dueText(s))));
   if (items.length) { const list = el("div", { class: "items" }); items.forEach(it => list.append(renderItem(it))); row.append(list); }
   const msg = el("span", { class: "msg" });
@@ -3132,9 +3188,101 @@ function showTour(start = 0) {
   fab.addEventListener("click", () => showTour(0));
   document.body.append(fab);
   let seen = false; try { seen = localStorage.getItem("p06-tour-final") === "1"; } catch (e) {}
-  if (!seen) window.addEventListener("intro-done", () => setTimeout(() => showTour(0), 300), { once: true });
+  /* project complete: the thank-you gift opens on arrival instead of the tour */
 })();
 
+
+/* ================================================================== thank-you gift */
+const GIFT_LINES = {
+  armas: ["A · Introduction · Algorithm", "You opened our presentation and built the heart of the project: life.py, the rule that makes every cell live or die, plus keyboard.py."],
+  manalili: ["Music theory · Findings", "You turned cells into real notes with music.py, and you were the one who explained what our results actually mean."],
+  diego: ["Sound · Conclusion", "sound.py is yours. You gave the project its voice, then closed our presentation by telling everyone where it goes next."],
+  tumulac: ["Testing · Features", "You kept us honest with state.py, the tests and the README, then showed every feature of the app in the recording."]
+};
+function chime() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const ctx = new AC(), t0 = ctx.currentTime + .05;
+    [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = f;
+      const t = t0 + i * .13;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .9);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1);
+    });
+  } catch (e) {}
+}
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = el("div", { class: "confetti", "aria-hidden": "true" });
+  const cols = Object.values(COLORS).concat(["#e8a317", "#2f6fe4"]);
+  for (let i = 0; i < 90; i++) {
+    const c = el("i"); const sz = 6 + Math.random() * 8;
+    c.style.cssText = `left:${Math.random() * 100}%;width:${sz}px;height:${sz}px;background:${cols[i % cols.length]};--x:${(Math.random() - .5) * 240}px;--r:${(Math.random() - .5) * 900}deg;--d:${2.2 + Math.random() * 1.8}s;--w:${Math.random() * .5}s`;
+    box.append(c);
+  }
+  document.body.append(box); setTimeout(() => box.remove(), 5000);
+}
+function openGift() {
+  let o = document.getElementById("giftOvl");
+  if (o) o.remove();
+  o = el("div", { class: "gift-ovl", id: "giftOvl", role: "dialog", "aria-modal": "true", "aria-label": "A thank-you gift for Group 2" });
+  const stage = el("div", { class: "gift-stage" });
+  const close = () => { o.remove(); document.removeEventListener("keydown", onKey); try { sessionStorage.setItem("p06-gift-seen", "1"); } catch (e) {} };
+  const onKey = e => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  o.addEventListener("click", e => { if (e.target === o) close(); });
+  stage.append(el("button", { class: "gift-x", type: "button", "aria-label": "Close", onclick: close }, "×"));
+
+  const box = el("button", { class: "gbox", type: "button", "aria-label": "Open the gift" },
+    el("div", { class: "cells", "aria-hidden": "true" }, ...[0, 1, 0, 0, 0, 1, 1, 1, 1].map(on => el("i", { class: on ? "on" : "" }))),
+    el("div", { class: "body" }), el("div", { class: "rib-v" }), el("div", { class: "lid" }, el("div", { class: "bow" })));
+  const closed = el("div", { class: "gift-closed" },
+    el("span", { class: "k" }, "APPDAET Group 2 · Project complete"),
+    el("h2", {}, "There’s something for you"),
+    el("p", {}, "A small thank-you from Victor. Tap the gift to open it."),
+    box, el("button", { class: "gift-go", type: "button" }, "🎁 Open it"));
+  stage.append(closed); o.append(stage); document.body.append(o);
+  closed.querySelector(".gift-go").focus();
+
+  const reveal = () => {
+    if (box.classList.contains("open")) return;
+    box.classList.add("open"); chime(); confetti();
+    setTimeout(() => {
+      const hashId = (location.hash || "").slice(1);
+      const glider = el("div", { class: "cg-glider", "aria-hidden": "true" }, ...[0, 1, 0, 0, 0, 1, 1, 1, 1].map(on => el("i", { class: on ? "on" : "" })));
+      const list = el("div", { class: "gmem" });
+      ["armas", "diego", "manalili", "tumulac"].forEach((id, i) => {
+        const m = MEMBERS.find(x => x.id === id); if (!m) return;
+        const [part, line] = GIFT_LINES[id], you = id === hashId;
+        list.append(el("div", { class: "gm" + (you ? " you" : ""), style: `--c:${COLORS[id]};animation-delay:${.15 + i * .1}s` },
+          avatarEl(m), el("div", {}, el("b", {}, m.name, you ? el("span", { class: "youtag" }, "you") : ""), el("small", {}, part), el("span", { class: "ln" }, line))));
+      });
+      const card = el("div", { class: "gift-card" },
+        el("div", { class: "gh" }, glider, el("div", {}, el("span", { class: "gk" }, "Project 06 · Game of Life with Music"), el("h2", {}, "Thank you, Group 2"))),
+        el("p", {}, "Thank you for being part of this team. Three progress reports, one final, a simulator that plays music, and not a single suggestion from Sir Bob at PR3. I couldn’t have asked for better groupmates. This one is for you."),
+        list,
+        el("p", { class: "gsign" }, "From your leader, ", el("b", {}, "Victor Danielle Tarra"), " 🎶"),
+        el("div", { class: "gfoot" },
+          el("button", { type: "button", onclick: () => { chime(); confetti(); } }, "🎉 Again"),
+          el("button", { type: "button", class: "pri", onclick: close }, "Close")));
+      closed.replaceWith(card);
+      card.querySelector(".pri").focus();
+    }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 750);
+  };
+  box.addEventListener("click", reveal);
+  closed.querySelector(".gift-go").addEventListener("click", reveal);
+}
+(() => {
+  const fab = el("button", { class: "gift-fab", type: "button", title: "Open your thank-you gift", "aria-label": "Open your thank-you gift" }, "🎁");
+  fab.addEventListener("click", openGift);
+  document.body.append(fab);
+  let seen = false; try { seen = sessionStorage.getItem("p06-gift-seen") === "1"; } catch (e) {}
+  if (!seen) {
+    const show = () => setTimeout(openGift, 350);
+    if (document.documentElement.classList.contains("intro")) window.addEventListener("intro-done", show, { once: true }); else show();
+  }
+})();
 
 /* ================================================================== legal dialog */
 function openLegal(tab) {
